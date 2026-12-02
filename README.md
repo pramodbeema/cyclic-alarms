@@ -236,12 +236,19 @@ app/build/outputs/apk/debug/app-debug.apk
 Cyclic Alarms is built directly from source by the F-Droid build server using reproducible metadata:
 - **Package ID**: `com.beemasfincon.cyclicalarms`
 - **Recipe Location**: [`fdroid/com.beemasfincon.cyclicalarms.yml`](file:///fdroid/com.beemasfincon.cyclicalarms.yml)
-- **Tag Standard**: Official releases use semantic tags prefixed with `v` (e.g., `v1.8.3`).
+- **Tag Standard**: Official releases use semantic tags prefixed with `v` (e.g., `v1.8.4`).
 - **Version Code Standard**: 10-digit format (`YYYYMMDD##`) to guarantee strictly monotonically increasing integers across F-Droid infrastructure.
 
 ---
 
 ## 📝 Changelog
+
+### v1.8.4
+- 🧩 **Home Screen Widget**: Displays your next scheduled alarm with quick shortcuts to Alarms, Timer, and Stopwatch.
+- 🎛️ **Quick Settings Notification Tiles**: Added Android Quick Settings tiles for **Next Alarm**, **Timer**, and **Stopwatch**.
+- ✏️ **Rename Timers & Compact View**: Tap any timer title to give it a custom name, and toggle a space-saving compact view for timers.
+- 🔔 **Auto-Open Control & Heads-Up Notification**: Added a Settings toggle for auto-opening the app when a timer finishes; when off, rings with a clickable heads-up push notification banner and Stop button.
+- 🔕 **Clean Notification & Audio Fix**: Eliminated system notification chimes on ringing timers and removed lingering non-running notifications after pause/dismiss.
 
 ### v1.8.3
 - ⏰ **Duplicate Time Conflict Check**: Real-time collision detection for identical times on the same date with confirmation prompts.

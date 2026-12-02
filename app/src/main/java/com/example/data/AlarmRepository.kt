@@ -1,13 +1,15 @@
 package com.example.data
 
 import android.content.Context
+import com.example.util.WidgetTileSyncHelper
 import kotlinx.coroutines.flow.Flow
 
 class AlarmRepository(
     private val alarmDao: AlarmDao,
     context: Context
 ) {
-    private val scheduler = AlarmScheduler(context)
+    private val appContext = context.applicationContext
+    private val scheduler = AlarmScheduler(appContext)
 
     val alarms: Flow<List<Alarm>> = alarmDao.getAllAlarms()
     val logs: Flow<List<AlarmLog>> = alarmDao.getAllLogs()
@@ -23,6 +25,7 @@ class AlarmRepository(
         if (savedAlarm != null) {
             scheduler.schedule(savedAlarm)
         }
+        WidgetTileSyncHelper.refreshTilesAndWidgets(appContext)
     }
 
     suspend fun updateAlarm(alarm: Alarm) {
@@ -32,11 +35,13 @@ class AlarmRepository(
         } else {
             scheduler.cancel(alarm)
         }
+        WidgetTileSyncHelper.refreshTilesAndWidgets(appContext)
     }
 
     suspend fun deleteAlarm(alarm: Alarm) {
         scheduler.cancel(alarm)
         alarmDao.deleteAlarm(alarm)
+        WidgetTileSyncHelper.refreshTilesAndWidgets(appContext)
     }
 
     suspend fun insertLog(log: AlarmLog) {

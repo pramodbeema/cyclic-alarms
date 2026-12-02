@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Berechtigungen &amp; App-Zugriff</string>
     <string name="setting_permissions_subtitle">Systemzugriff für zuverlässiges Klingeln und Sperrbildschirm-Popups verwalten</string>
     <string name="about_cyclic_alarms">Über Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version 1.8.3 • Versionshinweise, Support &amp; Entwickler-Info</string>
+    <string name="about_cyclic_alarms_subtitle">Version 1.8.4 • Versionshinweise, Support &amp; Entwickler-Info</string>
     <string name="tinted">Getönt</string>
     <string name="pure_white">Reinweiß</string>
 
@@ -208,7 +208,7 @@
     <string name="btn_change_time">Zeit ändern</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">v1.8.3 (Aktuelle Version)</string>
+    <string name="rel_v1_8_3_title">Versionshinweise v1.8.3</string>
     <string name="rel_v1_8_2_title">Versionshinweise v1.8.2</string>
     <string name="rel_v1_8_1_title">Versionshinweise v1.8.1</string>
     <string name="rel_v1_8_title">Versionshinweise v1.8</string>
@@ -337,4 +337,24 @@
     <string name="rel_v1_0_item3">7 integrierte Synthesizer-Sounds und Unterstützung eigener Audiodateien</string>
     <string name="rel_v1_0_item4">Einstellbares Schlummern und Vibration</string>
     <string name="rel_v1_0_item5">Alarmverlauf mit Löschfunktion</string>
+
+    <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
+    <string name="rename_timer_title">Timer umbenennen</string>
+    <string name="widget_name">Cyclic Alarms Widget</string>
+    <string name="widget_description">Zeigt den nächsten Wecker sowie Schnellzugriffe für Timer und Stoppuhr</string>
+    <string name="widget_next_alarm_label">Nächster Wecker</string>
+    <string name="widget_tap_to_manage">Tippen zum Verwalten</string>
+    <string name="widget_refresh">Aktualisieren</string>
+    <string name="tile_next_alarm">Nächster Wecker</string>
+    <string name="tile_no_alarm">Kein Wecker</string>
+    <string name="tile_tap_to_open">Tippen zum Öffnen</string>
+    <string name="tile_running">Läuft</string>
+    <string name="tile_paused">Pausiert</string>
+    <string name="rel_v1_8_4_title">v1.8.4 (Aktuelle Version)</string>
+    <string name="rel_v1_8_4_item1">Startbildschirm-Widget — zeigt den nächsten Wecker mit Schnellzugriffen auf Wecker, Timer &amp; Stoppuhr</string>
+    <string name="rel_v1_8_4_item2">Schnelleinstellungen-Kacheln — Kacheln in der Benachrichtigungsleiste für Wecker, Timer und Stoppuhr</string>
+    <string name="rel_v1_8_4_item3">Timer umbenennen — tippe auf jeden Timer-Namen für eine eigene Bezeichnung</string>
+    <string name="rel_v1_8_4_item4">Benachrichtigungs- &amp; Audio-Fix — kein Standard-Benachrichtigungston bei klingelndem Timer und keine verbleibenden Inaktiv-Meldungen</string>
+    <string name="setting_timer_auto_open_title">App bei Timer-Ende automatisch öffnen</string>
+    <string name="setting_timer_auto_open_subtitle">Beim Ablauf eines Timers automatisch zur App wechseln; sonst nur klingeln mit klickbarer Benachrichtigung</string>
 </resources>

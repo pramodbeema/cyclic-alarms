@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">İzinler ve Sistem Erişimi</string>
     <string name="setting_permissions_subtitle">Güvenilir alarm çalması ve kilit ekranı pencereleri için gereken izinleri yönetin</string>
     <string name="about_cyclic_alarms">Cyclic Alarms Hakkında</string>
-    <string name="about_cyclic_alarms_subtitle">Sürüm 1.8.3 • Sürüm notları, destek ve yapımcı bilgisi</string>
+    <string name="about_cyclic_alarms_subtitle">Sürüm 1.8.4 • Sürüm notları, destek ve yapımcı bilgisi</string>
     <string name="tinted">Tonlu</string>
     <string name="pure_white">Saf Beyaz</string>
 
@@ -208,7 +208,7 @@
     <string name="btn_change_time">Saati Değiştir</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">v1.8.3 (Geçerli Sürüm)</string>
+    <string name="rel_v1_8_3_title">v1.8.3 Sürüm Notları</string>
     <string name="rel_v1_8_2_title">v1.8.2 Sürüm Notları</string>
     <string name="rel_v1_8_1_title">v1.8.1 Sürüm Notları</string>
     <string name="rel_v1_8_title">v1.8 Sürüm Notları</string>
@@ -337,4 +337,24 @@
     <string name="rel_v1_0_item3">7 dahili ses ve özel ses dosyası desteği</string>
     <string name="rel_v1_0_item4">Ayarlanabilir erteleme ve titreşim</string>
     <string name="rel_v1_0_item5">Temizlenebilir alarm geçmişi kaydı</string>
+
+    <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
+    <string name="rename_timer_title">Sayacı Yeniden Adlandır</string>
+    <string name="widget_name">Cyclic Alarms Widget</string>
+    <string name="widget_description">Sonraki alarmı ve Sayaç ile Kronometre kısayollarını gösterir</string>
+    <string name="widget_next_alarm_label">Sonraki Alarm</string>
+    <string name="widget_tap_to_manage">Alarmları yönetmek için dokunun</string>
+    <string name="widget_refresh">Yenile</string>
+    <string name="tile_next_alarm">Sonraki Alarm</string>
+    <string name="tile_no_alarm">Alarm Yok</string>
+    <string name="tile_tap_to_open">Açmak için dokunun</string>
+    <string name="tile_running">Çalışıyor</string>
+    <string name="tile_paused">Duraklatıldı</string>
+    <string name="rel_v1_8_4_title">v1.8.4 (Güncel Sürüm)</string>
+    <string name="rel_v1_8_4_item1">Ana Ekran Widget\'ı — sonraki alarmı ve Sayaç ile Kronometre kısayollarını gösterir</string>
+    <string name="rel_v1_8_4_item2">Hızlı Ayarlar Bildirim Kutucukları — Sonraki Alarm, Sayaç ve Kronometre için hızlı ayarlar paneli kutucukları</string>
+    <string name="rel_v1_8_4_item3">Sayaçları Yeniden Adlandır — özel ad vermek için herhangi bir sayaç başlığına dokunun</string>
+    <string name="rel_v1_8_4_item4">Bildirim ve Ses Düzeltmesi — çalan sayaç üzerindeki ek bildirim sesi ve kapatıldıktan sonra kalan bildirimler temizlendi</string>
+    <string name="setting_timer_auto_open_title">Sayaç bitince uygulamayı otomatik aç</string>
+    <string name="setting_timer_auto_open_subtitle">Sayaç bittiğinde uygulamaya otomatik geç; kapalıysa tıklanabilir bildirimle çalar</string>
 </resources>

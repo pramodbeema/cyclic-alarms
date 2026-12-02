@@ -12,6 +12,7 @@ import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import com.example.MainActivity
 import com.example.audio.SynthPlayer
+import com.example.util.WidgetTileSyncHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -31,6 +32,7 @@ data class TimerInstance(
     val remainingMs: Long = 0L,
     val isRunning: Boolean = false,
     val isFinished: Boolean = false,
+    val isCustomLabel: Boolean = false,
 )
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -58,14 +60,14 @@ object TimerStopwatchState {
     fun addTimer(): Int {
         val newId = (_timers.value.maxOfOrNull { it.id } ?: -1) + 1
         val newIndex = _timers.value.size + 1
-        _timers.value = _timers.value + TimerInstance(id = newId, label = "Timer $newIndex")
+        _timers.value = _timers.value + TimerInstance(id = newId, label = "Timer $newIndex", isCustomLabel = false)
         return newId
     }
 
     fun removeTimer(id: Int) {
         val remaining = _timers.value.filter { it.id != id }
         _timers.value = remaining.mapIndexed { index, timer ->
-            if (timer.label.startsWith("Timer")) {
+            if (!timer.isCustomLabel) {
                 timer.copy(label = "Timer ${index + 1}")
             } else timer
         }
@@ -111,7 +113,16 @@ object TimerStopwatchState {
     }
 
     fun updateLabel(id: Int, label: String) {
-        _timers.value = _timers.value.map { t -> if (t.id == id) t.copy(label = label) else t }
+        val trimmed = label.trim()
+        _timers.value = _timers.value.mapIndexed { index, t ->
+            if (t.id == id) {
+                if (trimmed.isNotEmpty()) {
+                    t.copy(label = trimmed, isCustomLabel = true)
+                } else {
+                    t.copy(label = "Timer ${index + 1}", isCustomLabel = false)
+                }
+            } else t
+        }
     }
 
     // Internal tick — called by service
@@ -157,6 +168,15 @@ object TimerStopwatchState {
         return _timers.value.any { it.isRunning } || _swRunning.value
     }
 
+    fun isAnyTimerFinished(): Boolean {
+        return _timers.value.any { it.isFinished }
+    }
+
+    /** True only when at least one timer/stopwatch is actively running OR a timer is finished & alerting. */
+    fun hasActiveForegroundWork(): Boolean {
+        return isAnythingRunning() || isAnyTimerFinished()
+    }
+
     fun hasActiveOrPausedSession(): Boolean {
         val hasTimers = _timers.value.any { it.isRunning || (it.remainingMs < it.totalMs && !it.isFinished) }
         val hasStopwatch = _swRunning.value || _swElapsedMs.value > 0L
@@ -181,12 +201,22 @@ class TimerStopwatchService : Service() {
     private var tickJob: Job? = null
     private val TICK_MS = 20L
     private val NOTIF_ID = 2001
+    private val SILENT_NOTIF_ID = 2002
+    private val ALERT_NOTIF_ID = 2003
     private val CHANNEL_ID = "timer_stopwatch_channel"
+    private val ALERT_CHANNEL_ID = "timer_alert_channel_v2"
+    private val LEGACY_ALERT_CHANNEL_ID = "timer_alert_channel"
+    private val SILENT_CHANNEL_ID = "timer_silent_bg_channel"
 
     companion object {
         const val ACTION_START = "TS_START"
         const val ACTION_STOP_SELF = "TS_STOP_SELF"
         const val ACTION_STOP_ALERT = "TS_STOP_ALERT"
+        const val ACTION_SYNC_OR_STOP = "TS_SYNC_OR_STOP"
+
+        @Volatile
+        var isServiceRunning: Boolean = false
+            private set
 
         fun start(context: Context) {
             val intent = Intent(context, TimerStopwatchService::class.java).apply {
@@ -200,28 +230,74 @@ class TimerStopwatchService : Service() {
         }
 
         fun stop(context: Context) {
-            val intent = Intent(context, TimerStopwatchService::class.java).apply {
-                action = ACTION_STOP_SELF
+            cancelNotificationsStatic(context)
+            if (isServiceRunning) {
+                val intent = Intent(context, TimerStopwatchService::class.java).apply {
+                    action = ACTION_STOP_SELF
+                }
+                try {
+                    context.startService(intent)
+                } catch (_: Exception) {}
+            } else {
+                TimerStopwatchState.stopAll()
             }
-            context.startService(intent)
+            WidgetTileSyncHelper.refreshTilesAndWidgets(context)
         }
 
         fun stopAlert(context: Context) {
-            val intent = Intent(context, TimerStopwatchService::class.java).apply {
-                action = ACTION_STOP_ALERT
+            if (isServiceRunning) {
+                val intent = Intent(context, TimerStopwatchService::class.java).apply {
+                    action = ACTION_STOP_ALERT
+                }
+                try {
+                    context.startService(intent)
+                } catch (_: Exception) {
+                    SynthPlayer.stop()
+                    TimerStopwatchState.resetFinishedTimers()
+                    cancelNotificationsStatic(context)
+                }
+            } else {
+                SynthPlayer.stop()
+                TimerStopwatchState.resetFinishedTimers()
+                cancelNotificationsStatic(context)
             }
-            context.startService(intent)
+            WidgetTileSyncHelper.refreshTilesAndWidgets(context)
+        }
+
+        /** Synchronizes or tears down the foreground service if nothing is running or finished,
+         *  ensuring zero lingering non-running notifications in the shade while keeping paused states in memory. */
+        fun syncOrStop(context: Context) {
+            if (!TimerStopwatchState.hasActiveForegroundWork()) {
+                cancelNotificationsStatic(context)
+            }
+            if (isServiceRunning) {
+                val intent = Intent(context, TimerStopwatchService::class.java).apply {
+                    action = ACTION_SYNC_OR_STOP
+                }
+                try {
+                    context.startService(intent)
+                } catch (_: Exception) {}
+            }
+            WidgetTileSyncHelper.refreshTilesAndWidgets(context)
         }
 
         fun stopIfIdle(context: Context) {
-            if (!TimerStopwatchState.hasActiveOrPausedSession()) {
-                stop(context)
-            }
+            syncOrStop(context)
+        }
+
+        private fun cancelNotificationsStatic(context: Context) {
+            try {
+                val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                nm.cancel(2001)
+                nm.cancel(2002)
+                nm.cancel(2003)
+            } catch (_: Exception) {}
         }
     }
 
     override fun onCreate() {
         super.onCreate()
+        isServiceRunning = true
         createNotificationChannel()
     }
 
@@ -230,8 +306,8 @@ class TimerStopwatchService : Service() {
             ACTION_STOP_SELF -> {
                 stopAlertSound()
                 TimerStopwatchState.stopAll()
-                stopForeground(STOP_FOREGROUND_REMOVE)
-                stopSelf()
+                stopAndClearNotifications()
+                WidgetTileSyncHelper.refreshTilesAndWidgets(this)
                 return START_NOT_STICKY
             }
             ACTION_STOP_ALERT -> {
@@ -241,21 +317,63 @@ class TimerStopwatchService : Service() {
                 //    isAlertActive to become false in MainActivity, which then calls
                 //    moveTaskToBack(true) AFTER the screen can dim/keyguard can re-engage.
                 TimerStopwatchState.resetFinishedTimers()
-                if (!TimerStopwatchState.hasActiveOrPausedSession()) {
-                    stopForeground(STOP_FOREGROUND_REMOVE)
-                    stopSelf()
+                WidgetTileSyncHelper.refreshTilesAndWidgets(this)
+                if (!TimerStopwatchState.hasActiveForegroundWork()) {
+                    stopAndClearNotifications()
                     return START_NOT_STICKY
-                } else if (!TimerStopwatchState.isAnythingRunning()) {
+                } else {
                     val notifMgr = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-                    notifMgr.notify(NOTIF_ID, buildNotification())
+                    notifMgr.cancel(SILENT_NOTIF_ID)
+                    notifMgr.cancel(ALERT_NOTIF_ID)
+                    startForeground(NOTIF_ID, buildNotification())
+                    return START_STICKY
+                }
+            }
+            ACTION_SYNC_OR_STOP -> {
+                WidgetTileSyncHelper.refreshTilesAndWidgets(this)
+                if (!TimerStopwatchState.hasActiveForegroundWork() && !isPlayingAlert) {
+                    stopAlertSound()
+                    stopAndClearNotifications()
+                    return START_NOT_STICKY
+                } else if (!isFullScreenActivityActive && !TimerStopwatchState.isAnyTimerFinished()) {
+                    val notifMgr = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+                    notifMgr.cancel(SILENT_NOTIF_ID)
+                    notifMgr.cancel(ALERT_NOTIF_ID)
+                    startForeground(NOTIF_ID, buildNotification())
                 }
                 return START_STICKY
             }
         }
 
+        if (!TimerStopwatchState.hasActiveForegroundWork() && !isPlayingAlert) {
+            stopAndClearNotifications()
+            return START_NOT_STICKY
+        }
+
         startForeground(NOTIF_ID, buildNotification())
         startTicking()
+        WidgetTileSyncHelper.refreshTilesAndWidgets(this)
         return START_STICKY
+    }
+
+    private fun stopAndClearNotifications() {
+        tickJob?.cancel()
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+            } else {
+                @Suppress("DEPRECATION")
+                stopForeground(true)
+            }
+        } catch (_: Exception) {}
+        try {
+            val notifMgr = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+            notifMgr.cancel(NOTIF_ID)
+            notifMgr.cancel(SILENT_NOTIF_ID)
+            notifMgr.cancel(ALERT_NOTIF_ID)
+        } catch (_: Exception) {}
+        isServiceRunning = false
+        stopSelf()
     }
 
     private fun startTicking() {
@@ -268,23 +386,26 @@ class TimerStopwatchService : Service() {
                 TimerStopwatchState.tickStopwatch(TICK_MS)
 
                 // Play alert sound for each finished timer
-                finishedTimers.forEach { _ ->
+                if (finishedTimers.isNotEmpty()) {
                     playTimerFinishSound()
+                    WidgetTileSyncHelper.refreshTilesAndWidgets(this@TimerStopwatchService)
                 }
 
-                // If nothing is running or paused, and no finished timer alert is ringing, shut down service cleanly
-                if (!TimerStopwatchState.hasActiveOrPausedSession() && !isPlayingAlert) {
-                    stopForeground(STOP_FOREGROUND_REMOVE)
-                    stopSelf()
+                // If nothing is actively running AND no timer alert is ringing, shut down service & clear notifications
+                if (!TimerStopwatchState.hasActiveForegroundWork() && !isPlayingAlert) {
+                    stopAndClearNotifications()
+                    WidgetTileSyncHelper.refreshTilesAndWidgets(this@TimerStopwatchService)
                     break
                 }
 
-                // Update notification every ~500ms (every 25 ticks at 20ms each)
+                // Update progress notification every ~500ms ONLY when no finished heads-up/full-screen UI is active
                 notifTickCounter++
-                if (notifTickCounter >= 25 || finishedTimers.isNotEmpty()) {
+                if (notifTickCounter >= 25) {
                     notifTickCounter = 0
-                    val notifMgr = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-                    notifMgr.notify(NOTIF_ID, buildNotification())
+                    if (!isFullScreenActivityActive && !TimerStopwatchState.isAnyTimerFinished()) {
+                        val notifMgr = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+                        notifMgr.notify(NOTIF_ID, buildNotification())
+                    }
                 }
             }
         }
@@ -292,9 +413,6 @@ class TimerStopwatchService : Service() {
 
     private var alertWakeLock: PowerManager.WakeLock? = null
     private var isPlayingAlert = false
-    // True once the full-screen timer-finish activity has been successfully launched.
-    // While true the foreground notification is rebuilt without a fullScreenIntent so
-    // the system does not show a redundant heads-up pop-up on top of the full-screen UI.
     private var isFullScreenActivityActive = false
 
     private fun stopAlertSound() {
@@ -314,8 +432,6 @@ class TimerStopwatchService : Service() {
             stopAlertSound()
 
             // Acquire FULL WakeLock to turn on the screen when timer goes off on locked device.
-            // ON_AFTER_RELEASE is intentionally omitted: releasing this lock must NOT extend
-            // the screen-on period, so the keyguard re-engages promptly once the alert is stopped.
             val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
             @Suppress("DEPRECATION")
             alertWakeLock = pm.newWakeLock(
@@ -343,25 +459,41 @@ class TimerStopwatchService : Service() {
                 vibrator.vibrate(longArrayOf(0, 500, 300, 500), -1)
             }
 
-            // Launch MainActivity full-screen to show timer-finish UI on the lock screen.
-            val launchIntent = Intent(this, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                        Intent.FLAG_ACTIVITY_CLEAR_TOP
-                action = "SHOW_TIMER_FINISH"
-                putExtra("NAVIGATE_TO_TAB", 1)
-            }
-            startActivity(launchIntent)
-            // Mark the full-screen activity as active so buildNotification() skips the
-            // fullScreenIntent, preventing a redundant heads-up notification from appearing
-            // on top of the already-visible full-screen ringing UI.
-            isFullScreenActivityActive = true
-            // Switch to the silent foreground notification so no banner appears alongside
-            // the full-screen ringing UI — that would be a duplicate alert.
+            val prefs = getSharedPreferences("alarm_settings", Context.MODE_PRIVATE)
+            val autoOpenOnFinish = prefs.getBoolean("timer_auto_open_on_finish", false)
+            val km = getSystemService(Context.KEYGUARD_SERVICE) as? android.app.KeyguardManager
+            val isLocked = km?.isKeyguardLocked == true
+
             val notifMgr = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            startForeground(SILENT_NOTIF_ID, buildSilentNotification())
-            notifMgr.cancel(NOTIF_ID)
-        } catch (_: Exception) {}
+
+            if (autoOpenOnFinish || isLocked) {
+                // Launch MainActivity full-screen when user opted in or when device is locked
+                val launchIntent = Intent(this, MainActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                            Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                            Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    action = "SHOW_TIMER_FINISH"
+                    putExtra("NAVIGATE_TO_TAB", 1)
+                }
+                startActivity(launchIntent)
+                isFullScreenActivityActive = true
+
+                // Switch foreground to silent minimal channel and clear NOTIF_ID/ALERT_NOTIF_ID
+                startForeground(SILENT_NOTIF_ID, buildSilentNotification())
+                notifMgr.cancel(NOTIF_ID)
+                notifMgr.cancel(ALERT_NOTIF_ID)
+            } else {
+                // User is in another app and disabled auto-open: ring in background and
+                // post a fresh heads-up push notification on ALERT_NOTIF_ID (no setSilent)
+                // so it pops up cleanly at the top of the screen.
+                isFullScreenActivityActive = false
+                startForeground(ALERT_NOTIF_ID, buildFinishedHeadsUpNotification())
+                notifMgr.cancel(NOTIF_ID)
+                notifMgr.cancel(SILENT_NOTIF_ID)
+            }
+        } catch (_: Exception) {
+            isFullScreenActivityActive = false
+        }
     }
 
     private fun buildNotification(): android.app.Notification {
@@ -371,16 +503,13 @@ class TimerStopwatchService : Service() {
         val swRunning = state.swRunning.value
         val hasFinished = finishedTimers.isNotEmpty() || isPlayingAlert
 
-        // Target tab: 1 (Timer) if any timer is running or finished, else 2 (Stopwatch) if swRunning, else 1
         val targetTab = if (swRunning && runningTimers.isEmpty() && !hasFinished) 2 else 1
 
         val notifTitle = when {
             hasFinished -> "Timer Finished!"
             runningTimers.isNotEmpty() && swRunning -> "Timer & Stopwatch"
             runningTimers.isNotEmpty() -> "Timer"
-            swRunning -> "Stopwatch"
-            state.swElapsedMs.value > 0L -> "Stopwatch (Paused)"
-            else -> "Timer (Paused)"
+            else -> "Stopwatch"
         }
 
         val launchIntent = Intent(this, MainActivity::class.java).apply {
@@ -397,10 +526,12 @@ class TimerStopwatchService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        // Only set fullScreenIntent when the full-screen activity has NOT yet been launched.
-        // Once the activity is showing, omit it so the system does not show a redundant
-        // heads-up / peek notification on top of the full-screen timer-finish UI.
-        val fullScreenIntent = if (hasFinished && !isFullScreenActivityActive) {
+        val prefs = getSharedPreferences("alarm_settings", Context.MODE_PRIVATE)
+        val autoOpenOnFinish = prefs.getBoolean("timer_auto_open_on_finish", false)
+        val km = getSystemService(Context.KEYGUARD_SERVICE) as? android.app.KeyguardManager
+        val isLocked = km?.isKeyguardLocked == true
+
+        val fullScreenIntent = if (hasFinished && !isFullScreenActivityActive && (autoOpenOnFinish || isLocked)) {
             PendingIntent.getActivity(
                 this, 8888,
                 launchIntent,
@@ -419,7 +550,7 @@ class TimerStopwatchService : Service() {
             val s = (t.remainingMs / 1_000L) % 60
             parts.add("${t.label}: ${if (h > 0) "%02d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)}")
         }
-        if (swRunning || (!hasFinished && runningTimers.isEmpty() && state.swElapsedMs.value > 0L)) {
+        if (swRunning) {
             val e = state.swElapsedMs.value
             val m = (e / 60_000L) % 60
             val s = (e / 1_000L) % 60
@@ -427,8 +558,7 @@ class TimerStopwatchService : Service() {
             parts.add("Stopwatch: %02d:%02d.%02d".format(m, s, cs))
         }
 
-        val text = if (parts.isNotEmpty()) parts.joinToString("  •  ") else "Paused"
-
+        val text = if (parts.isNotEmpty()) parts.joinToString("  •  ") else ""
         val channelToUse = if (hasFinished) ALERT_CHANNEL_ID else CHANNEL_ID
 
         val builder = NotificationCompat.Builder(this, channelToUse)
@@ -436,14 +566,12 @@ class TimerStopwatchService : Service() {
             .setContentTitle(notifTitle)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
-            .setOnlyAlertOnce(!hasFinished)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
             .setShowWhen(false)
             .setContentIntent(contentIntent)
 
         if (hasFinished) {
-            // Use PRIORITY_MAX only when we still need the system to pop up the fullScreenIntent
-            // (i.e. before the activity is launched). Once the full-screen UI is already showing,
-            // drop to DEFAULT priority to avoid a redundant heads-up notification.
             val finishedPriority = if (isFullScreenActivityActive)
                 NotificationCompat.PRIORITY_DEFAULT
             else
@@ -462,9 +590,8 @@ class TimerStopwatchService : Service() {
             builder.setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         }
 
-        val isAnythingRunning = TimerStopwatchState.isAnythingRunning() || hasFinished
-        if (isAnythingRunning) {
-            // Non-dismissible while actively running or finished — add Stop All action
+        val isActive = TimerStopwatchState.hasActiveForegroundWork() || isPlayingAlert
+        if (isActive) {
             val stopIntent = PendingIntent.getService(
                 this, 9999,
                 Intent(this, TimerStopwatchService::class.java).apply { action = ACTION_STOP_SELF },
@@ -477,7 +604,7 @@ class TimerStopwatchService : Service() {
         }
 
         val notif = builder.build()
-        if (isAnythingRunning) {
+        if (isActive) {
             notif.flags = notif.flags or
                 android.app.Notification.FLAG_NO_CLEAR or
                 android.app.Notification.FLAG_ONGOING_EVENT
@@ -485,28 +612,93 @@ class TimerStopwatchService : Service() {
         return notif
     }
 
-    private val ALERT_CHANNEL_ID = "timer_alert_channel"
-    // Minimum-importance channel used while the full-screen timer-finish UI is visible.
-    // IMPORTANCE_MIN means the notification satisfies the foreground-service requirement
-    // but is NOT shown in the status bar or shade — eliminating the duplicate alert.
-    private val SILENT_CHANNEL_ID = "timer_silent_bg_channel"
-    private val SILENT_NOTIF_ID = 2002
+    private fun buildFinishedHeadsUpNotification(): android.app.Notification {
+        val finishedTimers = TimerStopwatchState.timers.value.filter { it.isFinished }
+        val names = finishedTimers.map { it.label }.ifEmpty { listOf("Timer") }
+        val text = "Time's up for ${names.joinToString(", ")} • Tap to open"
+
+        val launchIntent = Intent(this, MainActivity::class.java).apply {
+            action = "SHOW_TIMER_FINISH"
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra("NAVIGATE_TO_TAB", 1)
+        }
+        val contentIntent = PendingIntent.getActivity(
+            this, 8892,
+            launchIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val stopAlertIntent = PendingIntent.getService(
+            this, 8893,
+            Intent(this, TimerStopwatchService::class.java).apply { action = ACTION_STOP_ALERT },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val builder = NotificationCompat.Builder(this, ALERT_CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+            .setContentTitle("Timer Finished!")
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(true)
+            .setOngoing(true)
+            .setContentIntent(contentIntent)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", stopAlertIntent)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            builder.setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+        }
+
+        val notif = builder.build()
+        notif.flags = notif.flags or
+            android.app.Notification.FLAG_NO_CLEAR or
+            android.app.Notification.FLAG_ONGOING_EVENT
+        return notif
+    }
 
     private fun buildSilentNotification(): android.app.Notification {
-        return androidx.core.app.NotificationCompat.Builder(this, SILENT_CHANNEL_ID)
+        val launchIntent = Intent(this, MainActivity::class.java).apply {
+            action = "SHOW_TIMER_FINISH"
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra("NAVIGATE_TO_TAB", 1)
+        }
+        val contentIntent = PendingIntent.getActivity(
+            this, 8890,
+            launchIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val stopAlertIntent = PendingIntent.getService(
+            this, 8891,
+            Intent(this, TimerStopwatchService::class.java).apply { action = ACTION_STOP_ALERT },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return NotificationCompat.Builder(this, SILENT_CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle("Timer")
-            .setContentText("Timer alert active")
-            .setPriority(androidx.core.app.NotificationCompat.PRIORITY_MIN)
+            .setContentText("Timer alert active • Tap to open")
+            .setPriority(NotificationCompat.PRIORITY_MIN)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setSilent(true)
+            .setContentIntent(contentIntent)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", stopAlertIntent)
             .build()
     }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+
+            // Delete legacy alert channel that had system notification sound enabled
+            try {
+                manager.deleteNotificationChannel(LEGACY_ALERT_CHANNEL_ID)
+            } catch (_: Exception) {}
 
             val standardChannel = NotificationChannel(
                 CHANNEL_ID,
@@ -515,23 +707,27 @@ class TimerStopwatchService : Service() {
             ).apply {
                 description = "Shows running timers and stopwatch in background"
                 setShowBadge(false)
+                setSound(null, null)
+                enableVibration(false)
                 lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
             }
             manager.createNotificationChannel(standardChannel)
 
+            // Silent alert channel (sound = null): SynthPlayer plays the actual alarm audio;
+            // Android MUST NOT play the default notification sound on top of the ringing timer!
             val alertChannel = NotificationChannel(
                 ALERT_CHANNEL_ID,
                 "Timer Finish Alert",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Alerts and shows lock screen popup when timer finishes"
+                description = "Shows lock screen popup when timer finishes (audio handled by app engine)"
                 setShowBadge(true)
+                setSound(null, null)
+                enableVibration(false)
                 lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
             }
             manager.createNotificationChannel(alertChannel)
 
-            // Silent background channel: satisfies foreground-service requirement while the
-            // full-screen ringing UI is visible. IMPORTANCE_MIN = never shown in status bar.
             val silentChannel = NotificationChannel(
                 SILENT_CHANNEL_ID,
                 "Timer Background (Silent)",
@@ -539,6 +735,8 @@ class TimerStopwatchService : Service() {
             ).apply {
                 description = "Silent foreground-service placeholder used when full-screen timer alert is active"
                 setShowBadge(false)
+                setSound(null, null)
+                enableVibration(false)
                 lockscreenVisibility = android.app.Notification.VISIBILITY_SECRET
             }
             manager.createNotificationChannel(silentChannel)
@@ -546,12 +744,14 @@ class TimerStopwatchService : Service() {
     }
 
     override fun onDestroy() {
+        isServiceRunning = false
         stopAlertSound()
         tickJob?.cancel()
         serviceJob.cancel()
-        // Clean up the silent foreground notification if it was used.
         val notifMgr = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        notifMgr.cancel(NOTIF_ID)
         notifMgr.cancel(SILENT_NOTIF_ID)
+        notifMgr.cancel(ALERT_NOTIF_ID)
         super.onDestroy()
     }
 

@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">権限とシステムアクセス</string>
     <string name="setting_permissions_subtitle">正確なアラーム鳴動とロック画面表示に必要な権限を管理</string>
     <string name="about_cyclic_alarms">Cyclic Alarms について</string>
-    <string name="about_cyclic_alarms_subtitle">バージョン 1.8.3 • リリースノート、サポート、開発者情報</string>
+    <string name="about_cyclic_alarms_subtitle">バージョン 1.8.4 • リリースノート、サポート、開発者情報</string>
     <string name="tinted">色付き</string>
     <string name="pure_white">ピュアホワイト</string>
 
@@ -208,7 +208,7 @@
     <string name="btn_change_time">時間を変更</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">v1.8.3（現在のバージョン）</string>
+    <string name="rel_v1_8_3_title">v1.8.3 リリースノート</string>
     <string name="rel_v1_8_2_title">v1.8.2 更新情報</string>
     <string name="rel_v1_8_1_title">v1.8.1 更新情報</string>
     <string name="rel_v1_8_title">v1.8 更新情報</string>
@@ -337,5 +337,25 @@
     <string name="rel_v1_0_item3">7種類の内蔵電子音とカスタムオーディオファイル対応</string>
     <string name="rel_v1_0_item4">スヌーズとバイブレーションのON/OFF設定</string>
     <string name="rel_v1_0_item5">消去可能なアラーム履歴ログ機能</string>
+
+    <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
+    <string name="rename_timer_title">タイマーの名前を変更</string>
+    <string name="widget_name">Cyclic Alarms ウィジェット</string>
+    <string name="widget_description">次のアラームとタイマー・ストップウォッチへのクイックアクセスを表示します</string>
+    <string name="widget_next_alarm_label">次のアラーム</string>
+    <string name="widget_tap_to_manage">タップしてアラームを管理</string>
+    <string name="widget_refresh">更新</string>
+    <string name="tile_next_alarm">次のアラーム</string>
+    <string name="tile_no_alarm">アラームなし</string>
+    <string name="tile_tap_to_open">タップして開く</string>
+    <string name="tile_running">実行中</string>
+    <string name="tile_paused">一時停止</string>
+    <string name="rel_v1_8_4_title">v1.8.4 (最新バージョン)</string>
+    <string name="rel_v1_8_4_item1">ホーム画面ウィジェット — 次のアラーム表示とタイマー・ストップウォッチのショートカットを追加</string>
+    <string name="rel_v1_8_4_item2">クイック設定通知タイル — 次のアラーム・タイマー・ストップウォッチ用のクイック設定タイルを追加</string>
+    <string name="rel_v1_8_4_item3">タイマー名の変更 — タイマー名をタップして自由に名前を付けられます</string>
+    <string name="rel_v1_8_4_item4">通知音と残留通知の修正 — タイマー鳴動時の通知音を無効化し、停止・一時停止後に非稼働通知が残らないよう修正</string>
+    <string name="setting_timer_auto_open_title">タイマー終了時にアプリを自動で開く</string>
+    <string name="setting_timer_auto_open_subtitle">終了時にアプリへ自動切り替えします。オフの場合はクリック可能な通知で鳴動します</string>
 </resources>
 

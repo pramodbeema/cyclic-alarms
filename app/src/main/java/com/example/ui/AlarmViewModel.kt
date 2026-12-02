@@ -46,9 +46,28 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
     private val _showHomeClock = MutableStateFlow(prefs.getBoolean("show_home_clock", false))
     val showHomeClock = _showHomeClock.asStateFlow()
 
+    // Auto-open app when a timer finishes while user is in another app
+    private val _timerAutoOpenOnFinish = MutableStateFlow(prefs.getBoolean("timer_auto_open_on_finish", false))
+    val timerAutoOpenOnFinish = _timerAutoOpenOnFinish.asStateFlow()
+
+    fun setTimerAutoOpenOnFinish(autoOpen: Boolean) {
+        _timerAutoOpenOnFinish.value = autoOpen
+        prefs.edit().putBoolean("timer_auto_open_on_finish", autoOpen).apply()
+    }
+
     // Alarm view mode: "CARDS" or "LIST"
     private val _alarmViewMode = MutableStateFlow(prefs.getString("alarm_view_mode", "CARDS") ?: "CARDS")
     val alarmViewMode = _alarmViewMode.asStateFlow()
+
+    // Timer view mode: compact list vs full cards
+    private val _timerCompactView = MutableStateFlow(prefs.getBoolean("timer_compact_view", false))
+    val timerCompactView = _timerCompactView.asStateFlow()
+
+    fun toggleTimerCompactView() {
+        val next = !_timerCompactView.value
+        _timerCompactView.value = next
+        prefs.edit().putBoolean("timer_compact_view", next).apply()
+    }
 
     fun setAlarmViewMode(mode: String) {
         _alarmViewMode.value = mode
@@ -121,6 +140,7 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
     fun setTimeFormat(format: String) {
         _timeFormat.value = format
         prefs.edit().putString("time_format", format).apply()
+        com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(getApplication())
     }
 
     fun setShowHomeClock(show: Boolean) {

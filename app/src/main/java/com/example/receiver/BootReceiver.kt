@@ -26,6 +26,7 @@ class BootReceiver : BroadcastReceiver() {
                             scheduler.schedule(alarm)
                         }
                     }
+                    com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(context)
                     Log.d("BootReceiver", "Successfully rescheduled alarms after boot.")
                 } catch (e: Exception) {
                     Log.e("BootReceiver", "Error rescheduling alarms on boot", e)

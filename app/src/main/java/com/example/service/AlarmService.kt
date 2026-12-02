@@ -355,7 +355,7 @@ class AlarmService : Service() {
             "Ringing since $timeStr"
         }
 
-        val notification = NotificationCompat.Builder(this, "alarm_channel")
+        val notification = NotificationCompat.Builder(this, "alarm_channel_v2")
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(notifTitle)
             .setContentText(notifText)
@@ -365,6 +365,8 @@ class AlarmService : Service() {
             .setOngoing(true)
             .setAutoCancel(false)
             .setShowWhen(false)
+            .setSilent(true)
+            .setOnlyAlertOnce(true)
             .setContentIntent(contentPendingIntent)
             .setFullScreenIntent(contentPendingIntent, true)
             .addAction(android.R.drawable.ic_menu_close_clear_cancel, getString(R.string.ringing_btn_dismiss), dismissPendingIntent)
@@ -632,7 +634,7 @@ class AlarmService : Service() {
         val subText = getString(R.string.snooze_notif_subtext, snoozeMinutes)
         val bigText = getString(R.string.snooze_notif_big_text, snoozedAtStr, snoozeMinutes, ringsAtStr)
 
-        val builder = NotificationCompat.Builder(this, "alarm_channel")
+        val builder = NotificationCompat.Builder(this, "alarm_channel_v2")
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(title)
             .setContentText(contentText)
@@ -643,6 +645,8 @@ class AlarmService : Service() {
             .setShowWhen(true)
             .setOngoing(true)
             .setAutoCancel(false)
+            .setSilent(true)
+            .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -663,7 +667,14 @@ class AlarmService : Service() {
 
     private fun stopAlarmResources() {
         try {
-            stopForeground(true)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+            } else {
+                @Suppress("DEPRECATION")
+                stopForeground(true)
+            }
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            nm.cancel(1001)
         } catch (_: Exception) {}
         SynthPlayer.stop()
         RingingState.stopRinging()
@@ -692,21 +703,26 @@ class AlarmService : Service() {
             Log.e("AlarmService", "Error releasing WakeLock", e)
         }
         wakeLock = null
+        com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(this)
     }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            try {
+                manager.deleteNotificationChannel("alarm_channel")
+            } catch (_: Exception) {}
             val channel = NotificationChannel(
-                "alarm_channel",
-                "Alarms & Timers",
+                "alarm_channel_v2",
+                "Alarms & Snooze",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Notification and sounds for scheduled alarms"
+                description = "Notifications and full-screen alerts for scheduled alarms"
                 setBypassDnd(true)
-                enableVibration(true)
+                setSound(null, null)
+                enableVibration(false)
                 lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
             }
-            val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             manager.createNotificationChannel(channel)
         }
     }

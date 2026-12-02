@@ -1,0 +1,5 @@
+- Home Screen Widget: displays your next scheduled alarm with quick shortcuts to Alarms, Timer, and Stopwatch
+- Quick Settings Notification Tiles: dedicated Android Quick Settings tiles for Next Alarm, Timer, and Stopwatch
+- Rename Timers & Compact Timer View: tap any timer label to give it a custom name, and toggle between full cards and compact timer rows
+- Timer Auto-Open Setting: choose whether finished timers auto-open the app or ring with a clickable heads-up push notification banner
+- Clean Notifications & Audio: eliminated extra notification chimes over ringing timers and removed lingering non-running notifications after dismiss or pause

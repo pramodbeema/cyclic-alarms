@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Permissões e acesso ao sistema</string>
     <string name="setting_permissions_subtitle">Gerencie o acesso do sistema necessário para alarmes pontuais e tela de bloqueio</string>
     <string name="about_cyclic_alarms">Sobre o Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Versão 1.8.3 • Notas da versão, suporte e criador</string>
+    <string name="about_cyclic_alarms_subtitle">Versão 1.8.4 • Notas da versão, suporte e criador</string>
     <string name="tinted">Matizado</string>
     <string name="pure_white">Branco Puro</string>
 
@@ -208,7 +208,7 @@
     <string name="btn_change_time">Alterar horário</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">v1.8.3 (Versão atual)</string>
+    <string name="rel_v1_8_3_title">Notas da versão v1.8.3</string>
     <string name="rel_v1_8_2_title">Notas da versão v1.8.2</string>
     <string name="rel_v1_8_1_title">Notas da versão v1.8.1</string>
     <string name="rel_v1_8_title">Notas da versão v1.8</string>
@@ -337,4 +337,24 @@
     <string name="rel_v1_0_item3">7 sons sintetizados integrados e suporte a arquivos de áudio externos</string>
     <string name="rel_v1_0_item4">Soneca e vibração configuráveis</string>
     <string name="rel_v1_0_item5">Histórico de alarmes com opção de limpeza</string>
+
+    <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
+    <string name="rename_timer_title">Renomear Temporizador</string>
+    <string name="widget_name">Widget Cyclic Alarms</string>
+    <string name="widget_description">Exibe o próximo alarme e atalhos rápidos para Temporizador e Cronômetro</string>
+    <string name="widget_next_alarm_label">Próximo Alarme</string>
+    <string name="widget_tap_to_manage">Toque para gerenciar alarmes</string>
+    <string name="widget_refresh">Atualizar</string>
+    <string name="tile_next_alarm">Próximo Alarme</string>
+    <string name="tile_no_alarm">Sem alarme</string>
+    <string name="tile_tap_to_open">Toque para abrir</string>
+    <string name="tile_running">Em execução</string>
+    <string name="tile_paused">Pausado</string>
+    <string name="rel_v1_8_4_title">v1.8.4 (Versão Atual)</string>
+    <string name="rel_v1_8_4_item1">Widget na Tela Inicial — exibe o próximo alarme e atalhos rápidos para Alarmes, Temporizador e Cronômetro</string>
+    <string name="rel_v1_8_4_item2">Blocos de Configurações Rápidas — atalhos na barra de notificações para Próximo Alarme, Temporizador e Cronômetro</string>
+    <string name="rel_v1_8_4_item3">Renomear Temporizadores — toque no título de qualquer temporizador para personalizá-lo</string>
+    <string name="rel_v1_8_4_item4">Correção de áudio e notificações — removido som extra de notificação no temporizador e notificações residuais ao pausar ou dispensar</string>
+    <string name="setting_timer_auto_open_title">Abrir app ao terminar temporizador</string>
+    <string name="setting_timer_auto_open_subtitle">Mudar para o app automaticamente ao finalizar; caso contrário, tocar com notificação clicável</string>
 </resources>

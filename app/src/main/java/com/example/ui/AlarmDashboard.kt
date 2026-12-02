@@ -132,6 +132,8 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     val appLanguage      by viewModel.appLanguage.collectAsStateWithLifecycle()
     val showHomeClock    by viewModel.showHomeClock.collectAsStateWithLifecycle()
     val alarmViewMode    by viewModel.alarmViewMode.collectAsStateWithLifecycle()
+    val timerCompactView by viewModel.timerCompactView.collectAsStateWithLifecycle()
+    val timerAutoOpenOnFinish by viewModel.timerAutoOpenOnFinish.collectAsStateWithLifecycle()
     var selectedThemeForSetup by remember { mutableStateOf(themeMode) }
     var selectedLanguageForSetup by remember { mutableStateOf(appLanguage) }
 
@@ -715,7 +717,13 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             }
                         }
                     }
-                    1 -> { TimerScreen(bottomPadding = padding.calculateBottomPadding()) }
+                    1 -> {
+                        TimerScreen(
+                            bottomPadding = padding.calculateBottomPadding(),
+                            isCompactView = timerCompactView,
+                            onToggleCompactView = { viewModel.toggleTimerCompactView() }
+                        )
+                    }
                     2 -> { StopwatchScreen(bottomPadding = padding.calculateBottomPadding()) }
                     3 -> {
                         SettingsPageView(
@@ -733,6 +741,8 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             },
                             showHomeClock = showHomeClock,
                             onShowHomeClockChange = { viewModel.setShowHomeClock(it) },
+                            timerAutoOpenOnFinish = timerAutoOpenOnFinish,
+                            onTimerAutoOpenOnFinishChange = { viewModel.setTimerAutoOpenOnFinish(it) },
                             currentSubpage = settingsSubpage,
                             onSubpageChange = { settingsSubpage = it }
                         )
@@ -2214,6 +2224,8 @@ fun SettingsPageView(
     onLanguageChange: (String) -> Unit = {},
     showHomeClock: Boolean = false,
     onShowHomeClockChange: (Boolean) -> Unit = {},
+    timerAutoOpenOnFinish: Boolean = false,
+    onTimerAutoOpenOnFinishChange: (Boolean) -> Unit = {},
     currentSubpage: String? = null,
     onSubpageChange: (String?) -> Unit = {}
 ) {
@@ -2634,6 +2646,42 @@ fun SettingsPageView(
                     )
                 )
             }
+
+            Spacer(Modifier.height(10.dp))
+            HorizontalDivider(color = c.outlineColor.copy(alpha = 0.5f))
+            Spacer(Modifier.height(10.dp))
+
+            // Toggle to auto-open app when a timer finishes while in another app
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.setting_timer_auto_open_title),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        color = c.textPrimary
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        stringResource(R.string.setting_timer_auto_open_subtitle),
+                        fontSize = 11.sp,
+                        color = c.textSecondary
+                    )
+                }
+                Switch(
+                    checked = timerAutoOpenOnFinish,
+                    onCheckedChange = onTimerAutoOpenOnFinishChange,
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = Color.White,
+                        checkedTrackColor = BrandBlue,
+                        uncheckedThumbColor = c.textDisabled,
+                        uncheckedTrackColor = c.surfaceVariant
+                    )
+                )
+            }
         }
 
         // ── PERMISSIONS & SYSTEM ACCESS ──
@@ -2848,7 +2896,11 @@ private fun PermissionGateItem(
 //  MULTI-TIMER SCREEN (Supports up to 5 concurrent timers)
 // ════════════════════════════════════════════════════════
 @Composable
-fun TimerScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
+fun TimerScreen(
+    bottomPadding: androidx.compose.ui.unit.Dp = 0.dp,
+    isCompactView: Boolean = false,
+    onToggleCompactView: () -> Unit = {}
+) {
     val c = LocalAppColors.current
     val context = LocalContext.current
     val timers by com.example.service.TimerStopwatchState.timers.collectAsStateWithLifecycle()
@@ -2875,7 +2927,7 @@ fun TimerScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             .verticalScroll(rememberScrollState())
             .padding(bottom = bottomPadding + 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(if (isCompactView) 8.dp else 16.dp)
     ) {
         Spacer(Modifier.height(4.dp))
         Row(
@@ -2892,19 +2944,35 @@ fun TimerScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
                 color = c.textSecondary,
                 letterSpacing = 1.2.sp
             )
-            if (timers.size < 5) {
-                Button(
-                    onClick = {
-                        val newId = com.example.service.TimerStopwatchState.addTimer()
-                        com.example.service.TimerStopwatchState.setTimerDuration(newId, 5 * 60 * 1000L)
-                    },
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                IconButton(
+                    onClick = onToggleCompactView,
+                    modifier = Modifier.size(34.dp)
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.add_timer), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Icon(
+                        imageVector = if (isCompactView) Icons.Default.ViewAgenda else Icons.AutoMirrored.Filled.List,
+                        contentDescription = "Toggle Compact Timer View",
+                        tint = c.textSecondary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                if (timers.size < 5) {
+                    Button(
+                        onClick = {
+                            val newId = com.example.service.TimerStopwatchState.addTimer()
+                            com.example.service.TimerStopwatchState.setTimerDuration(newId, 5 * 60 * 1000L)
+                        },
+                        shape = RoundedCornerShape(10.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text(stringResource(R.string.add_timer), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }
@@ -2914,30 +2982,38 @@ fun TimerScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
                 timer = timer,
                 displayIndex = index + 1,
                 canRemove = timers.size > 1,
+                isCompactView = isCompactView,
                 onStart = {
                     com.example.service.TimerStopwatchState.startTimer(timer.id)
                     com.example.service.TimerStopwatchService.start(context)
                 },
                 onPause = {
                     com.example.service.TimerStopwatchState.pauseTimer(timer.id)
+                    com.example.service.TimerStopwatchService.syncOrStop(context)
                 },
                 onReset = {
-                    // stopAlert sends ACTION_STOP_ALERT to the service which:
-                    //   1. releases the wake lock (stopAlertSound)
-                    //   2. resets finished timers (resetFinishedTimers)
-                    // This ordering ensures moveTaskToBack fires AFTER the screen can keyguard.
-                    com.example.service.TimerStopwatchService.stopAlert(context)
-                    com.example.service.TimerStopwatchService.stopIfIdle(context)
+                    if (timer.isFinished) {
+                        com.example.service.TimerStopwatchService.stopAlert(context)
+                    } else {
+                        com.example.service.TimerStopwatchState.resetTimer(timer.id)
+                        com.example.service.TimerStopwatchService.syncOrStop(context)
+                    }
                 },
                 onClear = {
-                    // Same ordering fix as onReset: let the service reset state after releasing wake lock.
                     com.example.service.TimerStopwatchService.stopAlert(context)
-                    com.example.service.TimerStopwatchService.stopIfIdle(context)
                 },
                 onRemove = {
-                    com.example.service.TimerStopwatchService.stopAlert(context)
+                    val wasFinished = timer.isFinished
                     com.example.service.TimerStopwatchState.removeTimer(timer.id)
-                    com.example.service.TimerStopwatchService.stopIfIdle(context)
+                    if (wasFinished) {
+                        com.example.service.TimerStopwatchService.stopAlert(context)
+                    } else {
+                        com.example.service.TimerStopwatchService.syncOrStop(context)
+                    }
+                },
+                onRename = { newName ->
+                    com.example.service.TimerStopwatchState.updateLabel(timer.id, newName)
+                    com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(context)
                 },
                 onSetDuration = { ms ->
                     com.example.service.TimerStopwatchState.setTimerDuration(timer.id, ms)
@@ -2952,17 +3028,21 @@ private fun MultiTimerCard(
     timer: com.example.service.TimerInstance,
     displayIndex: Int = 1,
     canRemove: Boolean,
+    isCompactView: Boolean = false,
     onStart: () -> Unit,
     onPause: () -> Unit,
     onReset: () -> Unit,
     onClear: () -> Unit,
     onRemove: () -> Unit,
+    onRename: (String) -> Unit,
     onSetDuration: (Long) -> Unit
 ) {
     val c = LocalAppColors.current
-    var inputHours by remember(timer.id) { mutableStateOf("%02d".format(timer.totalMs / 3_600_000L)) }
-    var inputMinutes by remember(timer.id) { mutableStateOf("%02d".format((timer.totalMs / 60_000L) % 60)) }
-    var inputSeconds by remember(timer.id) { mutableStateOf("%02d".format((timer.totalMs / 1_000L) % 60)) }
+    var inputHours by remember(timer.id, timer.totalMs) { mutableStateOf("%02d".format(timer.totalMs / 3_600_000L)) }
+    var inputMinutes by remember(timer.id, timer.totalMs) { mutableStateOf("%02d".format((timer.totalMs / 60_000L) % 60)) }
+    var inputSeconds by remember(timer.id, timer.totalMs) { mutableStateOf("%02d".format((timer.totalMs / 1_000L) % 60)) }
+    var showRenameDialog by remember { mutableStateOf(false) }
+    var showDurationDialog by remember { mutableStateOf(false) }
 
     val progress = if (timer.totalMs == 0L) 0f else (timer.remainingMs.toFloat() / timer.totalMs.toFloat())
     val remH = timer.remainingMs / 3_600_000L
@@ -2975,6 +3055,259 @@ private fun MultiTimerCard(
         animationSpec = infiniteRepeatable(tween(500, easing = LinearEasing)), label = "flash"
     )
     val displayAlpha = if (timer.isFinished) flashAlpha else 1f
+
+    val timerLabel = if (!timer.isCustomLabel) {
+        stringResource(R.string.timer_default_name, displayIndex)
+    } else timer.label
+
+    if (showRenameDialog) {
+        var draftName by remember { mutableStateOf(if (timer.isCustomLabel) timer.label else "") }
+        AlertDialog(
+            onDismissRequest = { showRenameDialog = false },
+            containerColor = c.surfaceColor,
+            title = {
+                Text(
+                    stringResource(R.string.rename_timer_title),
+                    fontWeight = FontWeight.ExtraBold,
+                    color = c.textPrimary,
+                    fontSize = 16.sp
+                )
+            },
+            text = {
+                OutlinedTextField(
+                    value = draftName,
+                    onValueChange = { if (it.length <= 40) draftName = it },
+                    placeholder = { Text(timerLabel, color = c.textSecondary) },
+                    singleLine = true,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = BrandBlue,
+                        unfocusedBorderColor = c.outlineColor,
+                        focusedTextColor = c.textPrimary,
+                        unfocusedTextColor = c.textPrimary
+                    )
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        onRename(draftName)
+                        showRenameDialog = false
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue)
+                ) {
+                    Text(stringResource(R.string.save), fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRenameDialog = false }) {
+                    Text(stringResource(R.string.cancel), color = c.textSecondary)
+                }
+            }
+        )
+    }
+
+    if (showDurationDialog) {
+        var dH by remember { mutableStateOf("%02d".format(timer.totalMs / 3_600_000L)) }
+        var dM by remember { mutableStateOf("%02d".format((timer.totalMs / 60_000L) % 60)) }
+        var dS by remember { mutableStateOf("%02d".format((timer.totalMs / 1_000L) % 60)) }
+        AlertDialog(
+            onDismissRequest = { showDurationDialog = false },
+            containerColor = c.surfaceColor,
+            title = {
+                Text(
+                    timerLabel,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = c.textPrimary,
+                    fontSize = 16.sp
+                )
+            },
+            text = {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        TimerInputField(
+                            value = dH, label = stringResource(R.string.unit_hh), tag = "dlg_h_${timer.id}",
+                            onValueChange = { if (it.length <= 2 && it.all(Char::isDigit)) dH = it }
+                        )
+                        Text(":", fontSize = 22.sp, fontWeight = FontWeight.Black, color = BrandBlue, modifier = Modifier.padding(horizontal = 2.dp))
+                        TimerInputField(
+                            value = dM, label = stringResource(R.string.unit_mm), tag = "dlg_m_${timer.id}",
+                            onValueChange = { if (it.length <= 2 && it.all(Char::isDigit)) dM = it }
+                        )
+                        Text(":", fontSize = 22.sp, fontWeight = FontWeight.Black, color = BrandBlue, modifier = Modifier.padding(horizontal = 2.dp))
+                        TimerInputField(
+                            value = dS, label = stringResource(R.string.unit_ss), tag = "dlg_s_${timer.id}",
+                            onValueChange = { if (it.length <= 2 && it.all(Char::isDigit)) dS = it }
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("1m" to 60_000L, "5m" to 300_000L, "10m" to 600_000L, "15m" to 900_000L).forEach { (lbl, ms) ->
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(BrandBlue.copy(alpha = 0.12f))
+                                    .border(BorderStroke(1.dp, BrandBlue.copy(alpha = 0.3f)), RoundedCornerShape(10.dp))
+                                    .clickable {
+                                        dH = "%02d".format(ms / 3_600_000L)
+                                        dM = "%02d".format((ms / 60_000L) % 60)
+                                        dS = "00"
+                                    }
+                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                            ) {
+                                Text(lbl, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val ms = ((dH.toLongOrNull() ?: 0L) * 3600 + (dM.toLongOrNull() ?: 0L) * 60 + (dS.toLongOrNull() ?: 0L)) * 1000L
+                        onSetDuration(ms)
+                        showDurationDialog = false
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue)
+                ) {
+                    Text(stringResource(R.string.save), fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDurationDialog = false }) {
+                    Text(stringResource(R.string.cancel), color = c.textSecondary)
+                }
+            }
+        )
+    }
+
+    if (isCompactView) {
+        val isIdle = !timer.isRunning && timer.remainingMs == timer.totalMs && !timer.isFinished
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(c.surfaceColor)
+                .border(
+                    BorderStroke(
+                        1.dp,
+                        if (timer.isFinished) DeleteRed else if (timer.isRunning) BrandBlue else c.outlineColor
+                    ),
+                    RoundedCornerShape(12.dp)
+                )
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable { showRenameDialog = true }
+                            .padding(horizontal = 2.dp, vertical = 1.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = timerLabel,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (timer.isRunning) CyclicAccent else c.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Icon(
+                            imageVector = Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.rename_timer_title),
+                            tint = c.textSecondary,
+                            modifier = Modifier.size(11.dp)
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = if (isIdle) Modifier.clip(RoundedCornerShape(6.dp)).clickable { showDurationDialog = true } else Modifier
+                    ) {
+                        Text(
+                            text = String.format("%02d:%02d:%02d", remH, remM, remS),
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Black,
+                            fontFamily = FontFamily.Monospace,
+                            color = (if (timer.isFinished) DeleteRed else c.textPrimary).copy(alpha = displayAlpha)
+                        )
+                        if (timer.isFinished) {
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                stringResource(R.string.times_up),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = DeleteRed.copy(alpha = displayAlpha)
+                            )
+                        }
+                    }
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    IconButton(
+                        onClick = onReset,
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(RoundedCornerShape(9.dp))
+                            .border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(9.dp))
+                    ) {
+                        Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.reset), tint = c.textSecondary, modifier = Modifier.size(16.dp))
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(if (timer.isFinished) DeleteRed else if (timer.isRunning) WarningAmber else BrandBlue)
+                            .clickable {
+                                if (timer.isFinished) onClear()
+                                else if (timer.isRunning) onPause()
+                                else onStart()
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = if (timer.isFinished) Icons.Default.Close else if (timer.isRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = null,
+                            tint = if (timer.isFinished) Color.White else Color(0xFF003166),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+
+                    if (canRemove) {
+                        IconButton(onClick = onRemove, modifier = Modifier.size(30.dp)) {
+                            Icon(Icons.Default.Delete, contentDescription = "Delete Timer", tint = DeleteRed, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
+
+            LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .clip(RoundedCornerShape(2.dp)),
+                color = if (timer.isFinished) DeleteRed else BrandBlue,
+                trackColor = c.surfaceVariant,
+            )
+        }
+        return
+    }
 
     Column(
         modifier = Modifier
@@ -2998,15 +3331,29 @@ private fun MultiTimerCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val timerLabel = if (timer.label.startsWith("Timer")) {
-                stringResource(R.string.timer_default_name, displayIndex)
-            } else timer.label
-            Text(
-                text = timerLabel,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = if (timer.isRunning) CyclicAccent else c.textPrimary
-            )
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { showRenameDialog = true }
+                    .padding(horizontal = 6.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = timerLabel,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (timer.isRunning) CyclicAccent else c.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(Modifier.width(5.dp))
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = stringResource(R.string.rename_timer_title),
+                    tint = c.textSecondary,
+                    modifier = Modifier.size(13.dp)
+                )
+            }
             if (canRemove) {
                 IconButton(onClick = onRemove, modifier = Modifier.size(28.dp)) {
                     Icon(Icons.Default.Delete, contentDescription = "Delete Timer", tint = DeleteRed, modifier = Modifier.size(16.dp))
@@ -3280,6 +3627,7 @@ fun StopwatchScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
                     playClickBeep()
                     if (isRunning) {
                         com.example.service.TimerStopwatchState.pauseStopwatch()
+                        com.example.service.TimerStopwatchService.syncOrStop(context)
                     } else {
                         com.example.service.TimerStopwatchState.startStopwatch()
                         com.example.service.TimerStopwatchService.start(context)
@@ -3386,7 +3734,7 @@ fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Beema's FINCON", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
                 Spacer(Modifier.width(8.dp))
-                Text("Version 1.8.3", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
+                Text("Version 1.8.4", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
                     modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(SuccessGreen.copy(alpha = 0.15f)).padding(horizontal = 8.dp, vertical = 2.dp))
             }
             Spacer(Modifier.height(8.dp))
@@ -3453,11 +3801,24 @@ fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             Text(stringResource(R.string.release_history_subtitle), fontSize = 12.sp, color = c.textSecondary)
             Spacer(Modifier.height(4.dp))
 
-            // v1.8.3 — Expanded by default (current release)
+            // v1.8.4 — Expanded by default (current release)
             ExpandableReleaseNoteCard(
-                version = stringResource(R.string.rel_v1_8_3_title),
+                version = stringResource(R.string.rel_v1_8_4_title),
                 badgeText = stringResource(R.string.badge_latest),
                 isInitiallyExpanded = true,
+                items = listOf(
+                    "🧩" to stringResource(R.string.rel_v1_8_4_item1),
+                    "🎛️" to stringResource(R.string.rel_v1_8_4_item2),
+                    "✏️" to stringResource(R.string.rel_v1_8_4_item3),
+                    "🔕" to stringResource(R.string.rel_v1_8_4_item4)
+                )
+            )
+
+            // v1.8.3 — Collapsed
+            ExpandableReleaseNoteCard(
+                version = stringResource(R.string.rel_v1_8_3_title),
+                badgeText = "v1.8.3",
+                isInitiallyExpanded = false,
                 items = listOf(
                     "⏰" to stringResource(R.string.rel_v1_8_3_item1),
                     "📐" to stringResource(R.string.rel_v1_8_3_item2),

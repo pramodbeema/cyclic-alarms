@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Permissions &amp; App Access</string>
     <string name="setting_permissions_subtitle">Manage system access required for reliable alarm ringing and lock-screen popups</string>
     <string name="about_cyclic_alarms">About Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version 1.8.3 • Release notes, support &amp; creator info</string>
+    <string name="about_cyclic_alarms_subtitle">Version 1.8.4 • Release notes, support &amp; creator info</string>
     <string name="tinted">Tinted</string>
     <string name="pure_white">Pure White</string>
 
@@ -209,7 +209,7 @@
     <string name="btn_change_time">Change Time</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">v1.8.3 (Current Release)</string>
+    <string name="rel_v1_8_3_title">v1.8.3 Release Notes</string>
     <string name="rel_v1_8_2_title">v1.8.2 Release Notes</string>
     <string name="rel_v1_8_1_title">v1.8.1 Release Notes</string>
     <string name="rel_v1_8_title">v1.8 Release Notes</string>
@@ -338,4 +338,24 @@
     <string name="rel_v1_0_item3">7 built-in synth sounds + custom audio file support</string>
     <string name="rel_v1_0_item4">Configurable snooze and vibration toggle</string>
     <string name="rel_v1_0_item5">Alarm history log with clear option</string>
+
+    <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
+    <string name="rename_timer_title">Rename Timer</string>
+    <string name="widget_name">Cyclic Alarms Widget</string>
+    <string name="widget_description">Displays your next scheduled alarm and quick shortcuts for Timer and Stopwatch</string>
+    <string name="widget_next_alarm_label">Next Alarm</string>
+    <string name="widget_tap_to_manage">Tap to manage alarms</string>
+    <string name="widget_refresh">Refresh</string>
+    <string name="tile_next_alarm">Next Alarm</string>
+    <string name="tile_no_alarm">No Alarm</string>
+    <string name="tile_tap_to_open">Tap to open</string>
+    <string name="tile_running">Running</string>
+    <string name="tile_paused">Paused</string>
+    <string name="rel_v1_8_4_title">v1.8.4 (Current Release)</string>
+    <string name="rel_v1_8_4_item1">Home Screen Widget — displays your next scheduled alarm with quick shortcuts to Alarms, Timer, and Stopwatch</string>
+    <string name="rel_v1_8_4_item2">Quick Settings Notification Tiles — dedicated Android Quick Settings tiles for Next Alarm, Timer, and Stopwatch</string>
+    <string name="rel_v1_8_4_item3">Rename Timers — tap any timer label to give it a custom name without affecting numbering</string>
+    <string name="rel_v1_8_4_item4">Clean Notification &amp; Audio Fix — eliminated default notification chime over ringing timers and removed lingering paused/dismissed notifications</string>
+    <string name="setting_timer_auto_open_title">Auto-open app on timer finish</string>
+    <string name="setting_timer_auto_open_subtitle">Switch to the app automatically when a timer ends; otherwise ring with a clickable notification</string>
 </resources>
