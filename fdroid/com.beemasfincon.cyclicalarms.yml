@@ -96,9 +96,16 @@ Builds:
     gradle:
       - yes
 
+  - versionName: 1.8.4
+    versionCode: 2026120201
+    commit: dbfb0caeddff2832342d8a4221236ab4931c80d5
+    subdir: app
+    gradle:
+      - yes
+
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.8.3
-CurrentVersionCode: 2026112601
+CurrentVersion: 1.8.4
+CurrentVersionCode: 2026120201
 
 
