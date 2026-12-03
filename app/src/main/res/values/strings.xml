@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Permissions &amp; App Access</string>
     <string name="setting_permissions_subtitle">Manage system access required for reliable alarm ringing and lock-screen popups</string>
     <string name="about_cyclic_alarms">About Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version 1.8.4 • Release notes, support &amp; creator info</string>
+    <string name="about_cyclic_alarms_subtitle">Version 2.0 • Release notes, support &amp; creator info</string>
     <string name="tinted">Tinted</string>
     <string name="pure_white">Pure White</string>
 
@@ -161,7 +161,7 @@
     <string name="sched_daily">DAILY</string>
     <string name="sched_mon_fri">MON – FRI</string>
     <string name="sched_weekends">WEEKENDS</string>
-    <string name="sched_cyclic_prefix">CYCLIC · EVERY %dD</string>
+    <string name="sched_cyclic_prefix">EVERY %dD</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">Alarm History</string>
@@ -351,11 +351,17 @@
     <string name="tile_tap_to_open">Tap to open</string>
     <string name="tile_running">Running</string>
     <string name="tile_paused">Paused</string>
-    <string name="rel_v1_8_4_title">v1.8.4 (Current Release)</string>
+    <string name="rel_v1_8_4_title">v1.8.4 Release Notes</string>
     <string name="rel_v1_8_4_item1">Home Screen Widget — displays your next scheduled alarm with quick shortcuts to Alarms, Timer, and Stopwatch</string>
     <string name="rel_v1_8_4_item2">Quick Settings Notification Tiles — dedicated Android Quick Settings tiles for Next Alarm, Timer, and Stopwatch</string>
     <string name="rel_v1_8_4_item3">Rename Timers — tap any timer label to give it a custom name without affecting numbering</string>
     <string name="rel_v1_8_4_item4">Clean Notification &amp; Audio Fix — eliminated default notification chime over ringing timers and removed lingering paused/dismissed notifications</string>
     <string name="setting_timer_auto_open_title">Auto-open app on timer finish</string>
     <string name="setting_timer_auto_open_subtitle">Switch to the app automatically when a timer ends; otherwise ring with a clickable notification</string>
+
+    <!-- v2.0 UI & UX Polish -->
+    <string name="rel_v2_0_title">v2.0 (Current Release)</string>
+    <string name="rel_v2_0_item1">Floating Island Navigation — sleek icon-only pill bar at the bottom for a cleaner, distraction-free layout</string>
+    <string name="rel_v2_0_item2">Intuitive Scroll Soft-Blur — subtle bottom fade effect appears whenever more content is available below to scroll</string>
+    <string name="rel_v2_0_item3">Cleaner Interval Badge — simplified cyclic alarm labels from \'CYCLIC · EVERY 3D\' to \'EVERY 3D\'</string>
 </resources>

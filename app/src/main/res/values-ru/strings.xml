@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Разрешения и доступ к системе</string>
     <string name="setting_permissions_subtitle">Управление доступом для надежного срабатывания будильника и экрана блокировки</string>
     <string name="about_cyclic_alarms">О приложении Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Версия 1.8.4 • Примечания к выпуску, поддержка и автор</string>
+    <string name="about_cyclic_alarms_subtitle">Версия 2.0 • Примечания к выпуску, поддержка и автор</string>
     <string name="tinted">С оттенком</string>
     <string name="pure_white">Чистый белый</string>
 
@@ -160,7 +160,7 @@
     <string name="sched_daily">ЕЖЕДНЕВНО</string>
     <string name="sched_mon_fri">ПН – ПТ</string>
     <string name="sched_weekends">ВЫХОДНЫЕ</string>
-    <string name="sched_cyclic_prefix">ЦИКЛ · КАЖДЫЕ %d ДН.</string>
+    <string name="sched_cyclic_prefix">КАЖДЫЕ %d ДН.</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">История будильников</string>
@@ -350,12 +350,18 @@
     <string name="tile_tap_to_open">Нажмите, чтобы открыть</string>
     <string name="tile_running">Запущен</string>
     <string name="tile_paused">Пауза</string>
-    <string name="rel_v1_8_4_title">v1.8.4 (Текущая версия)</string>
+    <string name="rel_v1_8_4_title">Примечания к выпуску v1.8.4</string>
     <string name="rel_v1_8_4_item1">Виджет главного экрана — отображает ближайший будильник и быстрые кнопки таймера и секундомера</string>
     <string name="rel_v1_8_4_item2">Плитки быстрых настроек — плитки в шторке уведомлений для будильника, таймера и секундомера</string>
     <string name="rel_v1_8_4_item3">Переименование таймеров — нажмите на название любого таймера, чтобы задать собственное имя</string>
     <string name="rel_v1_8_4_item4">Исправление звука и уведомлений — убран системный звук уведомлений при звонке таймера и зависшие уведомления после сброса</string>
     <string name="setting_timer_auto_open_title">Автооткрытие при завершении таймера</string>
     <string name="setting_timer_auto_open_subtitle">Автоматически переключаться в приложение по окончании; иначе звонить с кликабельным уведомлением</string>
+
+    <!-- v2.0 UI & UX Polish -->
+    <string name="rel_v2_0_title">v2.0 (Текущая версия)</string>
+    <string name="rel_v2_0_item1">Плавающая панель навигации — минималистичный островок только с иконками внизу</string>
+    <string name="rel_v2_0_item2">Мягкое размытие прокрутки — плавное затухание внизу экрана, если ниже есть ещё элементы</string>
+    <string name="rel_v2_0_item3">Упрощённая метка интервала — вместо «ЦИКЛ · КАЖДЫЕ 3 ДН.» теперь «КАЖДЫЕ 3 ДН.»</string>
 </resources>
 

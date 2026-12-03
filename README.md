@@ -236,12 +236,17 @@ app/build/outputs/apk/debug/app-debug.apk
 Cyclic Alarms is built directly from source by the F-Droid build server using reproducible metadata:
 - **Package ID**: `com.beemasfincon.cyclicalarms`
 - **Recipe Location**: [`fdroid/com.beemasfincon.cyclicalarms.yml`](file:///fdroid/com.beemasfincon.cyclicalarms.yml)
-- **Tag Standard**: Official releases use semantic tags prefixed with `v` (e.g., `v1.8.4`).
+- **Tag Standard**: Official releases use semantic tags prefixed with `v` (e.g., `v2.0`).
 - **Version Code Standard**: 10-digit format (`YYYYMMDD##`) to guarantee strictly monotonically increasing integers across F-Droid infrastructure.
 
 ---
 
 ## 📝 Changelog
+
+### v2.0
+- 🏝️ **Floating Island Navigation**: Replaced the full-width bottom bar with a centered, icon-only floating pill island.
+- 🌫️ **Intuitive Scroll Soft-Blur**: Added a smooth bottom fade overlay whenever more content is available below to scroll across Alarms, Timer, Stopwatch, Settings, About, History, and Dialogs.
+- ✨ **Cleaner Interval Badge**: Simplified cyclic alarm labels from `CYCLIC · EVERY 3D` to `EVERY 3D` across all 11 languages.
 
 ### v1.8.4
 - 🧩 **Home Screen Widget**: Displays your next scheduled alarm with quick shortcuts to Alarms, Timer, and Stopwatch.

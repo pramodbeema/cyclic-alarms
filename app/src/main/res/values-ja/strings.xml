@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">権限とシステムアクセス</string>
     <string name="setting_permissions_subtitle">正確なアラーム鳴動とロック画面表示に必要な権限を管理</string>
     <string name="about_cyclic_alarms">Cyclic Alarms について</string>
-    <string name="about_cyclic_alarms_subtitle">バージョン 1.8.4 • リリースノート、サポート、開発者情報</string>
+    <string name="about_cyclic_alarms_subtitle">バージョン 2.0 • リリースノート、サポート、開発者情報</string>
     <string name="tinted">色付き</string>
     <string name="pure_white">ピュアホワイト</string>
 
@@ -160,7 +160,7 @@
     <string name="sched_daily">毎日</string>
     <string name="sched_mon_fri">月 – 金</string>
     <string name="sched_weekends">土日</string>
-    <string name="sched_cyclic_prefix">周期 · %d日ごと</string>
+    <string name="sched_cyclic_prefix">%d日ごと</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">アラーム履歴</string>
@@ -350,12 +350,18 @@
     <string name="tile_tap_to_open">タップして開く</string>
     <string name="tile_running">実行中</string>
     <string name="tile_paused">一時停止</string>
-    <string name="rel_v1_8_4_title">v1.8.4 (最新バージョン)</string>
+    <string name="rel_v1_8_4_title">v1.8.4 リリースノート</string>
     <string name="rel_v1_8_4_item1">ホーム画面ウィジェット — 次のアラーム表示とタイマー・ストップウォッチのショートカットを追加</string>
     <string name="rel_v1_8_4_item2">クイック設定通知タイル — 次のアラーム・タイマー・ストップウォッチ用のクイック設定タイルを追加</string>
     <string name="rel_v1_8_4_item3">タイマー名の変更 — タイマー名をタップして自由に名前を付けられます</string>
     <string name="rel_v1_8_4_item4">通知音と残留通知の修正 — タイマー鳴動時の通知音を無効化し、停止・一時停止後に非稼働通知が残らないよう修正</string>
     <string name="setting_timer_auto_open_title">タイマー終了時にアプリを自動で開く</string>
     <string name="setting_timer_auto_open_subtitle">終了時にアプリへ自動切り替えします。オフの場合はクリック可能な通知で鳴動します</string>
+
+    <!-- v2.0 UI & UX Polish -->
+    <string name="rel_v2_0_title">v2.0 (最新バージョン)</string>
+    <string name="rel_v2_0_item1">フローティングアイランド・ナビ — ラベルなしのアイコン専用ピル型ボトムバー</string>
+    <string name="rel_v2_0_item2">スクロールソフトフェード — 下に続きがある画面で自然なフェード効果を表示</string>
+    <string name="rel_v2_0_item3">シンプルな間隔表示 — 「周期 · 3日ごと」から「3日ごと」へ整理</string>
 </resources>
 

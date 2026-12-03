@@ -1,0 +1,3 @@
+- Floating Island Navigation: sleek icon-only pill bar at the bottom for a cleaner layout
+- Intuitive Scroll Soft-Blur: subtle bottom fade effect appears whenever more content is available below to scroll
+- Cleaner Interval Badge: simplified cyclic alarm labels to show 'EVERY ND' without redundant prefixes

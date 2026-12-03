@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Permisos y acceso del sistema</string>
     <string name="setting_permissions_subtitle">Administre el acceso necesario para alarmas fiables y avisos en pantalla de bloqueo</string>
     <string name="about_cyclic_alarms">Acerca de Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Versión 1.8.4 • Notas de la versión, soporte e info del creador</string>
+    <string name="about_cyclic_alarms_subtitle">Versión 2.0 • Notas de la versión, soporte e info del creador</string>
     <string name="tinted">Matizado</string>
     <string name="pure_white">Blanco Puro</string>
 
@@ -160,7 +160,7 @@
     <string name="sched_daily">DIARIA</string>
     <string name="sched_mon_fri">LUN – VIE</string>
     <string name="sched_weekends">FINES DE SEMANA</string>
-    <string name="sched_cyclic_prefix">CÍCLICA · CADA %dD</string>
+    <string name="sched_cyclic_prefix">CADA %dD</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">Historial de alarmas</string>
@@ -350,11 +350,17 @@
     <string name="tile_tap_to_open">Toca para abrir</string>
     <string name="tile_running">En curso</string>
     <string name="tile_paused">En pausa</string>
-    <string name="rel_v1_8_4_title">v1.8.4 (Versión actual)</string>
+    <string name="rel_v1_8_4_title">Notas de la versión v1.8.4</string>
     <string name="rel_v1_8_4_item1">Widget de inicio — muestra tu próxima alarma con accesos rápidos a Alarmas, Temporizador y Cronómetro</string>
     <string name="rel_v1_8_4_item2">Mosaicos de Ajustes Rápidos — mosaicos en la barra de notificaciones para Alarma, Temporizador y Cronómetro</string>
     <string name="rel_v1_8_4_item3">Renombrar temporizadores — toca el nombre de cualquier temporizador para personalizarlo</string>
     <string name="rel_v1_8_4_item4">Corrección de sonido y notificaciones — eliminado el timbre de notificación en temporizadores y las notificaciones residuales al pausar o descartar</string>
     <string name="setting_timer_auto_open_title">Abrir app al finalizar temporizador</string>
     <string name="setting_timer_auto_open_subtitle">Cambiar a la app automáticamente al terminar; si está desactivado, sonará con una notificación pulsable</string>
+
+    <!-- v2.0 UI & UX Polish -->
+    <string name="rel_v2_0_title">v2.0 (Versión actual)</string>
+    <string name="rel_v2_0_item1">Barra de navegación flotante — diseño tipo isla solo con iconos en la parte inferior</string>
+    <string name="rel_v2_0_item2">Desenfoque suave al desplazar — degradado inferior sutil cuando hay más contenido abajo</string>
+    <string name="rel_v2_0_item3">Etiqueta más limpia — simplificado de \'CÍCLICA · CADA 3D\' a \'CADA 3D\'</string>
 </resources>

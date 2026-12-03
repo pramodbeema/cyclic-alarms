@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">अनुमतियाँ और ऐप एक्सेस</string>
     <string name="setting_permissions_subtitle">सटीक अलार्म बजने और लॉक-स्क्रीन पॉपअप के लिए सिस्टम अनुमतियाँ प्रबंधित करें</string>
     <string name="about_cyclic_alarms">Cyclic Alarms के बारे में</string>
-    <string name="about_cyclic_alarms_subtitle">संस्करण 1.8.4 • रिलीज़ नोट्स, सहायता और निर्माता जानकारी</string>
+    <string name="about_cyclic_alarms_subtitle">संस्करण 2.0 • रिलीज़ नोट्स, सहायता और निर्माता जानकारी</string>
     <string name="tinted">टिंटेड</string>
     <string name="pure_white">प्योर व्हाइट</string>
 
@@ -160,7 +160,7 @@
     <string name="sched_daily">प्रतिदिन</string>
     <string name="sched_mon_fri">सोम – शुक्र</string>
     <string name="sched_weekends">सप्ताहांत</string>
-    <string name="sched_cyclic_prefix">चक्रीय · प्रत्येक %d दिन</string>
+    <string name="sched_cyclic_prefix">प्रत्येक %d दिन</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">अलार्म इतिहास</string>
@@ -350,12 +350,18 @@
     <string name="tile_tap_to_open">खोलने के लिए टैप करें</string>
     <string name="tile_running">चालू है</string>
     <string name="tile_paused">रुका हुआ</string>
-    <string name="rel_v1_8_4_title">v1.8.4 (वर्तमान संस्करण)</string>
+    <string name="rel_v1_8_4_title">v1.8.4 रिलीज़ नोट्स</string>
     <string name="rel_v1_8_4_item1">होम स्क्रीन विजेट — अगले अलार्म के साथ टाइमर और स्टॉपवॉच के त्वरित शॉर्टकट दिखाता है</string>
     <string name="rel_v1_8_4_item2">क्विक सेटिंग्स नोटिफिकेशन टाइल्स — अगला अलार्म, टाइमर और स्टॉपवॉच के लिए त्वरित टाइलें</string>
     <string name="rel_v1_8_4_item3">टाइमर का नाम बदलें — किसी भी टाइमर का कस्टम नाम रखने के लिए उसके शीर्षक पर टैप करें</string>
     <string name="rel_v1_8_4_item4">स्वच्छ नोटिफिकेशन व ऑडियो सुधार — रिंगिंग टाइमर पर नोटिफिकेशन ध्वनि और रुकने के बाद बची हुई नोटिफिकेशन हटाई गईं</string>
     <string name="setting_timer_auto_open_title">टाइमर समाप्त होने पर ऐप स्वतः खोलें</string>
     <string name="setting_timer_auto_open_subtitle">टाइमर पूरा होने पर अपने आप ऐप पर स्विच करें; अन्यथा क्लिक करने योग्य नोटिफिकेशन के साथ रिंग करें</string>
+
+    <!-- v2.0 UI & UX Polish -->
+    <string name="rel_v2_0_title">v2.0 (वर्तमान संस्करण)</string>
+    <string name="rel_v2_0_item1">फ्लोटिंग आइलैंड नेविगेशन — नीचे केवल आइकन वाला आधुनिक पिल बार</string>
+    <string name="rel_v2_0_item2">सॉफ्ट स्क्रॉल ब्लर — नीचे और सामग्री होने पर सहज बॉटम फेड प्रभाव</string>
+    <string name="rel_v2_0_item3">सरल अंतराल लेबल — अलार्म कार्ड से अनावश्यक \'चक्रीय\' शब्द हटाकर केवल \'प्रत्येक N दिन\' किया गया</string>
 </resources>
 

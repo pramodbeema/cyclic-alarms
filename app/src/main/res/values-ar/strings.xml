@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">الأذونات والوصول إلى النظام</string>
     <string name="setting_permissions_subtitle">إدارة أذونات النظام المطلوبة لدقة التنبيه وشاشة القفل</string>
     <string name="about_cyclic_alarms">حول Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">الإصدار 1.8.4 • ملاحظات الإصدار والدعم ومعلومات المطور</string>
+    <string name="about_cyclic_alarms_subtitle">الإصدار 2.0 • ملاحظات الإصدار والدعم ومعلومات المطور</string>
     <string name="tinted">مظلل</string>
     <string name="pure_white">أبيض ناصع</string>
 
@@ -160,7 +160,7 @@
     <string name="sched_daily">يوميًا</string>
     <string name="sched_mon_fri">الإثنين – الجمعة</string>
     <string name="sched_weekends">عطلة نهاية الأسبوع</string>
-    <string name="sched_cyclic_prefix">دوري · كل %d أيام</string>
+    <string name="sched_cyclic_prefix">كل %d أيام</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">سجل المنبهات</string>
@@ -350,12 +350,18 @@
     <string name="tile_tap_to_open">اضغط للفتح</string>
     <string name="tile_running">يعمل</string>
     <string name="tile_paused">متوقف مؤقتاً</string>
-    <string name="rel_v1_8_4_title">v1.8.4 (الإصدار الحالي)</string>
+    <string name="rel_v1_8_4_title">ملاحظات إصدار v1.8.4</string>
     <string name="rel_v1_8_4_item1">ودجت الشاشة الرئيسية — يعرض المنبه القادم مع اختصارات سريعة للمنبه والمؤقت وساعة الإيقاف</string>
     <string name="rel_v1_8_4_item2">إطارات الإعدادات السريعة — أزرار سريعة في لوحة الإشعارات للمنبه والمؤقت وساعة الإيقاف</string>
     <string name="rel_v1_8_4_item3">إعادة تسمية المؤقت — اضغط على اسم أي مؤقت لتخصيصه دون التأثير على الترقيم</string>
     <string name="rel_v1_8_4_item4">إصلاح صوت الإشعارات والتنظيف — إزالة نغمة الإشعارات فوق رنين المؤقت ومنع بقاء الإشعارات المتوقفة</string>
     <string name="setting_timer_auto_open_title">فتح التطبيق تلقائياً عند انتهاء المؤقت</string>
     <string name="setting_timer_auto_open_subtitle">التبديل إلى التطبيق تلقائياً عند انتهاء المؤقت؛ وإلا سيرن مع إشعار قابل للنقر</string>
+
+    <!-- v2.0 UI & UX Polish -->
+    <string name="rel_v2_0_title">v2.0 (الإصدار الحالي)</string>
+    <string name="rel_v2_0_item1">شريط تنقل عائم — شريط أيقونات فقط بتصميم جزيرة أنيقة في الأسفل</string>
+    <string name="rel_v2_0_item2">تلاشي ناعم للتمرير — يظهر تأثير تلاشي سفلي ناعم عند وجود محتوى إضافي للتمرير للأسفل</string>
+    <string name="rel_v2_0_item3">شارة تكرار أبسط — تبسيط عرض التنبيه الدوري إلى \'كل %d أيام\' فقط</string>
 </resources>
 

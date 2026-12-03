@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Autorisations et accès système</string>
     <string name="setting_permissions_subtitle">Gérer les accès nécessaires pour la sonnerie fiable et l\'écran de verrouillage</string>
     <string name="about_cyclic_alarms">À propos de Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version 1.8.4 • Notes de version, support et infos créateur</string>
+    <string name="about_cyclic_alarms_subtitle">Version 2.0 • Notes de version, support et infos créateur</string>
     <string name="tinted">Teinté</string>
     <string name="pure_white">Blanc Pur</string>
 
@@ -160,7 +160,7 @@
     <string name="sched_daily">QUOTIDIEN</string>
     <string name="sched_mon_fri">LUN – VEN</string>
     <string name="sched_weekends">WEEK-END</string>
-    <string name="sched_cyclic_prefix">CYCLIQUE · TOUS LES %dJ</string>
+    <string name="sched_cyclic_prefix">TOUS LES %dJ</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">Historique des alarmes</string>
@@ -350,11 +350,17 @@
     <string name="tile_tap_to_open">Appuyez pour ouvrir</string>
     <string name="tile_running">En cours</string>
     <string name="tile_paused">En pause</string>
-    <string name="rel_v1_8_4_title">v1.8.4 (Version actuelle)</string>
+    <string name="rel_v1_8_4_title">Notes de version v1.8.4</string>
     <string name="rel_v1_8_4_item1">Widget d\'écran d\'accueil — affiche la prochaine alarme avec accès rapide aux alarmes, minuteur et chronomètre</string>
     <string name="rel_v1_8_4_item2">Tuiles de paramètres rapides — vignettes dans le panneau de notifications pour alarme, minuteur et chronomètre</string>
     <string name="rel_v1_8_4_item3">Renommer les minuteurs — touchez le nom d\'un minuteur pour le personnaliser</string>
     <string name="rel_v1_8_4_item4">Correctif audio et notifications — suppression du son système par-dessus le minuteur et des notifications fantômes après arrêt</string>
     <string name="setting_timer_auto_open_title">Ouvrir l\'app à la fin du minuteur</string>
     <string name="setting_timer_auto_open_subtitle">Basculer automatiquement vers l\'app à la fin ; sinon sonner avec une notification cliquable</string>
+
+    <!-- v2.0 UI & UX Polish -->
+    <string name="rel_v2_0_title">v2.0 (Version actuelle)</string>
+    <string name="rel_v2_0_item1">Barre flottante en îlot — navigation épurée par icônes uniquement en bas de l\'écran</string>
+    <string name="rel_v2_0_item2">Fondu doux de défilement — un dégradé subtil en bas indique qu\'il reste du contenu à faire défiler</string>
+    <string name="rel_v2_0_item3">Badge simplifié — libellé allégé de \'CYCLIQUE · TOUS LES 3J\' à \'TOUS LES 3J\'</string>
 </resources>

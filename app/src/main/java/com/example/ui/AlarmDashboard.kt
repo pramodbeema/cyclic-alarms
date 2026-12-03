@@ -513,13 +513,29 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             }
         },
         bottomBar = {
-            Column(modifier = Modifier.fillMaxWidth().background(c.surfaceColor)) {
-                HorizontalDivider(color = c.outlineColor)
-                Row(modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 8.dp, vertical = 8.dp), horizontalArrangement = Arrangement.SpaceAround) {
-                    BottomTab(stringResource(R.string.nav_alarms),    Icons.Default.Notifications,  currentTab == 0) { currentTab = 0 }
-                    BottomTab(stringResource(R.string.nav_timer),     Icons.Default.Timer,          currentTab == 1) { currentTab = 1 }
-                    BottomTab(stringResource(R.string.nav_stopwatch), Icons.Default.AccessTime,     currentTab == 2) { currentTab = 2 }
-                    BottomTab(stringResource(R.string.nav_settings),  Icons.Default.Settings,       currentTab == 3) { currentTab = 3; settingsSubpage = null }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(bottom = 12.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = c.surfaceColor.copy(alpha = 0.94f),
+                    border = BorderStroke(1.dp, c.outlineColor.copy(alpha = 0.85f)),
+                    shadowElevation = 10.dp
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        BottomTab(stringResource(R.string.nav_alarms),    Icons.Default.Notifications,  currentTab == 0) { currentTab = 0 }
+                        BottomTab(stringResource(R.string.nav_timer),     Icons.Default.Timer,          currentTab == 1) { currentTab = 1 }
+                        BottomTab(stringResource(R.string.nav_stopwatch), Icons.Default.AccessTime,     currentTab == 2) { currentTab = 2 }
+                        BottomTab(stringResource(R.string.nav_settings),  Icons.Default.Settings,       currentTab == 3) { currentTab = 3; settingsSubpage = null }
+                    }
                 }
             }
         }
@@ -681,37 +697,46 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                         if (alarms.isEmpty()) {
                             EmptyStateView(Icons.Default.Notifications, stringResource(R.string.no_alarms_yet), stringResource(R.string.no_alarms_hint))
                         } else {
-                            LazyColumn(
-                                verticalArrangement = Arrangement.spacedBy(if (alarmViewMode == "LIST") 6.dp else 10.dp),
-                                modifier = Modifier.fillMaxSize(),
-                                contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 88.dp)
+                            val alarmsListState = rememberLazyListState()
+                            ScrollableFadeBox(
+                                canScrollForward = alarmsListState.canScrollForward,
+                                fadeColor = c.appBackground,
+                                fadeHeight = 64.dp,
+                                modifier = Modifier.fillMaxSize()
                             ) {
-                                items(alarms, key = { it.id }) { alarm ->
-                                    val isSel = selectedIds.contains(alarm.id)
-                                    if (alarmViewMode == "LIST") {
-                                        AlarmListItem(
-                                            alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
-                                            timeFormat = timeFormat,
-                                            onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
-                                            onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
-                                            onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
-                                            onDelete = { viewModel.deleteAlarm(alarm) },
-                                            onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
-                                            onLongPress = { selectedIds = selectedIds + alarm.id },
-                                            onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
-                                        )
-                                    } else {
-                                        AlarmCard(
-                                            alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
-                                            timeFormat = timeFormat,
-                                            onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
-                                            onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
-                                            onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
-                                            onDelete = { viewModel.deleteAlarm(alarm) },
-                                            onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
-                                            onLongPress = { selectedIds = selectedIds + alarm.id },
-                                            onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
-                                        )
+                                LazyColumn(
+                                    state = alarmsListState,
+                                    verticalArrangement = Arrangement.spacedBy(if (alarmViewMode == "LIST") 6.dp else 10.dp),
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 92.dp)
+                                ) {
+                                    items(alarms, key = { it.id }) { alarm ->
+                                        val isSel = selectedIds.contains(alarm.id)
+                                        if (alarmViewMode == "LIST") {
+                                            AlarmListItem(
+                                                alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
+                                                timeFormat = timeFormat,
+                                                onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
+                                                onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
+                                                onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
+                                                onDelete = { viewModel.deleteAlarm(alarm) },
+                                                onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
+                                                onLongPress = { selectedIds = selectedIds + alarm.id },
+                                                onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
+                                            )
+                                        } else {
+                                            AlarmCard(
+                                                alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
+                                                timeFormat = timeFormat,
+                                                onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
+                                                onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
+                                                onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
+                                                onDelete = { viewModel.deleteAlarm(alarm) },
+                                                onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
+                                                onLongPress = { selectedIds = selectedIds + alarm.id },
+                                                onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -793,8 +818,16 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                     if (logs.isEmpty()) {
                         EmptyStateView(Icons.AutoMirrored.Filled.List, stringResource(R.string.no_history_title), stringResource(R.string.no_history_desc))
                     } else {
-                        LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxSize()) {
-                            items(logs, key = { it.id }) { LogItem(it, timeFormat) }
+                        val historyListState = rememberLazyListState()
+                        ScrollableFadeBox(
+                            canScrollForward = historyListState.canScrollForward,
+                            fadeColor = c2.surfaceColor,
+                            fadeHeight = 44.dp,
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            LazyColumn(state = historyListState, verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxSize()) {
+                                items(logs, key = { it.id }) { LogItem(it, timeFormat) }
+                            }
                         }
                     }
                 }
@@ -806,18 +839,62 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
 }
 
 // ════════════════════════════════════════════════════════
-//  BOTTOM TAB
+//  BOTTOM TAB (Icon-Only Island Pillar) & SCROLL FADE
 // ════════════════════════════════════════════════════════
 @Composable
 private fun BottomTab(label: String, icon: ImageVector, selected: Boolean, onClick: () -> Unit) {
     val c = LocalAppColors.current
-    Column(horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 4.dp)) {
-        Box(modifier = Modifier.width(48.dp).height(26.dp).clip(RoundedCornerShape(13.dp)).background(if (selected) BrandBlue.copy(alpha = 0.2f) else Color.Transparent), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = label, tint = if (selected) BrandBlue else c.textDisabled, modifier = Modifier.size(18.dp))
+    Box(
+        modifier = Modifier
+            .width(52.dp)
+            .height(40.dp)
+            .clip(CircleShape)
+            .background(if (selected) BrandBlue.copy(alpha = 0.22f) else Color.Transparent)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            tint = if (selected) BrandBlue else c.textDisabled,
+            modifier = Modifier.size(22.dp)
+        )
+    }
+}
+
+@Composable
+private fun ScrollableFadeBox(
+    canScrollForward: Boolean,
+    fadeColor: Color,
+    fadeHeight: androidx.compose.ui.unit.Dp = 52.dp,
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit
+) {
+    val fadeAlpha by animateFloatAsState(
+        targetValue = if (canScrollForward) 1f else 0f,
+        animationSpec = tween(durationMillis = 220),
+        label = "scroll_fade_alpha"
+    )
+    Box(modifier = modifier) {
+        content()
+        if (fadeAlpha > 0.01f) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(fadeHeight)
+                    .graphicsLayer { alpha = fadeAlpha }
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                fadeColor.copy(alpha = 0.45f),
+                                fadeColor.copy(alpha = 0.92f)
+                            )
+                        )
+                    )
+            )
         }
-        Spacer(Modifier.height(2.dp))
-        Text(label, fontSize = 11.sp, fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Normal, color = if (selected) BrandBlue else c.textDisabled)
     }
 }
 
@@ -1441,7 +1518,14 @@ fun AlarmAddEditDialog(
                 }
                 HorizontalDivider(color = c.outlineColor, modifier = Modifier.padding(vertical = 8.dp))
 
-                LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                val dialogListState = rememberLazyListState()
+                ScrollableFadeBox(
+                    canScrollForward = dialogListState.canScrollForward,
+                    fadeColor = c.surfaceColor,
+                    fadeHeight = 44.dp,
+                    modifier = Modifier.weight(1f)
+                ) {
+                LazyColumn(state = dialogListState, modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
 
                     // TIME PICKER (12H / 24H Adaptive)
                     item {
@@ -2065,6 +2149,7 @@ fun AlarmAddEditDialog(
                         }
                     }
                 }
+                } // end ScrollableFadeBox
 
                 fun buildCandidate(): Alarm {
                     syncTime()
@@ -2300,11 +2385,18 @@ fun SettingsPageView(
             AboutPageView(bottomPadding = bottomPadding)
         }
     } else {
+        val settingsScrollState = rememberScrollState()
+        ScrollableFadeBox(
+            canScrollForward = settingsScrollState.canScrollForward,
+            fadeColor = c.appBackground,
+            fadeHeight = 64.dp,
+            modifier = Modifier.fillMaxSize()
+        ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(bottom = bottomPadding + 32.dp),
+                .verticalScroll(settingsScrollState)
+                .padding(bottom = bottomPadding + 36.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(stringResource(R.string.settings_title), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
@@ -2757,6 +2849,7 @@ fun SettingsPageView(
             )
         }
     }
+    } // end ScrollableFadeBox
 } // end else block
 } // end SettingsPageView
 
@@ -2921,11 +3014,18 @@ fun TimerScreen(
         }
     }
 
+    val timerScrollState = rememberScrollState()
+    ScrollableFadeBox(
+        canScrollForward = timerScrollState.canScrollForward,
+        fadeColor = c.appBackground,
+        fadeHeight = 64.dp,
+        modifier = Modifier.fillMaxSize()
+    ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(bottom = bottomPadding + 32.dp),
+            .verticalScroll(timerScrollState)
+            .padding(bottom = bottomPadding + 36.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(if (isCompactView) 8.dp else 16.dp)
     ) {
@@ -3021,6 +3121,7 @@ fun TimerScreen(
             )
         }
     }
+    } // end ScrollableFadeBox
 }
 
 @Composable
@@ -3561,8 +3662,15 @@ fun StopwatchScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
 
     val lapMs = elapsedMs - lastLapMs
 
+    val swScrollState = rememberScrollState()
+    ScrollableFadeBox(
+        canScrollForward = swScrollState.canScrollForward,
+        fadeColor = c.appBackground,
+        fadeHeight = 64.dp,
+        modifier = Modifier.fillMaxSize()
+    ) {
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = bottomPadding + 32.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(swScrollState).padding(bottom = bottomPadding + 36.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(Modifier.height(8.dp))
@@ -3692,6 +3800,7 @@ fun StopwatchScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             }
         }
     }
+    } // end ScrollableFadeBox
 }
 
 @Composable
@@ -3699,11 +3808,18 @@ fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
     val c = LocalAppColors.current
     val context = LocalContext.current
 
+    val aboutScrollState = rememberScrollState()
+    ScrollableFadeBox(
+        canScrollForward = aboutScrollState.canScrollForward,
+        fadeColor = c.appBackground,
+        fadeHeight = 64.dp,
+        modifier = Modifier.fillMaxSize()
+    ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(bottom = bottomPadding + 32.dp),
+            .verticalScroll(aboutScrollState)
+            .padding(bottom = bottomPadding + 36.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(stringResource(R.string.about_release_notes_header), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
@@ -3734,7 +3850,7 @@ fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Beema's FINCON", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
                 Spacer(Modifier.width(8.dp))
-                Text("Version 1.8.4", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
+                Text("Version 2.0", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
                     modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(SuccessGreen.copy(alpha = 0.15f)).padding(horizontal = 8.dp, vertical = 2.dp))
             }
             Spacer(Modifier.height(8.dp))
@@ -3801,11 +3917,23 @@ fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             Text(stringResource(R.string.release_history_subtitle), fontSize = 12.sp, color = c.textSecondary)
             Spacer(Modifier.height(4.dp))
 
-            // v1.8.4 — Expanded by default (current release)
+            // v2.0 — Expanded by default (current release)
             ExpandableReleaseNoteCard(
-                version = stringResource(R.string.rel_v1_8_4_title),
+                version = stringResource(R.string.rel_v2_0_title),
                 badgeText = stringResource(R.string.badge_latest),
                 isInitiallyExpanded = true,
+                items = listOf(
+                    "🏝️" to stringResource(R.string.rel_v2_0_item1),
+                    "🌫️" to stringResource(R.string.rel_v2_0_item2),
+                    "✨" to stringResource(R.string.rel_v2_0_item3)
+                )
+            )
+
+            // v1.8.4 — Collapsed
+            ExpandableReleaseNoteCard(
+                version = stringResource(R.string.rel_v1_8_4_title),
+                badgeText = "v1.8.4",
+                isInitiallyExpanded = false,
                 items = listOf(
                     "🧩" to stringResource(R.string.rel_v1_8_4_item1),
                     "🎛️" to stringResource(R.string.rel_v1_8_4_item2),
@@ -4080,6 +4208,7 @@ fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             Text(stringResource(R.string.creator_ack_body2), fontSize = 11.sp, color = BrandBlue, fontWeight = FontWeight.Bold)
         }
     }
+    } // end ScrollableFadeBox
 }
 
 @Composable

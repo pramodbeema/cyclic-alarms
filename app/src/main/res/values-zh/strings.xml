@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">权限与系统访问</string>
     <string name="setting_permissions_subtitle">管理精准响铃和锁屏弹窗所需的系统权限</string>
     <string name="about_cyclic_alarms">关于 Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">版本 1.8.4 • 发行说明、支持与开发者信息</string>
+    <string name="about_cyclic_alarms_subtitle">版本 2.0 • 发行说明、支持与开发者信息</string>
     <string name="tinted">淡色</string>
     <string name="pure_white">纯白</string>
 
@@ -160,7 +160,7 @@
     <string name="sched_daily">每天</string>
     <string name="sched_mon_fri">周一至周五</string>
     <string name="sched_weekends">周末</string>
-    <string name="sched_cyclic_prefix">循环 · 每 %d 天</string>
+    <string name="sched_cyclic_prefix">每 %d 天</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">闹钟历史</string>
@@ -350,12 +350,18 @@
     <string name="tile_tap_to_open">点击打开</string>
     <string name="tile_running">运行中</string>
     <string name="tile_paused">已暂停</string>
-    <string name="rel_v1_8_4_title">v1.8.4 (当前版本)</string>
+    <string name="rel_v1_8_4_title">v1.8.4 更新日志</string>
     <string name="rel_v1_8_4_item1">桌面小组件 — 显示下次响铃时间，并提供闹钟、计时器和秒表的快捷按键</string>
     <string name="rel_v1_8_4_item2">快捷设置通知磁贴 — 在下拉通知栏添加闹钟、计时器和秒表快捷磁贴</string>
     <string name="rel_v1_8_4_item3">重命名计时器 — 点击任意计时器名称即可自定义命名</string>
     <string name="rel_v1_8_4_item4">通知与铃声修复 — 修复计时器响铃时叠加系统通知提示音，以及暂停或清除后残留通知的问题</string>
     <string name="setting_timer_auto_open_title">计时结束时自动打开应用</string>
     <string name="setting_timer_auto_open_subtitle">计时结束时自动切换到应用；关闭时仅响铃并显示可点击的通知</string>
+
+    <!-- v2.0 UI & UX Polish -->
+    <string name="rel_v2_0_title">v2.0 (当前版本)</string>
+    <string name="rel_v2_0_item1">悬浮岛底部导航栏 — 极简纯图标胶囊设计，去除文字标签</string>
+    <string name="rel_v2_0_item2">柔焦滚动提示 — 当下方仍有内容可滚动时，底部呈现柔和渐隐提示</string>
+    <string name="rel_v2_0_item3">精简间隔标签 — 将“循环 · 每 3 天”简化为“每 3 天”</string>
 </resources>
 
