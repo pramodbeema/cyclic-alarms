@@ -18,7 +18,7 @@
 ---
 
 <p align="center">
-  <img src="screenshots/ChatGPT_mockup_all_tabs.png" alt="Cyclic Alarms Features & Tabs Overview" width="92%" />
+  <img src="screenshots/cyclic_alarms_v2_3_mockup.png" alt="Cyclic Alarms v2.3 UI & Tabs Overview" width="92%" />
 </p>
 
 ---
