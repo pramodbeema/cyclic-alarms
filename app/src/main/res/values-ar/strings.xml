@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">الأذونات والوصول إلى النظام</string>
     <string name="setting_permissions_subtitle">إدارة أذونات النظام المطلوبة لدقة التنبيه وشاشة القفل</string>
     <string name="about_cyclic_alarms">حول Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">الإصدار 2.0 • ملاحظات الإصدار والدعم ومعلومات المطور</string>
+    <string name="about_cyclic_alarms_subtitle">الإصدار 2.1 • ملاحظات الإصدار والدعم ومعلومات المطور</string>
     <string name="tinted">مظلل</string>
     <string name="pure_white">أبيض ناصع</string>
 
@@ -359,9 +359,39 @@
     <string name="setting_timer_auto_open_subtitle">التبديل إلى التطبيق تلقائياً عند انتهاء المؤقت؛ وإلا سيرن مع إشعار قابل للنقر</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (الإصدار الحالي)</string>
+    <string name="rel_v2_0_title">ملاحظات إصدار v2.0</string>
     <string name="rel_v2_0_item1">شريط تنقل عائم — شريط أيقونات فقط بتصميم جزيرة أنيقة في الأسفل</string>
     <string name="rel_v2_0_item2">تلاشي ناعم للتمرير — يظهر تأثير تلاشي سفلي ناعم عند وجود محتوى إضافي للتمرير للأسفل</string>
     <string name="rel_v2_0_item3">شارة تكرار أبسط — تبسيط عرض التنبيه الدوري إلى \'كل %d أيام\' فقط</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">ما الجديد في v2.1</string>
+    <string name="whats_new_subtitle">إليك أبرز التحديثات في هذا الإصدار</string>
+    <string name="btn_continue">متابعة</string>
+    <string name="weeks_word">أسابيع</string>
+    <string name="months_word">أشهر</string>
+    <string name="years_word">سنوات</string>
+    <string name="every_n_weeks_badge">كل %d أ</string>
+    <string name="every_n_months_badge">كل %d ش</string>
+    <string name="every_n_years_badge">كل %d س</string>
+    <string name="setting_cat_general">عام</string>
+    <string name="setting_cat_appearance">المظهر</string>
+    <string name="setting_cat_behavior">المؤقتات والتنبيهات</string>
+    <string name="setting_cat_about">حول التطبيق</string>
+    <string name="rel_v2_1_title">v2.1 (الإصدار الحالي)</string>
+    <string name="rel_v2_1_item1">شاشة ما الجديد — تظهر فوراً بعد التثبيت أو التحديث قبل طلب الأذونات</string>
+    <string name="rel_v2_1_item2">تكرار كل N أسابيع / أشهر / سنوات — دعم كامل للفترات المخصصة الأسبوعية والشهرية والسنوية</string>
+    <string name="rel_v2_1_item3">تنظيم الإعدادات — تصنيف واضح للإعدادات مع وضع قسم حول في الأسفل</string>
+    <string name="rel_v2_1_item4">ملاحظة F-Droid — توضيح تأخير نشر التحديثات بسبب التوقيع والنشر</string>
+    <string name="setting_desc_general">لغة التطبيق والترجمة دون إنترنت</string>
+    <string name="setting_desc_appearance">السمة، السطوع، تنسيق 12/24 ساعة وساعة الرئيسية</string>
+    <string name="setting_desc_behavior">سلوك الفتح التلقائي عند انتهاء المؤقت</string>
+    <string name="setting_desc_permissions">الإشعارات، المنبهات الدقيقة، ملء الشاشة والظهور فوق التطبيقات</string>
+    <string name="recurrence_section_title">التكرار</string>
+    <string name="recurrence_repeat">تكرار</string>
+    <string name="unit_days_cap">أيام</string>
+    <string name="unit_weeks_cap">أسابيع</string>
+    <string name="unit_months_cap">أشهر</string>
+    <string name="unit_years_cap">سنوات</string>
 </resources>
 

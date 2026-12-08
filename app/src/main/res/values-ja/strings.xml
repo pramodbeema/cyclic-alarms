@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">権限とシステムアクセス</string>
     <string name="setting_permissions_subtitle">正確なアラーム鳴動とロック画面表示に必要な権限を管理</string>
     <string name="about_cyclic_alarms">Cyclic Alarms について</string>
-    <string name="about_cyclic_alarms_subtitle">バージョン 2.0 • リリースノート、サポート、開発者情報</string>
+    <string name="about_cyclic_alarms_subtitle">バージョン 2.1 • リリースノート、サポート、開発者情報</string>
     <string name="tinted">色付き</string>
     <string name="pure_white">ピュアホワイト</string>
 
@@ -359,9 +359,39 @@
     <string name="setting_timer_auto_open_subtitle">終了時にアプリへ自動切り替えします。オフの場合はクリック可能な通知で鳴動します</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (最新バージョン)</string>
+    <string name="rel_v2_0_title">v2.0 リリースノート</string>
     <string name="rel_v2_0_item1">フローティングアイランド・ナビ — ラベルなしのアイコン専用ピル型ボトムバー</string>
     <string name="rel_v2_0_item2">スクロールソフトフェード — 下に続きがある画面で自然なフェード効果を表示</string>
     <string name="rel_v2_0_item3">シンプルな間隔表示 — 「周期 · 3日ごと」から「3日ごと」へ整理</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">v2.1 の新機能</string>
+    <string name="whats_new_subtitle">今回のアップデート内容</string>
+    <string name="btn_continue">続行</string>
+    <string name="weeks_word">週間</string>
+    <string name="months_word">か月</string>
+    <string name="years_word">年</string>
+    <string name="every_n_weeks_badge">%d週ごと</string>
+    <string name="every_n_months_badge">%dか月ごと</string>
+    <string name="every_n_years_badge">%d年ごと</string>
+    <string name="setting_cat_general">一般</string>
+    <string name="setting_cat_appearance">外観</string>
+    <string name="setting_cat_behavior">タイマー・通知</string>
+    <string name="setting_cat_about">アプリについて</string>
+    <string name="rel_v2_1_title">v2.1 (最新バージョン)</string>
+    <string name="rel_v2_1_item1">新機能画面 — 初回インストールまたは更新直後、権限リクエスト前に表示</string>
+    <string name="rel_v2_1_item2">N週 / Nか月 / N年ごとの繰り返し — 毎週・毎月・毎年アラームの間隔設定に対応</string>
+    <string name="rel_v2_1_item3">設定の整理 — カテゴリごとに整理し、「アプリについて」を下部に配置</string>
+    <string name="rel_v2_1_item4">F-Droid の注意書き — 署名・公開プロセスによる更新遅延の説明を追加</string>
+    <string name="setting_desc_general">アプリの言語とオフライン多言語設定</string>
+    <string name="setting_desc_appearance">テーマ、明るさ、12H/24H表記とホーム時計</string>
+    <string name="setting_desc_behavior">タイマー終了時の自動切り替え設定</string>
+    <string name="setting_desc_permissions">通知、正確なアラーム、全画面表示、重ねて表示の権限</string>
+    <string name="recurrence_section_title">繰り返し</string>
+    <string name="recurrence_repeat">繰り返し</string>
+    <string name="unit_days_cap">日</string>
+    <string name="unit_weeks_cap">週</string>
+    <string name="unit_months_cap">か月</string>
+    <string name="unit_years_cap">年</string>
 </resources>
 

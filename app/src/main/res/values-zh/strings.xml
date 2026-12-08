@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">权限与系统访问</string>
     <string name="setting_permissions_subtitle">管理精准响铃和锁屏弹窗所需的系统权限</string>
     <string name="about_cyclic_alarms">关于 Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">版本 2.0 • 发行说明、支持与开发者信息</string>
+    <string name="about_cyclic_alarms_subtitle">版本 2.1 • 发行说明、支持与开发者信息</string>
     <string name="tinted">淡色</string>
     <string name="pure_white">纯白</string>
 
@@ -359,9 +359,39 @@
     <string name="setting_timer_auto_open_subtitle">计时结束时自动切换到应用；关闭时仅响铃并显示可点击的通知</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (当前版本)</string>
+    <string name="rel_v2_0_title">v2.0 更新日志</string>
     <string name="rel_v2_0_item1">悬浮岛底部导航栏 — 极简纯图标胶囊设计，去除文字标签</string>
     <string name="rel_v2_0_item2">柔焦滚动提示 — 当下方仍有内容可滚动时，底部呈现柔和渐隐提示</string>
     <string name="rel_v2_0_item3">精简间隔标签 — 将“循环 · 每 3 天”简化为“每 3 天”</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">v2.1 更新内容</string>
+    <string name="whats_new_subtitle">本次更新的新增与优化功能</string>
+    <string name="btn_continue">继续</string>
+    <string name="weeks_word">周</string>
+    <string name="months_word">个月</string>
+    <string name="years_word">年</string>
+    <string name="every_n_weeks_badge">每 %d 周</string>
+    <string name="every_n_months_badge">每 %d 个月</string>
+    <string name="every_n_years_badge">每 %d 年</string>
+    <string name="setting_cat_general">常规</string>
+    <string name="setting_cat_appearance">外观</string>
+    <string name="setting_cat_behavior">计时器与提醒</string>
+    <string name="setting_cat_about">关于</string>
+    <string name="rel_v2_1_title">v2.1 (当前版本)</string>
+    <string name="rel_v2_1_item1">更新说明页面 — 首次安装或升级后在请求权限前立即展示</string>
+    <string name="rel_v2_1_item2">每 N 周 / 月 / 年重复 — 为每周、每月和每年闹钟提供自定义间隔支持</string>
+    <string name="rel_v2_1_item3">设置分类整理 — 按类别清晰分组，并将“关于”置于底部</string>
+    <string name="rel_v2_1_item4">F-Droid 更新说明 — 添加因签名与构建流程导致更新延迟数天的提示</string>
+    <string name="setting_desc_general">应用语言与离线本地化</string>
+    <string name="setting_desc_appearance">主题模式、亮度、12/24小时制与主页时钟</string>
+    <string name="setting_desc_behavior">计时器结束时的自动打开行为</string>
+    <string name="setting_desc_permissions">通知、精确闹钟、全屏提醒及悬浮窗权限</string>
+    <string name="recurrence_section_title">重复</string>
+    <string name="recurrence_repeat">重复</string>
+    <string name="unit_days_cap">天</string>
+    <string name="unit_weeks_cap">周</string>
+    <string name="unit_months_cap">月</string>
+    <string name="unit_years_cap">年</string>
 </resources>
 

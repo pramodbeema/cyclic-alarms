@@ -174,21 +174,51 @@ class AlarmScheduler(private val context: Context) {
                 }
                 return targetCal.timeInMillis
             } else {
-                // Find the next active day of the week
+                // Find the next active day of the week, supporting every N weeks
                 val calActiveDays = daysSet.map { mapToCalendarDay(it) }.toSet()
+                val intervalWeeks = alarm.recurrenceInterval.coerceAtLeast(1)
+                val anchorWeekStart = Calendar.getInstance().apply {
+                    timeInMillis = alarm.cyclicStartDate
+                    set(Calendar.HOUR_OF_DAY, 0)
+                    set(Calendar.MINUTE, 0)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                    // Align to Monday of anchor week for consistent week counting
+                    val dow = get(Calendar.DAY_OF_WEEK)
+                    val offsetFromMon = if (dow == Calendar.SUNDAY) 6 else (dow - Calendar.MONDAY)
+                    add(Calendar.DAY_OF_YEAR, -offsetFromMon)
+                }
+
+                val maxSearchDays = intervalWeeks * 7 + 14
                 val tempCal = Calendar.getInstance()
-                
-                for (i in 0..7) {
-                    tempCal.timeInMillis = now + i * 24L * 60 * 60 * 1000
+
+                for (i in 0..maxSearchDays) {
+                    tempCal.timeInMillis = now
+                    tempCal.add(Calendar.DAY_OF_YEAR, i)
                     tempCal.set(Calendar.HOUR_OF_DAY, alarm.hour)
                     tempCal.set(Calendar.MINUTE, alarm.minute)
                     tempCal.set(Calendar.SECOND, 0)
                     tempCal.set(Calendar.MILLISECOND, 0)
-                    
+
                     val dayOfWeek = tempCal.get(Calendar.DAY_OF_WEEK)
-                    if (calActiveDays.contains(dayOfWeek)) {
-                        if (tempCal.timeInMillis > now) {
+                    if (calActiveDays.contains(dayOfWeek) && tempCal.timeInMillis > now) {
+                        if (intervalWeeks == 1) {
                             return tempCal.timeInMillis
+                        } else {
+                            val candWeekStart = (tempCal.clone() as Calendar).apply {
+                                set(Calendar.HOUR_OF_DAY, 0)
+                                set(Calendar.MINUTE, 0)
+                                set(Calendar.SECOND, 0)
+                                set(Calendar.MILLISECOND, 0)
+                                val dow = get(Calendar.DAY_OF_WEEK)
+                                val offsetFromMon = if (dow == Calendar.SUNDAY) 6 else (dow - Calendar.MONDAY)
+                                add(Calendar.DAY_OF_YEAR, -offsetFromMon)
+                            }
+                            val diffDays = Math.round((candWeekStart.timeInMillis - anchorWeekStart.timeInMillis) / 86_400_000.0)
+                            val diffWeeks = diffDays / 7L
+                            if (diffWeeks >= 0 && diffWeeks % intervalWeeks == 0L) {
+                                return tempCal.timeInMillis
+                            }
                         }
                     }
                 }
@@ -208,22 +238,26 @@ class AlarmScheduler(private val context: Context) {
 
         private fun calculateMonthlyNextTrigger(alarm: Alarm, now: Long): Long {
             val baseCal = Calendar.getInstance().apply { timeInMillis = alarm.cyclicStartDate }
+            val intervalMonths = alarm.recurrenceInterval.coerceAtLeast(1)
+            val anchorTotalMonths = baseCal.get(Calendar.YEAR) * 12 + baseCal.get(Calendar.MONTH)
 
             return when (alarm.recurrenceSubtype) {
                 "DAY_OF_WEEK" -> {
-                    // e.g. 3rd Tuesday of every month
+                    // e.g. 3rd Tuesday of every N months
                     val ordinal = if (alarm.monthlyDayOrdinal != 0) alarm.monthlyDayOrdinal
                     else ((baseCal.get(Calendar.DAY_OF_MONTH) - 1) / 7 + 1)
                     val dayOfWeek = if (alarm.monthlyDayOfWeek != 0) alarm.monthlyDayOfWeek
                     else baseCal.get(Calendar.DAY_OF_WEEK)
 
-                    for (m in 0..120) {
+                    for (m in 0..(120 * intervalMonths.coerceAtMost(12))) {
                         val refCal = Calendar.getInstance().apply {
                             timeInMillis = now
                             add(Calendar.MONTH, m)
                         }
                         val targetMonth = refCal.get(Calendar.MONTH)
                         val targetYear = refCal.get(Calendar.YEAR)
+                        val diffMonths = (targetYear * 12 + targetMonth) - anchorTotalMonths
+                        if (intervalMonths > 1 && (diffMonths < 0 || diffMonths % intervalMonths != 0)) continue
 
                         val testCal = Calendar.getInstance().apply {
                             set(Calendar.YEAR, targetYear)
@@ -253,13 +287,15 @@ class AlarmScheduler(private val context: Context) {
                         listOf(baseCal.get(Calendar.DAY_OF_MONTH))
                     } else dates
 
-                    for (m in 0..120) {
+                    for (m in 0..(120 * intervalMonths.coerceAtMost(12))) {
                         val refCal = Calendar.getInstance().apply {
                             timeInMillis = now
                             add(Calendar.MONTH, m)
                         }
                         val targetMonth = refCal.get(Calendar.MONTH)
                         val targetYear = refCal.get(Calendar.YEAR)
+                        val diffMonths = (targetYear * 12 + targetMonth) - anchorTotalMonths
+                        if (intervalMonths > 1 && (diffMonths < 0 || diffMonths % intervalMonths != 0)) continue
                         val maxDay = refCal.getActualMaximum(Calendar.DAY_OF_MONTH)
 
                         var earliestInMonth = Long.MAX_VALUE
@@ -290,7 +326,7 @@ class AlarmScheduler(private val context: Context) {
                     val targetDay = alarm.monthlyDates.split(",").firstOrNull()?.trim()?.toIntOrNull()
                         ?: baseCal.get(Calendar.DAY_OF_MONTH)
 
-                    for (m in 0..120) {
+                    for (m in 0..(120 * intervalMonths.coerceAtMost(12))) {
                         val testCal = Calendar.getInstance().apply {
                             timeInMillis = now
                             add(Calendar.MONTH, m)
@@ -301,6 +337,8 @@ class AlarmScheduler(private val context: Context) {
                             set(Calendar.SECOND, 0)
                             set(Calendar.MILLISECOND, 0)
                         }
+                        val diffMonths = (testCal.get(Calendar.YEAR) * 12 + testCal.get(Calendar.MONTH)) - anchorTotalMonths
+                        if (intervalMonths > 1 && (diffMonths < 0 || diffMonths % intervalMonths != 0)) continue
                         if (testCal.timeInMillis > now) {
                             return testCal.timeInMillis
                         }
@@ -312,22 +350,26 @@ class AlarmScheduler(private val context: Context) {
 
         private fun calculateYearlyNextTrigger(alarm: Alarm, now: Long): Long {
             val baseCal = Calendar.getInstance().apply { timeInMillis = alarm.cyclicStartDate }
+            val intervalYears = alarm.recurrenceInterval.coerceAtLeast(1)
+            val anchorYear = baseCal.get(Calendar.YEAR)
 
             return when (alarm.recurrenceSubtype) {
                 "DAY_OF_WEEK" -> {
-                    // e.g. 3rd Tuesday of October
+                    // e.g. 3rd Tuesday of October every N years
                     val targetMonth = baseCal.get(Calendar.MONTH)
                     val ordinal = if (alarm.monthlyDayOrdinal != 0) alarm.monthlyDayOrdinal
                     else ((baseCal.get(Calendar.DAY_OF_MONTH) - 1) / 7 + 1)
                     val dayOfWeek = if (alarm.monthlyDayOfWeek != 0) alarm.monthlyDayOfWeek
                     else baseCal.get(Calendar.DAY_OF_WEEK)
 
-                    for (y in 0..10) {
+                    for (y in 0..(10 * intervalYears.coerceAtMost(10))) {
                         val refCal = Calendar.getInstance().apply {
                             timeInMillis = now
                             add(Calendar.YEAR, y)
                         }
                         val targetYear = refCal.get(Calendar.YEAR)
+                        val diffYears = targetYear - anchorYear
+                        if (intervalYears > 1 && (diffYears < 0 || diffYears % intervalYears != 0)) continue
                         val testCal = Calendar.getInstance().apply {
                             set(Calendar.YEAR, targetYear)
                             set(Calendar.MONTH, targetMonth)
@@ -356,12 +398,14 @@ class AlarmScheduler(private val context: Context) {
                     val months = alarm.getYearlyMonthsSet().sorted()
                     val targetMonths = if (months.isEmpty()) listOf(baseCal.get(Calendar.MONTH) + 1) else months
 
-                    for (y in 0..10) {
+                    for (y in 0..(10 * intervalYears.coerceAtMost(10))) {
                         val refCal = Calendar.getInstance().apply {
                             timeInMillis = now
                             add(Calendar.YEAR, y)
                         }
                         val targetYear = refCal.get(Calendar.YEAR)
+                        val diffYears = targetYear - anchorYear
+                        if (intervalYears > 1 && (diffYears < 0 || diffYears % intervalYears != 0)) continue
 
                         var earliestInYear = Long.MAX_VALUE
                         for (m in targetMonths) {
@@ -392,12 +436,14 @@ class AlarmScheduler(private val context: Context) {
                     val targetDay = alarm.monthlyDates.split(",").firstOrNull()?.trim()?.toIntOrNull()
                         ?: baseCal.get(Calendar.DAY_OF_MONTH)
 
-                    for (y in 0..10) {
+                    for (y in 0..(10 * intervalYears.coerceAtMost(10))) {
                         val refCal = Calendar.getInstance().apply {
                             timeInMillis = now
                             add(Calendar.YEAR, y)
                         }
                         val targetYear = refCal.get(Calendar.YEAR)
+                        val diffYears = targetYear - anchorYear
+                        if (intervalYears > 1 && (diffYears < 0 || diffYears % intervalYears != 0)) continue
                         val testCal = Calendar.getInstance().apply {
                             set(Calendar.YEAR, targetYear)
                             set(Calendar.MONTH, targetMonth)

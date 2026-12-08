@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Разрешения и доступ к системе</string>
     <string name="setting_permissions_subtitle">Управление доступом для надежного срабатывания будильника и экрана блокировки</string>
     <string name="about_cyclic_alarms">О приложении Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Версия 2.0 • Примечания к выпуску, поддержка и автор</string>
+    <string name="about_cyclic_alarms_subtitle">Версия 2.1 • Примечания к выпуску, поддержка и автор</string>
     <string name="tinted">С оттенком</string>
     <string name="pure_white">Чистый белый</string>
 
@@ -359,9 +359,39 @@
     <string name="setting_timer_auto_open_subtitle">Автоматически переключаться в приложение по окончании; иначе звонить с кликабельным уведомлением</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (Текущая версия)</string>
+    <string name="rel_v2_0_title">Примечания к выпуску v2.0</string>
     <string name="rel_v2_0_item1">Плавающая панель навигации — минималистичный островок только с иконками внизу</string>
     <string name="rel_v2_0_item2">Мягкое размытие прокрутки — плавное затухание внизу экрана, если ниже есть ещё элементы</string>
     <string name="rel_v2_0_item3">Упрощённая метка интервала — вместо «ЦИКЛ · КАЖДЫЕ 3 ДН.» теперь «КАЖДЫЕ 3 ДН.»</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">Что нового в v2.1</string>
+    <string name="whats_new_subtitle">Основные изменения в этом обновлении</string>
+    <string name="btn_continue">Продолжить</string>
+    <string name="weeks_word">нед.</string>
+    <string name="months_word">мес.</string>
+    <string name="years_word">лет</string>
+    <string name="every_n_weeks_badge">КАЖДЫЕ %d НЕД.</string>
+    <string name="every_n_months_badge">КАЖДЫЕ %d МЕС.</string>
+    <string name="every_n_years_badge">КАЖДЫЕ %d Г.</string>
+    <string name="setting_cat_general">ОСНОВНЫЕ</string>
+    <string name="setting_cat_appearance">ОФОРМЛЕНИЕ</string>
+    <string name="setting_cat_behavior">ТАЙМЕРЫ И УВЕДОМЛЕНИЯ</string>
+    <string name="setting_cat_about">О ПРИЛОЖЕНИИ</string>
+    <string name="rel_v2_1_title">v2.1 (Текущая версия)</string>
+    <string name="rel_v2_1_item1">Экран «Что нового» — показывается сразу после установки или обновления до запроса разрешений</string>
+    <string name="rel_v2_1_item2">Каждые N недель / месяцев / лет — настройка произвольного интервала для всех типов повтора</string>
+    <string name="rel_v2_1_item3">Группировка настроек — логичные категории и раздел «О приложении» в самом низу</string>
+    <string name="rel_v2_1_item4">Примечание об F-Droid — пояснение о задержке публикаций из-за процесса подписи</string>
+    <string name="setting_desc_general">Язык приложения и офлайн-локализация</string>
+    <string name="setting_desc_appearance">Тема, яркость, формат 12Ч/24Ч и часы на главном экране</string>
+    <string name="setting_desc_behavior">Автооткрытие приложения при завершении таймера</string>
+    <string name="setting_desc_permissions">Уведомления, точные будильники, полный экран и наложение</string>
+    <string name="recurrence_section_title">Повтор</string>
+    <string name="recurrence_repeat">Повторять</string>
+    <string name="unit_days_cap">Дни</string>
+    <string name="unit_weeks_cap">Недели</string>
+    <string name="unit_months_cap">Месяцы</string>
+    <string name="unit_years_cap">Годы</string>
 </resources>
 

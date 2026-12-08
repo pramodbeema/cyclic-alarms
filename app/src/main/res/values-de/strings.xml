@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Berechtigungen &amp; App-Zugriff</string>
     <string name="setting_permissions_subtitle">Systemzugriff für zuverlässiges Klingeln und Sperrbildschirm-Popups verwalten</string>
     <string name="about_cyclic_alarms">Über Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version 2.0 • Versionshinweise, Support &amp; Entwickler-Info</string>
+    <string name="about_cyclic_alarms_subtitle">Version 2.1 • Versionshinweise, Support &amp; Entwickler-Info</string>
     <string name="tinted">Getönt</string>
     <string name="pure_white">Reinweiß</string>
 
@@ -359,8 +359,38 @@
     <string name="setting_timer_auto_open_subtitle">Beim Ablauf eines Timers automatisch zur App wechseln; sonst nur klingeln mit klickbarer Benachrichtigung</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (Aktuelle Version)</string>
+    <string name="rel_v2_0_title">Versionshinweise v2.0</string>
     <string name="rel_v2_0_item1">Schwebende Navigationsleiste — kompakte Icon-Insel unten ohne Textbeschriftung</string>
     <string name="rel_v2_0_item2">Sanfter Scroll-Fade — weicher Übergang am unteren Rand zeigt an, dass weiterer Inhalt folgt</string>
     <string name="rel_v2_0_item3">Klarere Intervall-Anzeige — \'ZYKLISCH · ALLE 3 TAGE\' zu \'ALLE 3 TAGE\' vereinfacht</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">Neuigkeiten in v2.1</string>
+    <string name="whats_new_subtitle">Das ist neu in diesem Update</string>
+    <string name="btn_continue">Weiter</string>
+    <string name="weeks_word">Wochen</string>
+    <string name="months_word">Monate</string>
+    <string name="years_word">Jahre</string>
+    <string name="every_n_weeks_badge">ALLE %dW</string>
+    <string name="every_n_months_badge">ALLE %dM</string>
+    <string name="every_n_years_badge">ALLE %dJ</string>
+    <string name="setting_cat_general">ALLGEMEIN</string>
+    <string name="setting_cat_appearance">DARSTELLUNG</string>
+    <string name="setting_cat_behavior">TIMER &amp; HINWEISE</string>
+    <string name="setting_cat_about">ÜBER</string>
+    <string name="rel_v2_1_title">v2.1 (Aktuelle Version)</string>
+    <string name="rel_v2_1_item1">Neuigkeiten-Bildschirm — erscheint direkt nach Installation oder Update vor Berechtigungsanfragen</string>
+    <string name="rel_v2_1_item2">Alle N Wochen / Monate / Jahre — benutzerdefinierte Intervalle für wöchentliche, monatliche und jährliche Wecker</string>
+    <string name="rel_v2_1_item3">Gruppierte Einstellungen — logische Kategorien mit Über-Bereich ganz unten</string>
+    <string name="rel_v2_1_item4">F-Droid-Hinweis — Hinweis zu möglichen Verzögerungen beim Signieren und Veröffentlichen</string>
+    <string name="setting_desc_general">App-Sprache &amp; Offline-Lokalisierung</string>
+    <string name="setting_desc_appearance">Design, Helligkeit, 12/24-Std.-Format &amp; Startbildschirm-Uhr</string>
+    <string name="setting_desc_behavior">Auto-Öffnen-Verhalten bei abgelaufenem Timer</string>
+    <string name="setting_desc_permissions">Benachrichtigungen, exakte Wecker, Vollbild &amp; Einblendung</string>
+    <string name="recurrence_section_title">Wiederholung</string>
+    <string name="recurrence_repeat">Wiederholen</string>
+    <string name="unit_days_cap">Tage</string>
+    <string name="unit_weeks_cap">Wochen</string>
+    <string name="unit_months_cap">Monate</string>
+    <string name="unit_years_cap">Jahre</string>
 </resources>

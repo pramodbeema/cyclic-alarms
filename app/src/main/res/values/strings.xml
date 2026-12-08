@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Permissions &amp; App Access</string>
     <string name="setting_permissions_subtitle">Manage system access required for reliable alarm ringing and lock-screen popups</string>
     <string name="about_cyclic_alarms">About Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version 2.0 • Release notes, support &amp; creator info</string>
+    <string name="about_cyclic_alarms_subtitle">Version 2.1 • Release notes, support &amp; creator info</string>
     <string name="tinted">Tinted</string>
     <string name="pure_white">Pure White</string>
 
@@ -360,8 +360,38 @@
     <string name="setting_timer_auto_open_subtitle">Switch to the app automatically when a timer ends; otherwise ring with a clickable notification</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (Current Release)</string>
+    <string name="rel_v2_0_title">v2.0 Release Notes</string>
     <string name="rel_v2_0_item1">Floating Island Navigation — sleek icon-only pill bar at the bottom for a cleaner, distraction-free layout</string>
     <string name="rel_v2_0_item2">Intuitive Scroll Soft-Blur — subtle bottom fade effect appears whenever more content is available below to scroll</string>
     <string name="rel_v2_0_item3">Cleaner Interval Badge — simplified cyclic alarm labels from \'CYCLIC · EVERY 3D\' to \'EVERY 3D\'</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">What\'s New in v2.1</string>
+    <string name="whats_new_subtitle">Here\'s what changed in this update</string>
+    <string name="btn_continue">Continue</string>
+    <string name="weeks_word">weeks</string>
+    <string name="months_word">months</string>
+    <string name="years_word">years</string>
+    <string name="every_n_weeks_badge">EVERY %dW</string>
+    <string name="every_n_months_badge">EVERY %dM</string>
+    <string name="every_n_years_badge">EVERY %dY</string>
+    <string name="setting_cat_general">GENERAL</string>
+    <string name="setting_cat_appearance">APPEARANCE</string>
+    <string name="setting_cat_behavior">TIMERS &amp; ALERTS</string>
+    <string name="setting_cat_about">ABOUT</string>
+    <string name="rel_v2_1_title">v2.1 (Current Release)</string>
+    <string name="rel_v2_1_item1">What\'s New Screen — shown immediately after install or update before requesting permissions</string>
+    <string name="rel_v2_1_item2">Every N Weeks / Months / Years — configure custom N-week, N-month, and N-year alarm intervals</string>
+    <string name="rel_v2_1_item3">Grouped Settings — organized cleanly into General, Appearance, Timers &amp; Alerts, Permissions, and About at the bottom</string>
+    <string name="rel_v2_1_item4">F-Droid Update Info — added note explaining F-Droid signing and publishing delays</string>
+    <string name="setting_desc_general">App language &amp; offline localization</string>
+    <string name="setting_desc_appearance">Theme mode, brightness, 12H/24H clock &amp; home clock</string>
+    <string name="setting_desc_behavior">Auto-open behavior when a timer finishes</string>
+    <string name="setting_desc_permissions">Notifications, exact alarms, full-screen &amp; overlay access</string>
+    <string name="recurrence_section_title">Recurrence</string>
+    <string name="recurrence_repeat">Repeat</string>
+    <string name="unit_days_cap">Days</string>
+    <string name="unit_weeks_cap">Weeks</string>
+    <string name="unit_months_cap">Months</string>
+    <string name="unit_years_cap">Years</string>
 </resources>

@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
@@ -126,6 +127,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     val themeMode        by viewModel.themeMode.collectAsStateWithLifecycle()
     val timeFormat       by viewModel.timeFormat.collectAsStateWithLifecycle()
     val isThemeSetupDone by viewModel.isThemeSetupDone.collectAsStateWithLifecycle()
+    val showWhatsNew     by viewModel.showWhatsNew.collectAsStateWithLifecycle()
     val lightWhiteness   by viewModel.lightWhiteness.collectAsStateWithLifecycle()
     val lastCustomTrackUri by viewModel.lastCustomTrackUri.collectAsStateWithLifecycle()
     val silentBannerDismissed by viewModel.silentBannerDismissed.collectAsStateWithLifecycle()
@@ -494,6 +496,106 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
         return
     }
 
+    // ── WHAT'S NEW SCREEN — shown after every mandatory permission is set, just before home screen ──
+    if (isThemeSetupDone && !criticalMissing && showWhatsNew) {
+        val wnScrollState = rememberScrollState()
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(c.appBackground)
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .padding(horizontal = 20.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(12.dp))
+            Box(
+                modifier = Modifier
+                    .size(58.dp)
+                    .clip(CircleShape)
+                    .background(BrandBlue.copy(alpha = 0.16f))
+                    .border(BorderStroke(1.dp, BrandBlue.copy(alpha = 0.4f)), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Default.Star, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(30.dp))
+            }
+            Spacer(Modifier.height(14.dp))
+            Text(
+                stringResource(R.string.whats_new_title),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Black,
+                color = c.textPrimary,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.whats_new_subtitle),
+                fontSize = 13.sp,
+                color = c.textSecondary,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(18.dp))
+
+            ScrollableFadeBox(
+                canScrollForward = wnScrollState.canScrollForward,
+                fadeColor = c.appBackground,
+                fadeHeight = 72.dp,
+                modifier = Modifier.weight(1f).fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(wnScrollState),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    listOf(
+                        "✨" to stringResource(R.string.rel_v2_1_item1),
+                        "🔁" to stringResource(R.string.rel_v2_1_item2),
+                        "⚙️" to stringResource(R.string.rel_v2_1_item3),
+                        "📦" to stringResource(R.string.rel_v2_1_item4)
+                    ).forEach { (emoji, text) ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(c.surfaceColor)
+                                .border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(14.dp))
+                                .padding(14.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Text(emoji, fontSize = 18.sp)
+                            Spacer(Modifier.width(12.dp))
+                            Text(text, fontSize = 13.sp, color = c.textPrimary, lineHeight = 19.sp)
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
+            Button(
+                onClick = { viewModel.dismissWhatsNew() },
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+            ) {
+                Text(stringResource(R.string.btn_continue), fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
+            }
+        }
+        return
+    }
+
+    var isScrollingContent by remember { mutableStateOf(false) }
+    var isBottomBarVisible by remember { mutableStateOf(true) }
+    LaunchedEffect(isScrollingContent, currentTab) {
+        if (isScrollingContent) {
+            isBottomBarVisible = false
+        } else {
+            delay(380)
+            isBottomBarVisible = true
+        }
+    }
+
     Scaffold(
         containerColor = c.appBackground,
         floatingActionButton = {
@@ -520,21 +622,27 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                     .padding(bottom = 12.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Surface(
-                    shape = CircleShape,
-                    color = c.surfaceColor.copy(alpha = 0.94f),
-                    border = BorderStroke(1.dp, c.outlineColor.copy(alpha = 0.85f)),
-                    shadowElevation = 10.dp
+                AnimatedVisibility(
+                    visible = isBottomBarVisible,
+                    enter = slideInVertically(initialOffsetY = { it * 2 }) + fadeIn(tween(220)),
+                    exit = slideOutVertically(targetOffsetY = { it * 2 }) + fadeOut(tween(180))
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                    Surface(
+                        shape = CircleShape,
+                        color = c.surfaceColor.copy(alpha = 0.94f),
+                        border = BorderStroke(1.dp, c.outlineColor.copy(alpha = 0.85f)),
+                        shadowElevation = 10.dp
                     ) {
-                        BottomTab(stringResource(R.string.nav_alarms),    Icons.Default.Notifications,  currentTab == 0) { currentTab = 0 }
-                        BottomTab(stringResource(R.string.nav_timer),     Icons.Default.Timer,          currentTab == 1) { currentTab = 1 }
-                        BottomTab(stringResource(R.string.nav_stopwatch), Icons.Default.AccessTime,     currentTab == 2) { currentTab = 2 }
-                        BottomTab(stringResource(R.string.nav_settings),  Icons.Default.Settings,       currentTab == 3) { currentTab = 3; settingsSubpage = null }
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            BottomTab(stringResource(R.string.nav_alarms),    Icons.Default.Notifications,  currentTab == 0) { currentTab = 0 }
+                            BottomTab(stringResource(R.string.nav_timer),     Icons.Default.Timer,          currentTab == 1) { currentTab = 1 }
+                            BottomTab(stringResource(R.string.nav_stopwatch), Icons.Default.AccessTime,     currentTab == 2) { currentTab = 2 }
+                            BottomTab(stringResource(R.string.nav_settings),  Icons.Default.Settings,       currentTab == 3) { currentTab = 3; settingsSubpage = null }
+                        }
                     }
                 }
             }
@@ -698,10 +806,13 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             EmptyStateView(Icons.Default.Notifications, stringResource(R.string.no_alarms_yet), stringResource(R.string.no_alarms_hint))
                         } else {
                             val alarmsListState = rememberLazyListState()
+                            LaunchedEffect(alarmsListState.isScrollInProgress) {
+                                isScrollingContent = alarmsListState.isScrollInProgress
+                            }
                             ScrollableFadeBox(
                                 canScrollForward = alarmsListState.canScrollForward,
                                 fadeColor = c.appBackground,
-                                fadeHeight = 64.dp,
+                                fadeHeight = 96.dp,
                                 modifier = Modifier.fillMaxSize()
                             ) {
                                 LazyColumn(
@@ -746,10 +857,16 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                         TimerScreen(
                             bottomPadding = padding.calculateBottomPadding(),
                             isCompactView = timerCompactView,
-                            onToggleCompactView = { viewModel.toggleTimerCompactView() }
+                            onToggleCompactView = { viewModel.toggleTimerCompactView() },
+                            onScrollingChange = { isScrollingContent = it }
                         )
                     }
-                    2 -> { StopwatchScreen(bottomPadding = padding.calculateBottomPadding()) }
+                    2 -> {
+                        StopwatchScreen(
+                            bottomPadding = padding.calculateBottomPadding(),
+                            onScrollingChange = { isScrollingContent = it }
+                        )
+                    }
                     3 -> {
                         SettingsPageView(
                             bottomPadding = padding.calculateBottomPadding(),
@@ -769,7 +886,8 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             timerAutoOpenOnFinish = timerAutoOpenOnFinish,
                             onTimerAutoOpenOnFinishChange = { viewModel.setTimerAutoOpenOnFinish(it) },
                             currentSubpage = settingsSubpage,
-                            onSubpageChange = { settingsSubpage = it }
+                            onSubpageChange = { settingsSubpage = it },
+                            onScrollingChange = { isScrollingContent = it }
                         )
                     }
                 }
@@ -866,7 +984,7 @@ private fun BottomTab(label: String, icon: ImageVector, selected: Boolean, onCli
 private fun ScrollableFadeBox(
     canScrollForward: Boolean,
     fadeColor: Color,
-    fadeHeight: androidx.compose.ui.unit.Dp = 52.dp,
+    fadeHeight: androidx.compose.ui.unit.Dp = 84.dp,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
@@ -888,8 +1006,9 @@ private fun ScrollableFadeBox(
                         Brush.verticalGradient(
                             colors = listOf(
                                 Color.Transparent,
-                                fadeColor.copy(alpha = 0.45f),
-                                fadeColor.copy(alpha = 0.92f)
+                                fadeColor.copy(alpha = 0.38f),
+                                fadeColor.copy(alpha = 0.80f),
+                                fadeColor.copy(alpha = 0.98f)
                             )
                         )
                     )
@@ -1015,50 +1134,55 @@ fun getAlarmScheduleDescription(alarm: Alarm): String {
             val fr = stringResource(R.string.day_fr)
             val sa = stringResource(R.string.day_sa)
             val su = stringResource(R.string.day_su)
-            when {
+            val baseStr = when {
                 d.isEmpty() -> stringResource(R.string.sched_one_off)
                 d.size == 7 -> stringResource(R.string.sched_daily)
                 d.size == 5 && !d.contains(6) && !d.contains(7) -> stringResource(R.string.sched_mon_fri)
                 d.size == 2 && d.contains(6) && d.contains(7)   -> stringResource(R.string.sched_weekends)
                 else -> listOf(mo, tu, we, th, fr, sa, su).let { n -> d.sorted().joinToString(" · ") { n[it - 1] } }
             }
+            if (alarm.recurrenceInterval > 1 && d.isNotEmpty()) {
+                "${stringResource(R.string.every_n_weeks_badge, alarm.recurrenceInterval)} · $baseStr"
+            } else baseStr
         }
         "MONTHLY" -> {
             val baseCal = Calendar.getInstance().apply { timeInMillis = alarm.cyclicStartDate }
+            val prefix = if (alarm.recurrenceInterval > 1) stringResource(R.string.every_n_months_badge, alarm.recurrenceInterval) else "MONTHLY"
             when (alarm.recurrenceSubtype) {
                 "DAY_OF_WEEK" -> {
                     val ord = if (alarm.monthlyDayOrdinal != 0) alarm.monthlyDayOrdinal else ((baseCal.get(Calendar.DAY_OF_MONTH) - 1) / 7 + 1)
                     val dow = if (alarm.monthlyDayOfWeek != 0) alarm.monthlyDayOfWeek else baseCal.get(Calendar.DAY_OF_WEEK)
-                    "MONTHLY · ${getOrdinalWord(ord)} ${getWeekdayShortName(dow)}"
+                    "$prefix · ${getOrdinalWord(ord)} ${getWeekdayShortName(dow)}"
                 }
                 "SELECTED_DATES" -> {
                     val dates = alarm.getMonthlyDatesSet().sorted()
-                    if (dates.isEmpty()) "MONTHLY · ${getOrdinalSuffix(baseCal.get(Calendar.DAY_OF_MONTH))}"
-                    else "MONTHLY · ${dates.joinToString(",")}"
+                    if (dates.isEmpty()) "$prefix · ${getOrdinalSuffix(baseCal.get(Calendar.DAY_OF_MONTH))}"
+                    else "$prefix · ${dates.joinToString(",")}"
                 }
                 else -> {
                     val day = alarm.monthlyDates.toIntOrNull() ?: baseCal.get(Calendar.DAY_OF_MONTH)
-                    "MONTHLY · ${getOrdinalSuffix(day)}"
+                    "$prefix · ${getOrdinalSuffix(day)}"
                 }
             }
         }
         "YEARLY" -> {
             val baseCal = Calendar.getInstance().apply { timeInMillis = alarm.cyclicStartDate }
             val mName = monthShortNames[baseCal.get(Calendar.MONTH)]
+            val prefix = if (alarm.recurrenceInterval > 1) stringResource(R.string.every_n_years_badge, alarm.recurrenceInterval) else "YEARLY"
             when (alarm.recurrenceSubtype) {
                 "DAY_OF_WEEK" -> {
                     val ord = if (alarm.monthlyDayOrdinal != 0) alarm.monthlyDayOrdinal else ((baseCal.get(Calendar.DAY_OF_MONTH) - 1) / 7 + 1)
                     val dow = if (alarm.monthlyDayOfWeek != 0) alarm.monthlyDayOfWeek else baseCal.get(Calendar.DAY_OF_WEEK)
-                    "YEARLY · ${getOrdinalWord(ord)} ${getWeekdayShortName(dow)} of $mName"
+                    "$prefix · ${getOrdinalWord(ord)} ${getWeekdayShortName(dow)} of $mName"
                 }
                 "SELECTED_MONTHS" -> {
                     val months = alarm.getYearlyMonthsSet().sorted()
                     val mStr = if (months.isEmpty()) mName else months.joinToString(",") { monthShortNames[it - 1] }
-                    "YEARLY · ${getOrdinalSuffix(baseCal.get(Calendar.DAY_OF_MONTH))} ($mStr)"
+                    "$prefix · ${getOrdinalSuffix(baseCal.get(Calendar.DAY_OF_MONTH))} ($mStr)"
                 }
                 else -> {
                     val day = alarm.monthlyDates.toIntOrNull() ?: baseCal.get(Calendar.DAY_OF_MONTH)
-                    "YEARLY · $day $mName"
+                    "$prefix · $day $mName"
                 }
             }
         }
@@ -1082,10 +1206,24 @@ fun AlarmCard(
     val isYearly   = alarm.alarmType == "YEARLY"
     val isOnce     = alarm.alarmType == "ONCE" || alarm.isOneOff
     val c          = LocalAppColors.current
-    val cardBg     = when { isYearly -> c.surfaceColor; isMonthly -> c.surfaceColor; isOnce -> c.surfaceColor; isCyclic -> c.cyclicCardBg; else -> c.weeklyCardBg }
-    val cardBorder = when { isYearly -> c.outlineColor; isMonthly -> c.outlineColor; isOnce -> c.outlineColor; isCyclic -> c.cyclicCardBorder; else -> c.weeklyCardBorder }
+    val tintAmt    = if (c.isDark) 0.14f else 0.10f
+    val cardBg     = when {
+        isYearly  -> lerp(c.surfaceColor, Color(0xFF10B981), tintAmt)
+        isMonthly -> lerp(c.surfaceColor, Color(0xFFFF9800), tintAmt)
+        isOnce    -> lerp(c.surfaceColor, Color(0xFF00B4D8), tintAmt)
+        isCyclic  -> c.cyclicCardBg
+        else      -> c.weeklyCardBg
+    }
+    val cardBorder = when {
+        isYearly  -> Color(0xFF10B981).copy(alpha = 0.35f)
+        isMonthly -> Color(0xFFFF9800).copy(alpha = 0.35f)
+        isOnce    -> Color(0xFF00B4D8).copy(alpha = 0.35f)
+        isCyclic  -> c.cyclicCardBorder
+        else      -> c.weeklyCardBorder
+    }
     val accent     = when { isYearly -> Color(0xFF10B981); isMonthly -> Color(0xFFFF9800); isOnce -> Color(0xFF00B4D8); isCyclic -> CyclicAccent; else -> WeeklyAccent }
     val timeCol    = when { isYearly -> Color(0xFF10B981); isMonthly -> Color(0xFFFF9800); isOnce -> Color(0xFF00B4D8); isCyclic -> c.cyclicTimeColor; else -> c.weeklyTimeColor }
+    val soundChipBg = lerp(cardBg, accent, if (c.isDark) 0.32f else 0.22f)
     val alpha      = if (alarm.isEnabled) 1f else 0.4f
 
     val is24H       = timeFormat == "24H"
@@ -1097,7 +1235,7 @@ fun AlarmCard(
     Card(
         modifier = Modifier.fillMaxWidth()
             .shadow(if (alarm.isEnabled) 3.dp else 0.dp, RoundedCornerShape(14.dp))
-            .combinedClickable(onClick = { if (isSelectionMode) onSelectToggle() }, onLongClick = onLongPress),
+            .combinedClickable(onClick = { if (isSelectionMode) onSelectToggle() else onEdit() }, onLongClick = onLongPress),
         colors = CardDefaults.cardColors(containerColor = if (isSelected) accent.copy(alpha = 0.18f) else cardBg),
         shape = RoundedCornerShape(14.dp),
         border = BorderStroke(1.dp, if (isSelected) accent else cardBorder)
@@ -1135,11 +1273,19 @@ fun AlarmCard(
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 if (!isSelectionMode) {
-                    Box(modifier = Modifier.align(Alignment.Bottom).clip(RoundedCornerShape(6.dp)).background(c.surfaceVariant).clickable { onPlayPreview() }.padding(horizontal = 7.dp, vertical = 4.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.Bottom)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(soundChipBg)
+                            .border(BorderStroke(1.dp, accent.copy(alpha = 0.55f)), RoundedCornerShape(6.dp))
+                            .clickable { onPlayPreview() }
+                            .padding(horizontal = 7.dp, vertical = 4.dp)
+                    ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.PlayArrow, contentDescription = "Preview", tint = accent.copy(alpha = alpha), modifier = Modifier.size(12.dp))
                             Spacer(Modifier.width(3.dp))
-                            Text(alarm.soundPreset.take(12), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = c.textSecondary.copy(alpha = alpha))
+                            Text(alarm.soundPreset.take(12), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = c.textPrimary.copy(alpha = alpha))
                         }
                     }
                 }
@@ -1204,10 +1350,24 @@ fun AlarmListItem(
     val isYearly   = alarm.alarmType == "YEARLY"
     val isOnce     = alarm.alarmType == "ONCE" || alarm.isOneOff
     val c          = LocalAppColors.current
-    val cardBg     = when { isYearly -> c.surfaceColor; isMonthly -> c.surfaceColor; isOnce -> c.surfaceColor; isCyclic -> c.cyclicCardBg; else -> c.weeklyCardBg }
-    val cardBorder = when { isYearly -> c.outlineColor; isMonthly -> c.outlineColor; isOnce -> c.outlineColor; isCyclic -> c.cyclicCardBorder; else -> c.weeklyCardBorder }
+    val tintAmt    = if (c.isDark) 0.14f else 0.10f
+    val cardBg     = when {
+        isYearly  -> lerp(c.surfaceColor, Color(0xFF10B981), tintAmt)
+        isMonthly -> lerp(c.surfaceColor, Color(0xFFFF9800), tintAmt)
+        isOnce    -> lerp(c.surfaceColor, Color(0xFF00B4D8), tintAmt)
+        isCyclic  -> c.cyclicCardBg
+        else      -> c.weeklyCardBg
+    }
+    val cardBorder = when {
+        isYearly  -> Color(0xFF10B981).copy(alpha = 0.35f)
+        isMonthly -> Color(0xFFFF9800).copy(alpha = 0.35f)
+        isOnce    -> Color(0xFF00B4D8).copy(alpha = 0.35f)
+        isCyclic  -> c.cyclicCardBorder
+        else      -> c.weeklyCardBorder
+    }
     val accent     = when { isYearly -> Color(0xFF10B981); isMonthly -> Color(0xFFFF9800); isOnce -> Color(0xFF00B4D8); isCyclic -> CyclicAccent; else -> WeeklyAccent }
     val timeCol    = when { isYearly -> Color(0xFF10B981); isMonthly -> Color(0xFFFF9800); isOnce -> Color(0xFF00B4D8); isCyclic -> c.cyclicTimeColor; else -> c.weeklyTimeColor }
+    val soundChipBg = lerp(cardBg, accent, if (c.isDark) 0.32f else 0.22f)
     val alpha      = if (alarm.isEnabled) 1f else 0.4f
 
     val is24H       = timeFormat == "24H"
@@ -1454,6 +1614,7 @@ fun AlarmAddEditDialog(
     LaunchedEffect(Unit) { for (i in 1..7) weeklyDays[i] = origDays.contains(i) }
 
     var cyclicInterval by remember { mutableStateOf((if ((alarm?.cyclicIntervalDays ?: 1) > 1) alarm?.cyclicIntervalDays else 3).toString()) }
+    var recurrenceInterval by remember { mutableStateOf((alarm?.recurrenceInterval ?: 1).coerceAtLeast(1).toString()) }
     var baseDateMillis by remember { mutableLongStateOf(alarm?.cyclicStartDate ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(false) }
     val datePickerState = rememberDatePickerState(initialSelectedDateMillis = baseDateMillis)
@@ -1642,43 +1803,92 @@ fun AlarmAddEditDialog(
                         )
                     }
 
-                    // RECURRENCE FREQUENCY TABS (ONCE, DAILY, WEEKLY, MONTHLY, YEARLY)
+                    // RECURRENCE MODE TOGGLE (ONCE vs REPEAT)
                     item {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(c.appBackground)
-                                .padding(4.dp),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            listOf(
-                                "ONCE" to (stringResource(R.string.tab_once) to Color(0xFF00B4D8)),
-                                "DAILY" to (stringResource(R.string.tab_daily) to BrandBlue),
-                                "WEEKLY" to (stringResource(R.string.tab_weekly) to BrandPurple),
-                                "MONTHLY" to (stringResource(R.string.tab_monthly) to Color(0xFFFF9800)),
-                                "YEARLY" to (stringResource(R.string.tab_yearly) to Color(0xFF10B981))
-                            ).forEach { (type, pair) ->
-                                val (lbl, color) = pair
-                                val active = alarmType == type
+                        SectionCard(stringResource(R.string.recurrence_section_title)) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(c.surfaceVariant)
+                                    .padding(4.dp),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                val isOnce = alarmType == "ONCE"
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(8.dp))
-                                        .background(if (active) color else Color.Transparent)
-                                        .clickable { alarmType = type }
-                                        .padding(vertical = 10.dp),
+                                        .background(if (isOnce) Color(0xFF00B4D8) else Color.Transparent)
+                                        .clickable { alarmType = "ONCE" }
+                                        .padding(vertical = 9.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        lbl,
+                                        stringResource(R.string.tab_once),
                                         fontWeight = FontWeight.ExtraBold,
-                                        fontSize = 11.sp,
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        overflow = TextOverflow.Ellipsis,
-                                        color = if (active) Color.White else c.textSecondary
+                                        fontSize = 12.sp,
+                                        color = if (isOnce) Color.White else c.textSecondary
                                     )
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(if (!isOnce) BrandBlue else Color.Transparent)
+                                        .clickable { if (alarmType == "ONCE") alarmType = "DAILY" }
+                                        .padding(vertical = 9.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        stringResource(R.string.recurrence_repeat),
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontSize = 12.sp,
+                                        color = if (!isOnce) Color.White else c.textSecondary
+                                    )
+                                }
+                            }
+
+                            AnimatedVisibility(visible = alarmType != "ONCE") {
+                                Column {
+                                    Spacer(Modifier.height(10.dp))
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .background(c.surfaceVariant)
+                                            .padding(4.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        listOf(
+                                            "DAILY" to (stringResource(R.string.unit_days_cap) to BrandBlue),
+                                            "WEEKLY" to (stringResource(R.string.unit_weeks_cap) to BrandPurple),
+                                            "MONTHLY" to (stringResource(R.string.unit_months_cap) to Color(0xFFFF9800)),
+                                            "YEARLY" to (stringResource(R.string.unit_years_cap) to Color(0xFF10B981))
+                                        ).forEach { (type, pair) ->
+                                            val (lbl, color) = pair
+                                            val active = alarmType == type
+                                            Box(
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .background(if (active) color else Color.Transparent)
+                                                    .clickable { alarmType = type }
+                                                    .padding(vertical = 8.dp),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Text(
+                                                    lbl,
+                                                    fontWeight = FontWeight.ExtraBold,
+                                                    fontSize = 11.sp,
+                                                    maxLines = 1,
+                                                    softWrap = false,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                    color = if (active) Color.White else c.textSecondary
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1780,6 +1990,39 @@ fun AlarmAddEditDialog(
                                             }
                                         }
                                     }
+                                    Spacer(Modifier.height(12.dp))
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(stringResource(R.string.every_word), color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                        Spacer(Modifier.width(8.dp))
+                                        OutlinedTextField(
+                                            value = recurrenceInterval,
+                                            onValueChange = { if (it.all(Char::isDigit) && it.length <= 2) recurrenceInterval = it },
+                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                            modifier = Modifier.width(64.dp), singleLine = true,
+                                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BrandPurple, unfocusedBorderColor = c.outlineColor, focusedTextColor = c.textPrimary, unfocusedTextColor = c.textPrimary, cursorColor = BrandPurple),
+                                            shape = RoundedCornerShape(8.dp),
+                                            textStyle = TextStyle(textAlign = TextAlign.Center, color = c.textPrimary, fontSize = 14.sp)
+                                        )
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(stringResource(R.string.weeks_word), color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                    }
+                                    if ((recurrenceInterval.toIntOrNull() ?: 1) > 1) {
+                                        Spacer(Modifier.height(8.dp))
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.surfaceVariant).border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(10.dp)).clickable { showDatePicker = true }.padding(10.dp),
+                                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+                                        ) {
+                                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                                Icon(Icons.Default.DateRange, contentDescription = null, tint = BrandPurple, modifier = Modifier.size(18.dp))
+                                                Spacer(Modifier.width(8.dp))
+                                                Column {
+                                                    Text(stringResource(R.string.start_date), fontSize = 10.sp, color = c.textSecondary, fontWeight = FontWeight.Bold)
+                                                    Text(sdf.format(Date(baseDateMillis)), fontSize = 13.sp, color = c.textPrimary, fontWeight = FontWeight.Bold)
+                                                }
+                                            }
+                                            Icon(Icons.Default.Edit, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(16.dp))
+                                        }
+                                    }
                                 }
                             }
                             "MONTHLY" -> {
@@ -1799,6 +2042,22 @@ fun AlarmAddEditDialog(
                                             }
                                         }
                                         Icon(Icons.Default.Edit, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(16.dp))
+                                    }
+                                    Spacer(Modifier.height(10.dp))
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(stringResource(R.string.every_word), color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                        Spacer(Modifier.width(8.dp))
+                                        OutlinedTextField(
+                                            value = recurrenceInterval,
+                                            onValueChange = { if (it.all(Char::isDigit) && it.length <= 2) recurrenceInterval = it },
+                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                            modifier = Modifier.width(64.dp), singleLine = true,
+                                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = monthlyColor, unfocusedBorderColor = c.outlineColor, focusedTextColor = c.textPrimary, unfocusedTextColor = c.textPrimary, cursorColor = monthlyColor),
+                                            shape = RoundedCornerShape(8.dp),
+                                            textStyle = TextStyle(textAlign = TextAlign.Center, color = c.textPrimary, fontSize = 14.sp)
+                                        )
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(stringResource(R.string.months_word), color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                     }
                                     Spacer(Modifier.height(10.dp))
 
@@ -1883,6 +2142,22 @@ fun AlarmAddEditDialog(
                                             }
                                         }
                                         Icon(Icons.Default.Edit, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(16.dp))
+                                    }
+                                    Spacer(Modifier.height(10.dp))
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(stringResource(R.string.every_word), color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                        Spacer(Modifier.width(8.dp))
+                                        OutlinedTextField(
+                                            value = recurrenceInterval,
+                                            onValueChange = { if (it.all(Char::isDigit) && it.length <= 2) recurrenceInterval = it },
+                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                            modifier = Modifier.width(64.dp), singleLine = true,
+                                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = yearlyColor, unfocusedBorderColor = c.outlineColor, focusedTextColor = c.textPrimary, unfocusedTextColor = c.textPrimary, cursorColor = yearlyColor),
+                                            shape = RoundedCornerShape(8.dp),
+                                            textStyle = TextStyle(textAlign = TextAlign.Center, color = c.textPrimary, fontSize = 14.sp)
+                                        )
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(stringResource(R.string.years_word), color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                     }
                                     Spacer(Modifier.height(10.dp))
 
@@ -2168,6 +2443,9 @@ fun AlarmAddEditDialog(
                     } else ""
                     val finalOrdinal = if (recurrenceSubtype == "DAY_OF_WEEK") baseOrdinal else 0
                     val finalDow = if (recurrenceSubtype == "DAY_OF_WEEK") baseDow else 0
+                    val recInterval = if (finalAlarmType in listOf("WEEKLY", "MONTHLY", "YEARLY")) {
+                        (recurrenceInterval.toIntOrNull() ?: 1).coerceAtLeast(1)
+                    } else 1
 
                     return Alarm(
                         id = if (isDuplicate) 0 else (alarm?.id ?: 0), label = label, hour = hour, minute = minute, isEnabled = true,
@@ -2179,7 +2457,8 @@ fun AlarmAddEditDialog(
                         monthlyDates = finalMonthlyDates,
                         monthlyDayOrdinal = finalOrdinal,
                         monthlyDayOfWeek = finalDow,
-                        yearlyMonths = finalYearlyMonths
+                        yearlyMonths = finalYearlyMonths,
+                        recurrenceInterval = recInterval
                     )
                 }
 
@@ -2312,7 +2591,8 @@ fun SettingsPageView(
     timerAutoOpenOnFinish: Boolean = false,
     onTimerAutoOpenOnFinishChange: (Boolean) -> Unit = {},
     currentSubpage: String? = null,
-    onSubpageChange: (String?) -> Unit = {}
+    onSubpageChange: (String?) -> Unit = {},
+    onScrollingChange: (Boolean) -> Unit = {}
 ) {
     val c = LocalAppColors.current
     val context = LocalContext.current
@@ -2365,12 +2645,8 @@ fun SettingsPageView(
         onDispose { lifecycle.removeObserver(observer) }
     }
 
-    if (currentSubpage == "About") {
-        Column(
-            modifier = Modifier
-                .fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
+    if (currentSubpage != null) {
+        Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -2382,54 +2658,22 @@ fun SettingsPageView(
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.back_to_settings), color = BrandBlue, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
             }
-            AboutPageView(bottomPadding = bottomPadding)
-        }
-    } else {
-        val settingsScrollState = rememberScrollState()
-        ScrollableFadeBox(
-            canScrollForward = settingsScrollState.canScrollForward,
-            fadeColor = c.appBackground,
-            fadeHeight = 64.dp,
-            modifier = Modifier.fillMaxSize()
-        ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(settingsScrollState)
-                .padding(bottom = bottomPadding + 36.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Text(stringResource(R.string.settings_title), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
 
-            // ── ABOUT SUBPAGE NAVIGATION CARD ──
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(c.surfaceColor)
-                    .border(BorderStroke(1.dp, BrandBlue.copy(alpha = 0.4f)), RoundedCornerShape(14.dp))
-                    .clickable { onSubpageChange("About") }
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                    Box(modifier = Modifier.size(40.dp).background(BrandBlue.copy(alpha = 0.15f), CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Info, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(22.dp))
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Column {
-                        Text(stringResource(R.string.about_cyclic_alarms), fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = c.textPrimary)
-                        Text(stringResource(R.string.about_cyclic_alarms_subtitle), fontSize = 12.sp, color = c.textSecondary)
-                    }
-                }
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(20.dp))
-            }
+            when (currentSubpage) {
+                "About" -> AboutPageView(bottomPadding = bottomPadding, onScrollingChange = onScrollingChange)
+                "General" -> {
+                    val subScroll = rememberScrollState()
+                    LaunchedEffect(subScroll.isScrollInProgress) { onScrollingChange(subScroll.isScrollInProgress) }
+                    ScrollableFadeBox(canScrollForward = subScroll.canScrollForward, fadeColor = c.appBackground, fadeHeight = 96.dp, modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier.fillMaxSize().verticalScroll(subScroll).padding(bottom = bottomPadding + 36.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Text(stringResource(R.string.setting_cat_general), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
 
-            // ── APP LANGUAGE CARD (OFFLINE) ──
-            var showLanguagePicker by remember { mutableStateOf(false) }
-            val currentLanguageObj = LocaleManager.SUPPORTED_LANGUAGES.find { it.code == appLanguage }
-                ?: LocaleManager.SUPPORTED_LANGUAGES.first()
+                        var showLanguagePicker by remember { mutableStateOf(false) }
+                        val currentLanguageObj = LocaleManager.SUPPORTED_LANGUAGES.find { it.code == appLanguage }
+                            ?: LocaleManager.SUPPORTED_LANGUAGES.first()
 
             Column(
                 modifier = Modifier
@@ -2567,8 +2811,20 @@ fun SettingsPageView(
                     }
                 }
             }
+                    }
+                    } // end ScrollableFadeBox
+                }
+                "Appearance" -> {
+                    val subScroll = rememberScrollState()
+                    LaunchedEffect(subScroll.isScrollInProgress) { onScrollingChange(subScroll.isScrollInProgress) }
+                    ScrollableFadeBox(canScrollForward = subScroll.canScrollForward, fadeColor = c.appBackground, fadeHeight = 96.dp, modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier.fillMaxSize().verticalScroll(subScroll).padding(bottom = bottomPadding + 36.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Text(stringResource(R.string.setting_cat_appearance), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
 
-            // ── APPEARANCE — Theme Mode ──
+                        // ── APPEARANCE — Theme Mode ──
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -2738,11 +2994,28 @@ fun SettingsPageView(
                     )
                 )
             }
+        }
+                    }
+                    } // end ScrollableFadeBox
+                }
+                "TimersAndAlerts" -> {
+                    val subScroll = rememberScrollState()
+                    LaunchedEffect(subScroll.isScrollInProgress) { onScrollingChange(subScroll.isScrollInProgress) }
+                    ScrollableFadeBox(canScrollForward = subScroll.canScrollForward, fadeColor = c.appBackground, fadeHeight = 96.dp, modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier.fillMaxSize().verticalScroll(subScroll).padding(bottom = bottomPadding + 36.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Text(stringResource(R.string.setting_cat_behavior), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
 
-            Spacer(Modifier.height(10.dp))
-            HorizontalDivider(color = c.outlineColor.copy(alpha = 0.5f))
-            Spacer(Modifier.height(10.dp))
-
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(14.dp))
+                .background(c.surfaceColor)
+                .border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(14.dp))
+                .padding(16.dp)
+        ) {
             // Toggle to auto-open app when a timer finishes while in another app
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -2775,6 +3048,18 @@ fun SettingsPageView(
                 )
             }
         }
+                    }
+                    } // end ScrollableFadeBox
+                }
+                "Permissions" -> {
+                    val subScroll = rememberScrollState()
+                    LaunchedEffect(subScroll.isScrollInProgress) { onScrollingChange(subScroll.isScrollInProgress) }
+                    ScrollableFadeBox(canScrollForward = subScroll.canScrollForward, fadeColor = c.appBackground, fadeHeight = 96.dp, modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier.fillMaxSize().verticalScroll(subScroll).padding(bottom = bottomPadding + 36.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Text(stringResource(R.string.setting_permissions_title).uppercase(), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
 
         // ── PERMISSIONS & SYSTEM ACCESS ──
         Column(
@@ -2848,10 +3133,104 @@ fun SettingsPageView(
                 }
             )
         }
+                    }
+                    } // end ScrollableFadeBox
+                }
+            }
+        }
+    } else {
+        val hubScroll = rememberScrollState()
+        LaunchedEffect(hubScroll.isScrollInProgress) { onScrollingChange(hubScroll.isScrollInProgress) }
+        ScrollableFadeBox(canScrollForward = hubScroll.canScrollForward, fadeColor = c.appBackground, fadeHeight = 96.dp, modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(hubScroll).padding(bottom = bottomPadding + 36.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(stringResource(R.string.settings_title), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
+
+            SettingsCategoryRow(
+                icon = Icons.Default.Language,
+                title = stringResource(R.string.setting_cat_general),
+                description = stringResource(R.string.setting_desc_general),
+                onClick = { onSubpageChange("General") }
+            )
+
+            SettingsCategoryRow(
+                icon = Icons.Default.Build,
+                title = stringResource(R.string.setting_cat_appearance),
+                description = stringResource(R.string.setting_desc_appearance),
+                onClick = { onSubpageChange("Appearance") }
+            )
+
+            SettingsCategoryRow(
+                icon = Icons.Default.Notifications,
+                title = stringResource(R.string.setting_cat_behavior),
+                description = stringResource(R.string.setting_desc_behavior),
+                onClick = { onSubpageChange("TimersAndAlerts") }
+            )
+
+            val missingPerms = (!notifGranted || !exactAlarmGranted || !fullScreenGranted || !overlayGranted)
+            SettingsCategoryRow(
+                icon = Icons.Default.Lock,
+                title = stringResource(R.string.setting_permissions_title),
+                description = stringResource(R.string.setting_desc_permissions),
+                accentTint = if (missingPerms) WarningAmber else BrandBlue,
+                onClick = { onSubpageChange("Permissions") }
+            )
+
+            Spacer(Modifier.height(4.dp))
+
+            SettingsCategoryRow(
+                icon = Icons.Default.Info,
+                title = stringResource(R.string.about_cyclic_alarms),
+                description = stringResource(R.string.about_cyclic_alarms_subtitle),
+                highlighted = true,
+                onClick = { onSubpageChange("About") }
+            )
+        }
+        } // end ScrollableFadeBox
     }
-    } // end ScrollableFadeBox
-} // end else block
 } // end SettingsPageView
+
+@Composable
+private fun SettingsCategoryRow(
+    icon: ImageVector,
+    title: String,
+    description: String,
+    accentTint: Color = BrandBlue,
+    highlighted: Boolean = false,
+    onClick: () -> Unit
+) {
+    val c = LocalAppColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(c.surfaceColor)
+            .border(BorderStroke(1.dp, if (highlighted) BrandBlue.copy(alpha = 0.4f) else c.outlineColor), RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+            Box(
+                modifier = Modifier.size(40.dp).background(accentTint.copy(alpha = 0.15f), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(icon, contentDescription = null, tint = accentTint, modifier = Modifier.size(21.dp))
+            }
+            Spacer(Modifier.width(12.dp))
+            Column {
+                Text(title, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = c.textPrimary)
+                Spacer(Modifier.height(2.dp))
+                Text(description, fontSize = 12.sp, color = c.textSecondary, lineHeight = 16.sp)
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = accentTint, modifier = Modifier.size(20.dp))
+    }
+}
 
 @Composable
 private fun PermissionRowItem(
@@ -2992,7 +3371,8 @@ private fun PermissionGateItem(
 fun TimerScreen(
     bottomPadding: androidx.compose.ui.unit.Dp = 0.dp,
     isCompactView: Boolean = false,
-    onToggleCompactView: () -> Unit = {}
+    onToggleCompactView: () -> Unit = {},
+    onScrollingChange: (Boolean) -> Unit = {}
 ) {
     val c = LocalAppColors.current
     val context = LocalContext.current
@@ -3015,10 +3395,11 @@ fun TimerScreen(
     }
 
     val timerScrollState = rememberScrollState()
+    LaunchedEffect(timerScrollState.isScrollInProgress) { onScrollingChange(timerScrollState.isScrollInProgress) }
     ScrollableFadeBox(
         canScrollForward = timerScrollState.canScrollForward,
         fadeColor = c.appBackground,
-        fadeHeight = 64.dp,
+        fadeHeight = 96.dp,
         modifier = Modifier.fillMaxSize()
     ) {
     Column(
@@ -3629,7 +4010,10 @@ private fun TimerInputField(
 //  STOPWATCH SCREEN (Foreground Service Synced)
 // ════════════════════════════════════════════════════════
 @Composable
-fun StopwatchScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
+fun StopwatchScreen(
+    bottomPadding: androidx.compose.ui.unit.Dp = 0.dp,
+    onScrollingChange: (Boolean) -> Unit = {}
+) {
     val c = LocalAppColors.current
     val context = LocalContext.current
 
@@ -3663,10 +4047,11 @@ fun StopwatchScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
     val lapMs = elapsedMs - lastLapMs
 
     val swScrollState = rememberScrollState()
+    LaunchedEffect(swScrollState.isScrollInProgress) { onScrollingChange(swScrollState.isScrollInProgress) }
     ScrollableFadeBox(
         canScrollForward = swScrollState.canScrollForward,
         fadeColor = c.appBackground,
-        fadeHeight = 64.dp,
+        fadeHeight = 96.dp,
         modifier = Modifier.fillMaxSize()
     ) {
     Column(
@@ -3804,15 +4189,19 @@ fun StopwatchScreen(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
 }
 
 @Composable
-fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
+fun AboutPageView(
+    bottomPadding: androidx.compose.ui.unit.Dp = 0.dp,
+    onScrollingChange: (Boolean) -> Unit = {}
+) {
     val c = LocalAppColors.current
     val context = LocalContext.current
 
     val aboutScrollState = rememberScrollState()
+    LaunchedEffect(aboutScrollState.isScrollInProgress) { onScrollingChange(aboutScrollState.isScrollInProgress) }
     ScrollableFadeBox(
         canScrollForward = aboutScrollState.canScrollForward,
         fadeColor = c.appBackground,
-        fadeHeight = 64.dp,
+        fadeHeight = 96.dp,
         modifier = Modifier.fillMaxSize()
     ) {
     Column(
@@ -3850,7 +4239,7 @@ fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Beema's FINCON", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
                 Spacer(Modifier.width(8.dp))
-                Text("Version 2.0", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
+                Text("Version 2.1", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
                     modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(SuccessGreen.copy(alpha = 0.15f)).padding(horizontal = 8.dp, vertical = 2.dp))
             }
             Spacer(Modifier.height(8.dp))
@@ -3917,11 +4306,24 @@ fun AboutPageView(bottomPadding: androidx.compose.ui.unit.Dp = 0.dp) {
             Text(stringResource(R.string.release_history_subtitle), fontSize = 12.sp, color = c.textSecondary)
             Spacer(Modifier.height(4.dp))
 
-            // v2.0 — Expanded by default (current release)
+            // v2.1 — Expanded by default (current release)
             ExpandableReleaseNoteCard(
-                version = stringResource(R.string.rel_v2_0_title),
+                version = stringResource(R.string.rel_v2_1_title),
                 badgeText = stringResource(R.string.badge_latest),
                 isInitiallyExpanded = true,
+                items = listOf(
+                    "✨" to stringResource(R.string.rel_v2_1_item1),
+                    "🔁" to stringResource(R.string.rel_v2_1_item2),
+                    "⚙️" to stringResource(R.string.rel_v2_1_item3),
+                    "📦" to stringResource(R.string.rel_v2_1_item4)
+                )
+            )
+
+            // v2.0 — Collapsed
+            ExpandableReleaseNoteCard(
+                version = stringResource(R.string.rel_v2_0_title),
+                badgeText = "v2.0",
+                isInitiallyExpanded = false,
                 items = listOf(
                     "🏝️" to stringResource(R.string.rel_v2_0_item1),
                     "🌫️" to stringResource(R.string.rel_v2_0_item2),

@@ -236,12 +236,20 @@ app/build/outputs/apk/debug/app-debug.apk
 Cyclic Alarms is built directly from source by the F-Droid build server using reproducible metadata:
 - **Package ID**: `com.beemasfincon.cyclicalarms`
 - **Recipe Location**: [`fdroid/com.beemasfincon.cyclicalarms.yml`](file:///fdroid/com.beemasfincon.cyclicalarms.yml)
-- **Tag Standard**: Official releases use semantic tags prefixed with `v` (e.g., `v2.0`).
+- **Tag Standard**: Official releases use semantic tags prefixed with `v` (e.g., `v2.1`).
 - **Version Code Standard**: 10-digit format (`YYYYMMDD##`) to guarantee strictly monotonically increasing integers across F-Droid infrastructure.
+
+> **Note:** F-Droid updates may be delayed by a few days after a GitHub release due to F-Droid's automated build, verification, and signing process.
 
 ---
 
 ## 📝 Changelog
+
+### v2.1
+- ✨ **What's New Screen**: Displays release highlights immediately after first install or update, before requesting system permissions.
+- 🔁 **Every N Weeks / Months / Years Recurrence**: Full interval recurrence support for Weekly, Monthly, and Yearly alarms (in addition to Every N Days).
+- ⚙️ **Logically Grouped Settings**: Settings organized by General, Appearance, Timers & Alerts, Permissions, and About at the bottom.
+- 📦 **F-Droid Note**: Added clarity on F-Droid signing and publishing delays.
 
 ### v2.0
 - 🏝️ **Floating Island Navigation**: Replaced the full-width bottom bar with a centered, icon-only floating pill island.

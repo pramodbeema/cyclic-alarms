@@ -1,0 +1,4 @@
+- What's New Screen: displays release highlights immediately after first install or update, before requesting system permissions
+- Every N Weeks / Months / Years Recurrence: full custom interval support for Weekly, Monthly, and Yearly alarms
+- Logically Grouped Settings: organized into General, Appearance, Timers & Alerts, Permissions, and About at the bottom
+- F-Droid Publishing Note: added info in README explaining F-Droid's signing and publishing delay

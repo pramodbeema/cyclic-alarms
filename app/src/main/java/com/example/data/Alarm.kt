@@ -39,7 +39,8 @@ data class Alarm(
     val monthlyDates: String = "",      // Comma-separated dates, e.g. "5,20,25"
     val monthlyDayOrdinal: Int = 0,     // 1=1st, 2=2nd, 3=3rd, 4=4th, -1=last
     val monthlyDayOfWeek: Int = 0,      // Calendar.SUNDAY(1)..Calendar.SATURDAY(7)
-    val yearlyMonths: String = ""       // Comma-separated months, e.g. "1,4,7,10" (1=Jan..12=Dec)
+    val yearlyMonths: String = "",      // Comma-separated months, e.g. "1,4,7,10" (1=Jan..12=Dec)
+    val recurrenceInterval: Int = 1     // Repeat every N weeks/months/years (v2.1)
 ) {
     fun getWeeklyDaysSet(): Set<Int> {
         if (weeklyDays.isEmpty()) return emptySet()

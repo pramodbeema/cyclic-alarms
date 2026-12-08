@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Autorisations et accès système</string>
     <string name="setting_permissions_subtitle">Gérer les accès nécessaires pour la sonnerie fiable et l\'écran de verrouillage</string>
     <string name="about_cyclic_alarms">À propos de Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version 2.0 • Notes de version, support et infos créateur</string>
+    <string name="about_cyclic_alarms_subtitle">Version 2.1 • Notes de version, support et infos créateur</string>
     <string name="tinted">Teinté</string>
     <string name="pure_white">Blanc Pur</string>
 
@@ -359,8 +359,38 @@
     <string name="setting_timer_auto_open_subtitle">Basculer automatiquement vers l\'app à la fin ; sinon sonner avec une notification cliquable</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (Version actuelle)</string>
+    <string name="rel_v2_0_title">Notes de version v2.0</string>
     <string name="rel_v2_0_item1">Barre flottante en îlot — navigation épurée par icônes uniquement en bas de l\'écran</string>
     <string name="rel_v2_0_item2">Fondu doux de défilement — un dégradé subtil en bas indique qu\'il reste du contenu à faire défiler</string>
     <string name="rel_v2_0_item3">Badge simplifié — libellé allégé de \'CYCLIQUE · TOUS LES 3J\' à \'TOUS LES 3J\'</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">Nouveautés de la v2.1</string>
+    <string name="whats_new_subtitle">Voici les changements de cette mise à jour</string>
+    <string name="btn_continue">Continuer</string>
+    <string name="weeks_word">semaines</string>
+    <string name="months_word">mois</string>
+    <string name="years_word">ans</string>
+    <string name="every_n_weeks_badge">TOUTES LES %dS</string>
+    <string name="every_n_months_badge">TOUS LES %dM</string>
+    <string name="every_n_years_badge">TOUS LES %dA</string>
+    <string name="setting_cat_general">GÉNÉRAL</string>
+    <string name="setting_cat_appearance">APPARENCE</string>
+    <string name="setting_cat_behavior">MINUTEURS ET ALERTES</string>
+    <string name="setting_cat_about">À PROPOS</string>
+    <string name="rel_v2_1_title">v2.1 (Version actuelle)</string>
+    <string name="rel_v2_1_item1">Écran Nouveautés — affiché après installation ou mise à jour avant les demandes d\'autorisation</string>
+    <string name="rel_v2_1_item2">Toutes les N semaines / mois / années — intervalles personnalisés hebdomadaires, mensuels et annuels</string>
+    <string name="rel_v2_1_item3">Paramètres groupés — organisés par catégorie avec À propos tout en bas</string>
+    <string name="rel_v2_1_item4">Note F-Droid — précision sur les délais de signature et de publication F-Droid</string>
+    <string name="setting_desc_general">Langue de l\'app et traduction hors ligne</string>
+    <string name="setting_desc_appearance">Thème, luminosité, format 12H/24H et horloge d\'accueil</string>
+    <string name="setting_desc_behavior">Ouverture automatique à la fin du minuteur</string>
+    <string name="setting_desc_permissions">Notifications, alarmes exactes, plein écran et superposition</string>
+    <string name="recurrence_section_title">Récurrence</string>
+    <string name="recurrence_repeat">Répéter</string>
+    <string name="unit_days_cap">Jours</string>
+    <string name="unit_weeks_cap">Semaines</string>
+    <string name="unit_months_cap">Mois</string>
+    <string name="unit_years_cap">Ans</string>
 </resources>

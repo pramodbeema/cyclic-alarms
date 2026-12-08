@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">अनुमतियाँ और ऐप एक्सेस</string>
     <string name="setting_permissions_subtitle">सटीक अलार्म बजने और लॉक-स्क्रीन पॉपअप के लिए सिस्टम अनुमतियाँ प्रबंधित करें</string>
     <string name="about_cyclic_alarms">Cyclic Alarms के बारे में</string>
-    <string name="about_cyclic_alarms_subtitle">संस्करण 2.0 • रिलीज़ नोट्स, सहायता और निर्माता जानकारी</string>
+    <string name="about_cyclic_alarms_subtitle">संस्करण 2.1 • रिलीज़ नोट्स, सहायता और निर्माता जानकारी</string>
     <string name="tinted">टिंटेड</string>
     <string name="pure_white">प्योर व्हाइट</string>
 
@@ -359,9 +359,39 @@
     <string name="setting_timer_auto_open_subtitle">टाइमर पूरा होने पर अपने आप ऐप पर स्विच करें; अन्यथा क्लिक करने योग्य नोटिफिकेशन के साथ रिंग करें</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (वर्तमान संस्करण)</string>
+    <string name="rel_v2_0_title">v2.0 रिलीज़ नोट्स</string>
     <string name="rel_v2_0_item1">फ्लोटिंग आइलैंड नेविगेशन — नीचे केवल आइकन वाला आधुनिक पिल बार</string>
     <string name="rel_v2_0_item2">सॉफ्ट स्क्रॉल ब्लर — नीचे और सामग्री होने पर सहज बॉटम फेड प्रभाव</string>
     <string name="rel_v2_0_item3">सरल अंतराल लेबल — अलार्म कार्ड से अनावश्यक \'चक्रीय\' शब्द हटाकर केवल \'प्रत्येक N दिन\' किया गया</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">v2.1 में नया क्या है</string>
+    <string name="whats_new_subtitle">इस अपडेट में मुख्य बदलाव</string>
+    <string name="btn_continue">जारी रखें</string>
+    <string name="weeks_word">सप्ताह</string>
+    <string name="months_word">महीने</string>
+    <string name="years_word">वर्ष</string>
+    <string name="every_n_weeks_badge">हर %d स.</string>
+    <string name="every_n_months_badge">हर %d म.</string>
+    <string name="every_n_years_badge">हर %d व.</string>
+    <string name="setting_cat_general">सामान्य</string>
+    <string name="setting_cat_appearance">दिखावट</string>
+    <string name="setting_cat_behavior">टाइमर और अलर्ट</string>
+    <string name="setting_cat_about">परिचय</string>
+    <string name="rel_v2_1_title">v2.1 (वर्तमान संस्करण)</string>
+    <string name="rel_v2_1_item1">नया क्या है स्क्रीन — इंस्टॉल या अपडेट के तुरंत बाद अनुमतियां मांगने से पहले दिखाई देती है</string>
+    <string name="rel_v2_1_item2">हर N सप्ताह / महीने / वर्ष — साप्ताहिक, मासिक और वार्षिक अलार्म के लिए कस्टम अंतराल</string>
+    <string name="rel_v2_1_item3">व्यवस्थित सेटिंग्स — श्रेणियों में समूहित और परिचय अनुभाग सबसे नीचे</string>
+    <string name="rel_v2_1_item4">F-Droid नोट — साइनिंग और प्रकाशन प्रक्रिया के कारण अपडेट में संभावित देरी की जानकारी</string>
+    <string name="setting_desc_general">ऐप की भाषा और ऑफ़लाइन अनुवाद</string>
+    <string name="setting_desc_appearance">थीम, चमक, 12H/24H प्रारूप और होम स्क्रीन घड़ी</string>
+    <string name="setting_desc_behavior">टाइमर समाप्त होने पर स्वतः खुलने का व्यवहार</string>
+    <string name="setting_desc_permissions">नोटिफिकेशन, सटीक अलार्म, फ़ुल-स्क्रीन और ओवरले अनुमतियां</string>
+    <string name="recurrence_section_title">दोहराव</string>
+    <string name="recurrence_repeat">दोहराएं</string>
+    <string name="unit_days_cap">दिन</string>
+    <string name="unit_weeks_cap">सप्ताह</string>
+    <string name="unit_months_cap">महीने</string>
+    <string name="unit_years_cap">वर्ष</string>
 </resources>
 

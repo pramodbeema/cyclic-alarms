@@ -90,7 +90,24 @@ object AlarmConflictDetector {
             "WEEKLY" -> {
                 val dow = cal.get(Calendar.DAY_OF_WEEK)
                 val appDow = if (dow == Calendar.SUNDAY) 7 else dow - 1
-                alarm.getWeeklyDaysSet().contains(appDow)
+                if (!alarm.getWeeklyDaysSet().contains(appDow)) return false
+                val intervalWeeks = alarm.recurrenceInterval.coerceAtLeast(1)
+                if (intervalWeeks <= 1) true
+                else {
+                    val anchorWeek = Calendar.getInstance().apply {
+                        timeInMillis = alarm.cyclicStartDate
+                        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+                        val adow = get(Calendar.DAY_OF_WEEK)
+                        add(Calendar.DAY_OF_YEAR, -(if (adow == Calendar.SUNDAY) 6 else adow - Calendar.MONDAY))
+                    }
+                    val targetWeek = (cal.clone() as Calendar).apply {
+                        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+                        val tdow = get(Calendar.DAY_OF_WEEK)
+                        add(Calendar.DAY_OF_YEAR, -(if (tdow == Calendar.SUNDAY) 6 else tdow - Calendar.MONDAY))
+                    }
+                    val diffWeeks = (Math.round((targetWeek.timeInMillis - anchorWeek.timeInMillis) / 86_400_000.0)) / 7L
+                    diffWeeks >= 0 && (diffWeeks % intervalWeeks == 0L)
+                }
             }
             "ONCE" -> {
                 val nextTrigger = AlarmScheduler.calculateNextTriggerTime(alarm)
@@ -102,6 +119,13 @@ object AlarmConflictDetector {
                 }
             }
             "MONTHLY" -> {
+                val intervalMonths = alarm.recurrenceInterval.coerceAtLeast(1)
+                if (intervalMonths > 1) {
+                    val baseCal = Calendar.getInstance().apply { timeInMillis = alarm.cyclicStartDate }
+                    val diffMonths = (cal.get(Calendar.YEAR) * 12 + cal.get(Calendar.MONTH)) -
+                        (baseCal.get(Calendar.YEAR) * 12 + baseCal.get(Calendar.MONTH))
+                    if (diffMonths < 0 || diffMonths % intervalMonths != 0) return false
+                }
                 val dayOfMonth = cal.get(Calendar.DAY_OF_MONTH)
                 when (alarm.recurrenceSubtype) {
                     "SELECTED_DATES" -> alarm.getMonthlyDatesSet().contains(dayOfMonth)
@@ -119,6 +143,12 @@ object AlarmConflictDetector {
                 }
             }
             "YEARLY" -> {
+                val intervalYears = alarm.recurrenceInterval.coerceAtLeast(1)
+                if (intervalYears > 1) {
+                    val baseCal = Calendar.getInstance().apply { timeInMillis = alarm.cyclicStartDate }
+                    val diffYears = cal.get(Calendar.YEAR) - baseCal.get(Calendar.YEAR)
+                    if (diffYears < 0 || diffYears % intervalYears != 0) return false
+                }
                 val month = cal.get(Calendar.MONTH) + 1
                 val dayOfMonth = cal.get(Calendar.DAY_OF_MONTH)
                 when (alarm.recurrenceSubtype) {

@@ -2,6 +2,7 @@ package com.example.ui
 
 import android.app.Application
 import android.content.Context
+import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.audio.SynthPlayer
@@ -31,6 +32,24 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
     // First launch theme setup status
     private val _isThemeSetupDone = MutableStateFlow(prefs.getBoolean("theme_setup_done", false))
     val isThemeSetupDone = _isThemeSetupDone.asStateFlow()
+
+    // What's New dialog/screen on first install or app update (shown before permissions)
+    private val currentAppVersionCode: Long = try {
+        val pkgInfo = application.packageManager.getPackageInfo(application.packageName, 0)
+        PackageInfoCompat.getLongVersionCode(pkgInfo)
+    } catch (_: Exception) { 0L }
+
+    private val _showWhatsNew = MutableStateFlow(
+        currentAppVersionCode > 0L && prefs.getLong("last_seen_version_code", 0L) < currentAppVersionCode
+    )
+    val showWhatsNew = _showWhatsNew.asStateFlow()
+
+    fun dismissWhatsNew() {
+        _showWhatsNew.value = false
+        if (currentAppVersionCode > 0L) {
+            prefs.edit().putLong("last_seen_version_code", currentAppVersionCode).apply()
+        }
+    }
 
     // App language code (e.g. "", "en", "tr", "es", etc.)
     private val _appLanguage = MutableStateFlow(prefs.getString("app_language", "") ?: "")

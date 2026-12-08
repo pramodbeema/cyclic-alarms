@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Permisos y acceso del sistema</string>
     <string name="setting_permissions_subtitle">Administre el acceso necesario para alarmas fiables y avisos en pantalla de bloqueo</string>
     <string name="about_cyclic_alarms">Acerca de Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Versión 2.0 • Notas de la versión, soporte e info del creador</string>
+    <string name="about_cyclic_alarms_subtitle">Versión 2.1 • Notas de la versión, soporte e info del creador</string>
     <string name="tinted">Matizado</string>
     <string name="pure_white">Blanco Puro</string>
 
@@ -359,8 +359,38 @@
     <string name="setting_timer_auto_open_subtitle">Cambiar a la app automáticamente al terminar; si está desactivado, sonará con una notificación pulsable</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 (Versión actual)</string>
+    <string name="rel_v2_0_title">Notas de la versión v2.0</string>
     <string name="rel_v2_0_item1">Barra de navegación flotante — diseño tipo isla solo con iconos en la parte inferior</string>
     <string name="rel_v2_0_item2">Desenfoque suave al desplazar — degradado inferior sutil cuando hay más contenido abajo</string>
     <string name="rel_v2_0_item3">Etiqueta más limpia — simplificado de \'CÍCLICA · CADA 3D\' a \'CADA 3D\'</string>
+
+    <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
+    <string name="whats_new_title">Novedades en v2.1</string>
+    <string name="whats_new_subtitle">Esto es lo nuevo en esta actualización</string>
+    <string name="btn_continue">Continuar</string>
+    <string name="weeks_word">semanas</string>
+    <string name="months_word">meses</string>
+    <string name="years_word">años</string>
+    <string name="every_n_weeks_badge">CADA %dSEM</string>
+    <string name="every_n_months_badge">CADA %dMES</string>
+    <string name="every_n_years_badge">CADA %dAÑO</string>
+    <string name="setting_cat_general">GENERAL</string>
+    <string name="setting_cat_appearance">APARIENCIA</string>
+    <string name="setting_cat_behavior">TEMPORIZADORES Y ALERTAS</string>
+    <string name="setting_cat_about">ACERCA DE</string>
+    <string name="rel_v2_1_title">v2.1 (Versión actual)</string>
+    <string name="rel_v2_1_item1">Pantalla de Novedades — se muestra tras instalar o actualizar antes de solicitar permisos</string>
+    <string name="rel_v2_1_item2">Cada N semanas / meses / años — intervalos personalizados para alarmas semanales, mensuales y anuales</string>
+    <string name="rel_v2_1_item3">Ajustes agrupados — categorías ordenadas con la sección Acerca de al final</string>
+    <string name="rel_v2_1_item4">Nota sobre F-Droid — información sobre posibles retrasos por firma y publicación</string>
+    <string name="setting_desc_general">Idioma de la app y traducción sin conexión</string>
+    <string name="setting_desc_appearance">Tema, brillo, formato 12H/24H y reloj en inicio</string>
+    <string name="setting_desc_behavior">Apertura automática al finalizar un temporizador</string>
+    <string name="setting_desc_permissions">Notificaciones, alarmas exactas, pantalla completa y superposición</string>
+    <string name="recurrence_section_title">Repetición</string>
+    <string name="recurrence_repeat">Repetir</string>
+    <string name="unit_days_cap">Días</string>
+    <string name="unit_weeks_cap">Semanas</string>
+    <string name="unit_months_cap">Meses</string>
+    <string name="unit_years_cap">Años</string>
 </resources>
