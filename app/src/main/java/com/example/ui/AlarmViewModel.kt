@@ -7,6 +7,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.audio.SynthPlayer
 import com.example.data.*
+import com.example.util.AppUpdateManager
+import com.example.util.FDroidUpdateInfo
+import com.example.util.UpdateCheckResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -48,6 +51,70 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
         _showWhatsNew.value = false
         if (currentAppVersionCode > 0L) {
             prefs.edit().putLong("last_seen_version_code", currentAppVersionCode).apply()
+        }
+    }
+
+    // App update preferences & live state (F-Droid)
+    private val _autoCheckUpdates = MutableStateFlow(prefs.getBoolean("auto_check_updates", false))
+    val autoCheckUpdates = _autoCheckUpdates.asStateFlow()
+
+    private val _autoDownloadUpdates = MutableStateFlow(prefs.getBoolean("auto_download_updates", false))
+    val autoDownloadUpdates = _autoDownloadUpdates.asStateFlow()
+
+    private val _updateCheckResult = MutableStateFlow<UpdateCheckResult>(UpdateCheckResult.Idle)
+    val updateCheckResult = _updateCheckResult.asStateFlow()
+
+    private val _showUpdatePrompt = MutableStateFlow(false)
+    val showUpdatePrompt = _showUpdatePrompt.asStateFlow()
+
+    private val _isDownloadingUpdate = MutableStateFlow(false)
+    val isDownloadingUpdate = _isDownloadingUpdate.asStateFlow()
+
+    private val _downloadedApkUri = MutableStateFlow<android.net.Uri?>(null)
+    val downloadedApkUri = _downloadedApkUri.asStateFlow()
+
+    fun setAutoCheckUpdates(enabled: Boolean) {
+        _autoCheckUpdates.value = enabled
+        prefs.edit().putBoolean("auto_check_updates", enabled).apply()
+    }
+
+    fun setAutoDownloadUpdates(enabled: Boolean) {
+        _autoDownloadUpdates.value = enabled
+        prefs.edit().putBoolean("auto_download_updates", enabled).apply()
+    }
+
+    fun dismissUpdatePrompt() {
+        _showUpdatePrompt.value = false
+    }
+
+    fun clearDownloadedApk() {
+        _downloadedApkUri.value = null
+    }
+
+    fun checkForUpdates(isManual: Boolean = true) {
+        if (_updateCheckResult.value is UpdateCheckResult.Checking) return
+        viewModelScope.launch {
+            _updateCheckResult.value = UpdateCheckResult.Checking
+            val result = AppUpdateManager.checkFDroidUpdate(currentAppVersionCode)
+            _updateCheckResult.value = result
+            if (result is UpdateCheckResult.UpdateAvailable) {
+                _showUpdatePrompt.value = true
+                if (_autoDownloadUpdates.value) {
+                    downloadUpdate(result.info)
+                }
+            }
+        }
+    }
+
+    fun downloadUpdate(info: FDroidUpdateInfo) {
+        if (_isDownloadingUpdate.value) return
+        _isDownloadingUpdate.value = true
+        AppUpdateManager.downloadApk(getApplication(), info) { uri ->
+            _isDownloadingUpdate.value = false
+            if (uri != null) {
+                _downloadedApkUri.value = uri
+                _showUpdatePrompt.value = true
+            }
         }
     }
 
@@ -131,6 +198,10 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
         )
+
+        if (_autoCheckUpdates.value) {
+            checkForUpdates(isManual = false)
+        }
     }
 
     fun setThemeMode(mode: String) {

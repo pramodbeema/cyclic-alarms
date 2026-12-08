@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">权限与系统访问</string>
     <string name="setting_permissions_subtitle">管理精准响铃和锁屏弹窗所需的系统权限</string>
     <string name="about_cyclic_alarms">关于 Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">版本 2.1 • 发行说明、支持与开发者信息</string>
+    <string name="about_cyclic_alarms_subtitle">版本 2.3 • 发行说明、支持与开发者信息</string>
     <string name="tinted">淡色</string>
     <string name="pure_white">纯白</string>
 
@@ -378,7 +378,7 @@
     <string name="setting_cat_appearance">外观</string>
     <string name="setting_cat_behavior">计时器与提醒</string>
     <string name="setting_cat_about">关于</string>
-    <string name="rel_v2_1_title">v2.1 (当前版本)</string>
+    <string name="rel_v2_1_title">v2.1</string>
     <string name="rel_v2_1_item1">更新说明页面 — 首次安装或升级后在请求权限前立即展示</string>
     <string name="rel_v2_1_item2">每 N 周 / 月 / 年重复 — 为每周、每月和每年闹钟提供自定义间隔支持</string>
     <string name="rel_v2_1_item3">设置分类整理 — 按类别清晰分组，并将“关于”置于底部</string>
@@ -393,5 +393,30 @@
     <string name="unit_weeks_cap">周</string>
     <string name="unit_months_cap">月</string>
     <string name="unit_years_cap">年</string>
+
+    <!-- v2.3 F-Droid Update Checker -->
+    <string name="setting_cat_updates">更新</string>
+    <string name="setting_desc_updates">从 F-Droid 检查新版本并设置自动下载</string>
+    <string name="check_for_updates_title">检查更新</string>
+    <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
+    <string name="btn_check_updates">检查更新</string>
+    <string name="update_checking">正在检查 F-Droid…</string>
+    <string name="update_up_to_date">当前已是最新版本。</string>
+    <string name="update_available_title">发现新版本</string>
+    <string name="update_available_msg">Version %s is available on F-Droid.</string>
+    <string name="update_ready_title">更新已就绪</string>
+    <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
+    <string name="update_downloading">Downloading APK from F-Droid…</string>
+    <string name="btn_download">下载</string>
+    <string name="btn_install_now">立即安装</string>
+    <string name="btn_later">稍后</string>
+    <string name="setting_auto_check_updates_title">启动时检查更新</string>
+    <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
+    <string name="setting_auto_download_updates_title">自动下载更新</string>
+    <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
+    <string name="rel_v2_3_title">v2.3 (当前版本)</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
 </resources>
 

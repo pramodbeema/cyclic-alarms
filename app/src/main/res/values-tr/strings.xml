@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">İzinler ve Sistem Erişimi</string>
     <string name="setting_permissions_subtitle">Güvenilir alarm çalması ve kilit ekranı pencereleri için gereken izinleri yönetin</string>
     <string name="about_cyclic_alarms">Cyclic Alarms Hakkında</string>
-    <string name="about_cyclic_alarms_subtitle">Sürüm 2.1 • Sürüm notları, destek ve yapımcı bilgisi</string>
+    <string name="about_cyclic_alarms_subtitle">Sürüm 2.3 • Sürüm notları, destek ve yapımcı bilgisi</string>
     <string name="tinted">Tonlu</string>
     <string name="pure_white">Saf Beyaz</string>
 
@@ -378,7 +378,7 @@
     <string name="setting_cat_appearance">GÖRÜNÜM</string>
     <string name="setting_cat_behavior">SAYAÇLAR VE UYARILAR</string>
     <string name="setting_cat_about">HAKKINDA</string>
-    <string name="rel_v2_1_title">v2.1 (Güncel Sürüm)</string>
+    <string name="rel_v2_1_title">v2.1</string>
     <string name="rel_v2_1_item1">Yenilikler Ekranı — kurulum veya güncelleme sonrası izinlerden önce hemen gösterilir</string>
     <string name="rel_v2_1_item2">Her N Hafta / Ay / Yıl — haftalık, aylık ve yıllık alarmlar için özel aralık desteği</string>
     <string name="rel_v2_1_item3">Düzenli Ayarlar — kategorilere göre gruplandırıldı ve Hakkında bölümü en alta alındı</string>
@@ -393,4 +393,29 @@
     <string name="unit_weeks_cap">Hafta</string>
     <string name="unit_months_cap">Ay</string>
     <string name="unit_years_cap">Yıl</string>
+
+    <!-- v2.3 F-Droid Update Checker -->
+    <string name="setting_cat_updates">Güncellemeler</string>
+    <string name="setting_desc_updates">F-Droid üzerinde yeni sürümleri denetle ve otomatik indir</string>
+    <string name="check_for_updates_title">Güncellemeleri Denetle</string>
+    <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
+    <string name="btn_check_updates">Güncellemeleri Denetle</string>
+    <string name="update_checking">F-Droid denetleniyor…</string>
+    <string name="update_up_to_date">En güncel sürümü kullanıyorsunuz.</string>
+    <string name="update_available_title">Güncelleme Mevcut</string>
+    <string name="update_available_msg">Version %s is available on F-Droid.</string>
+    <string name="update_ready_title">Kuruluma Hazır</string>
+    <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
+    <string name="update_downloading">Downloading APK from F-Droid…</string>
+    <string name="btn_download">İndir</string>
+    <string name="btn_install_now">Şimdi Kur</string>
+    <string name="btn_later">Sonra</string>
+    <string name="setting_auto_check_updates_title">Açılışta güncellemeleri denetle</string>
+    <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
+    <string name="setting_auto_download_updates_title">Güncellemeleri otomatik indir</string>
+    <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
+    <string name="rel_v2_3_title">v2.3 (Güncel Sürüm)</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
 </resources>

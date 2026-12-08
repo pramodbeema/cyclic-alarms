@@ -191,7 +191,7 @@ This application is engineered under a zero-trust, privacy-first model:
 | `WAKE_LOCK` | Keeps CPU awake momentarily while sound streams initialize |
 | `FOREGROUND_SERVICE` | Manages ongoing background timers and stopwatches |
 
-> **Privacy Guarantee**: Cyclic Alarms contains **no network permissions** (`android.permission.INTERNET` is completely absent from the manifest). No analytics, no crash reporters, no tracking, and no external API calls.
+> **Privacy Note:** Cyclic Alarms contains zero ads, zero analytics, and zero tracking. `INTERNET` and `REQUEST_INSTALL_PACKAGES` are used strictly if you enable or trigger F-Droid update checks.
 
 ---
 
@@ -244,6 +244,10 @@ Cyclic Alarms is built directly from source by the F-Droid build server using re
 ---
 
 ## 📝 Changelog
+
+### v2.3
+- 🔄 **F-Droid Update Checker**: Added **Settings → Updates** with manual **Check for Updates**, optional check-on-launch, and optional auto-download + install prompt from F-Droid.
+- 🎨 **Card & Navigation Polish**: Distinct card backgrounds per recurrence type with matching contrasting sound chips, tap-to-edit alarm cards, stronger bottom scroll blur, and auto-hiding floating island navigation bar.
 
 ### v2.1
 - ✨ **What's New Screen**: Displays release highlights immediately after first install or update, before requesting system permissions.

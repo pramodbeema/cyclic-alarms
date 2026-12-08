@@ -26,7 +26,7 @@
     <string name="setting_permissions_title">Berechtigungen &amp; App-Zugriff</string>
     <string name="setting_permissions_subtitle">Systemzugriff für zuverlässiges Klingeln und Sperrbildschirm-Popups verwalten</string>
     <string name="about_cyclic_alarms">Über Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version 2.1 • Versionshinweise, Support &amp; Entwickler-Info</string>
+    <string name="about_cyclic_alarms_subtitle">Version 2.3 • Versionshinweise, Support &amp; Entwickler-Info</string>
     <string name="tinted">Getönt</string>
     <string name="pure_white">Reinweiß</string>
 
@@ -378,7 +378,7 @@
     <string name="setting_cat_appearance">DARSTELLUNG</string>
     <string name="setting_cat_behavior">TIMER &amp; HINWEISE</string>
     <string name="setting_cat_about">ÜBER</string>
-    <string name="rel_v2_1_title">v2.1 (Aktuelle Version)</string>
+    <string name="rel_v2_1_title">v2.1</string>
     <string name="rel_v2_1_item1">Neuigkeiten-Bildschirm — erscheint direkt nach Installation oder Update vor Berechtigungsanfragen</string>
     <string name="rel_v2_1_item2">Alle N Wochen / Monate / Jahre — benutzerdefinierte Intervalle für wöchentliche, monatliche und jährliche Wecker</string>
     <string name="rel_v2_1_item3">Gruppierte Einstellungen — logische Kategorien mit Über-Bereich ganz unten</string>
@@ -393,4 +393,29 @@
     <string name="unit_weeks_cap">Wochen</string>
     <string name="unit_months_cap">Monate</string>
     <string name="unit_years_cap">Jahre</string>
+
+    <!-- v2.3 F-Droid Update Checker -->
+    <string name="setting_cat_updates">Updates</string>
+    <string name="setting_desc_updates">Auf F-Droid nach neuen Versionen suchen</string>
+    <string name="check_for_updates_title">Nach Updates suchen</string>
+    <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
+    <string name="btn_check_updates">Nach Updates suchen</string>
+    <string name="update_checking">Suche auf F-Droid…</string>
+    <string name="update_up_to_date">Du nutzt die neueste Version.</string>
+    <string name="update_available_title">Update verfügbar</string>
+    <string name="update_available_msg">Version %s is available on F-Droid.</string>
+    <string name="update_ready_title">Update bereit zur Installation</string>
+    <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
+    <string name="update_downloading">Downloading APK from F-Droid…</string>
+    <string name="btn_download">Herunterladen</string>
+    <string name="btn_install_now">Jetzt installieren</string>
+    <string name="btn_later">Später</string>
+    <string name="setting_auto_check_updates_title">Beim Start nach Updates suchen</string>
+    <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
+    <string name="setting_auto_download_updates_title">Updates automatisch laden</string>
+    <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
+    <string name="rel_v2_3_title">v2.3 (Aktuelle Version)</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
 </resources>

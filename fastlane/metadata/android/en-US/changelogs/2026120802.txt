@@ -1,0 +1,2 @@
+- F-Droid Update Checker: added Settings → Updates with manual Check for Updates, optional check on app launch, and optional auto-download + install prompt
+- Card & Navigation Polish: distinct tinted backgrounds per alarm card type with matching contrasting sound chips, tap-to-edit alarm cards, stronger bottom scroll blur, and auto-hiding floating island navigation bar

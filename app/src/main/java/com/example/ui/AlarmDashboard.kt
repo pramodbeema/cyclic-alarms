@@ -64,7 +64,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import com.example.R
+import com.example.util.AppUpdateManager
 import com.example.util.LocaleManager
+import com.example.util.UpdateCheckResult
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -136,6 +138,12 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     val alarmViewMode    by viewModel.alarmViewMode.collectAsStateWithLifecycle()
     val timerCompactView by viewModel.timerCompactView.collectAsStateWithLifecycle()
     val timerAutoOpenOnFinish by viewModel.timerAutoOpenOnFinish.collectAsStateWithLifecycle()
+    val autoCheckUpdates by viewModel.autoCheckUpdates.collectAsStateWithLifecycle()
+    val autoDownloadUpdates by viewModel.autoDownloadUpdates.collectAsStateWithLifecycle()
+    val updateCheckResult by viewModel.updateCheckResult.collectAsStateWithLifecycle()
+    val showUpdatePrompt by viewModel.showUpdatePrompt.collectAsStateWithLifecycle()
+    val isDownloadingUpdate by viewModel.isDownloadingUpdate.collectAsStateWithLifecycle()
+    val downloadedApkUri by viewModel.downloadedApkUri.collectAsStateWithLifecycle()
     var selectedThemeForSetup by remember { mutableStateOf(themeMode) }
     var selectedLanguageForSetup by remember { mutableStateOf(appLanguage) }
 
@@ -402,7 +410,43 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                         }
                     }
 
-                    Spacer(Modifier.height(20.dp))
+                    Spacer(Modifier.height(14.dp))
+                    // Optional F-Droid update preferences at first install
+                    Row(
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.surfaceVariant).padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.setting_auto_check_updates_title), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textPrimary)
+                            Text(stringResource(R.string.setting_auto_check_updates_sub), fontSize = 10.sp, color = c.textSecondary)
+                        }
+                        Switch(
+                            checked = autoCheckUpdates,
+                            onCheckedChange = { viewModel.setAutoCheckUpdates(it) },
+                            modifier = Modifier.scale(0.85f),
+                            colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = BrandBlue)
+                        )
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.surfaceVariant).padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.setting_auto_download_updates_title), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textPrimary)
+                            Text(stringResource(R.string.setting_auto_download_updates_sub), fontSize = 10.sp, color = c.textSecondary)
+                        }
+                        Switch(
+                            checked = autoDownloadUpdates,
+                            onCheckedChange = { viewModel.setAutoDownloadUpdates(it) },
+                            modifier = Modifier.scale(0.85f),
+                            colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = BrandBlue)
+                        )
+                    }
+
+                    Spacer(Modifier.height(16.dp))
                     Button(
                         onClick = {
                             viewModel.completeFirstRunSetup(selectedThemeForSetup, selectedLanguageForSetup)
@@ -572,9 +616,47 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                 }
             }
 
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surfaceColor).border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.setting_auto_check_updates_title), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textPrimary)
+                    Text(stringResource(R.string.setting_auto_check_updates_sub), fontSize = 10.sp, color = c.textSecondary)
+                }
+                Switch(
+                    checked = autoCheckUpdates,
+                    onCheckedChange = { viewModel.setAutoCheckUpdates(it) },
+                    modifier = Modifier.scale(0.85f),
+                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = BrandBlue)
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surfaceColor).border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.setting_auto_download_updates_title), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textPrimary)
+                    Text(stringResource(R.string.setting_auto_download_updates_sub), fontSize = 10.sp, color = c.textSecondary)
+                }
+                Switch(
+                    checked = autoDownloadUpdates,
+                    onCheckedChange = { viewModel.setAutoDownloadUpdates(it) },
+                    modifier = Modifier.scale(0.85f),
+                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = BrandBlue)
+                )
+            }
+
+            Spacer(Modifier.height(12.dp))
             Button(
-                onClick = { viewModel.dismissWhatsNew() },
+                onClick = {
+                    viewModel.dismissWhatsNew()
+                    if (autoCheckUpdates) viewModel.checkForUpdates(isManual = false)
+                },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
@@ -885,6 +967,16 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             onShowHomeClockChange = { viewModel.setShowHomeClock(it) },
                             timerAutoOpenOnFinish = timerAutoOpenOnFinish,
                             onTimerAutoOpenOnFinishChange = { viewModel.setTimerAutoOpenOnFinish(it) },
+                            autoCheckUpdates = autoCheckUpdates,
+                            onAutoCheckUpdatesChange = { viewModel.setAutoCheckUpdates(it) },
+                            autoDownloadUpdates = autoDownloadUpdates,
+                            onAutoDownloadUpdatesChange = { viewModel.setAutoDownloadUpdates(it) },
+                            updateCheckResult = updateCheckResult,
+                            isDownloadingUpdate = isDownloadingUpdate,
+                            downloadedApkUri = downloadedApkUri,
+                            onCheckUpdates = { viewModel.checkForUpdates(isManual = true) },
+                            onDownloadUpdate = { info -> viewModel.downloadUpdate(info) },
+                            onInstallUpdate = { uri -> AppUpdateManager.promptInstallApk(context, uri) },
                             currentSubpage = settingsSubpage,
                             onSubpageChange = { settingsSubpage = it },
                             onScrollingChange = { isScrollingContent = it }
@@ -907,6 +999,77 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             onPlayPreview = { s, v -> viewModel.previewSound(s, v) },
             onStopPreview = { viewModel.stopPreview() },
             onTrackPicked = { uri -> viewModel.setLastCustomTrackUri(uri) }
+        )
+    }
+
+    // Global F-Droid Update Prompt Dialog
+    if (showUpdatePrompt && (downloadedApkUri != null || updateCheckResult is UpdateCheckResult.UpdateAvailable)) {
+        val availInfo = (updateCheckResult as? UpdateCheckResult.UpdateAvailable)?.info
+        AlertDialog(
+            onDismissRequest = { viewModel.dismissUpdatePrompt() },
+            containerColor = c.surfaceColor,
+            title = {
+                Text(
+                    text = if (downloadedApkUri != null) stringResource(R.string.update_ready_title)
+                    else stringResource(R.string.update_available_title),
+                    fontWeight = FontWeight.ExtraBold,
+                    color = c.textPrimary,
+                    fontSize = 16.sp
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (downloadedApkUri != null) {
+                        Text(
+                            stringResource(R.string.update_ready_msg, availInfo?.latestVersionName ?: ""),
+                            fontSize = 13.sp,
+                            color = c.textSecondary
+                        )
+                    } else if (availInfo != null) {
+                        Text(
+                            stringResource(R.string.update_available_msg, availInfo.latestVersionName),
+                            fontSize = 13.sp,
+                            color = c.textSecondary
+                        )
+                        if (isDownloadingUpdate) {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = BrandBlue)
+                            Text(stringResource(R.string.update_downloading), fontSize = 12.sp, color = BrandBlue, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                if (downloadedApkUri != null) {
+                    Button(
+                        onClick = {
+                            AppUpdateManager.promptInstallApk(context, downloadedApkUri!!)
+                            viewModel.dismissUpdatePrompt()
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White)
+                    ) {
+                        Text(stringResource(R.string.btn_install_now), fontWeight = FontWeight.Bold)
+                    }
+                } else if (availInfo != null && !isDownloadingUpdate) {
+                    Button(
+                        onClick = { viewModel.downloadUpdate(availInfo) },
+                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                    ) {
+                        Text(stringResource(R.string.btn_download), fontWeight = FontWeight.Bold)
+                    }
+                }
+            },
+            dismissButton = {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (availInfo != null && downloadedApkUri == null) {
+                        TextButton(onClick = { AppUpdateManager.openFDroidPage(context, availInfo.fdroidPageUrl) }) {
+                            Text("F-Droid", color = BrandBlue, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                    TextButton(onClick = { viewModel.dismissUpdatePrompt() }) {
+                        Text(stringResource(R.string.btn_later), color = c.textSecondary)
+                    }
+                }
+            }
         )
     }
 
@@ -2590,6 +2753,16 @@ fun SettingsPageView(
     onShowHomeClockChange: (Boolean) -> Unit = {},
     timerAutoOpenOnFinish: Boolean = false,
     onTimerAutoOpenOnFinishChange: (Boolean) -> Unit = {},
+    autoCheckUpdates: Boolean = false,
+    onAutoCheckUpdatesChange: (Boolean) -> Unit = {},
+    autoDownloadUpdates: Boolean = false,
+    onAutoDownloadUpdatesChange: (Boolean) -> Unit = {},
+    updateCheckResult: UpdateCheckResult = UpdateCheckResult.Idle,
+    isDownloadingUpdate: Boolean = false,
+    downloadedApkUri: Uri? = null,
+    onCheckUpdates: () -> Unit = {},
+    onDownloadUpdate: (com.example.util.FDroidUpdateInfo) -> Unit = {},
+    onInstallUpdate: (Uri) -> Unit = {},
     currentSubpage: String? = null,
     onSubpageChange: (String?) -> Unit = {},
     onScrollingChange: (Boolean) -> Unit = {}
@@ -3051,6 +3224,142 @@ fun SettingsPageView(
                     }
                     } // end ScrollableFadeBox
                 }
+                "Updates" -> {
+                    val subScroll = rememberScrollState()
+                    LaunchedEffect(subScroll.isScrollInProgress) { onScrollingChange(subScroll.isScrollInProgress) }
+                    ScrollableFadeBox(canScrollForward = subScroll.canScrollForward, fadeColor = c.appBackground, fadeHeight = 96.dp, modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier.fillMaxSize().verticalScroll(subScroll).padding(bottom = bottomPadding + 36.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        Text(stringResource(R.string.setting_cat_updates), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
+
+                        // Check for updates card
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(c.surfaceColor)
+                                .border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(14.dp))
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text(stringResource(R.string.check_for_updates_title), fontWeight = FontWeight.Bold, fontSize = 15.sp, color = c.textPrimary)
+                            Text(stringResource(R.string.check_for_updates_sub), fontSize = 12.sp, color = c.textSecondary)
+
+                            Button(
+                                onClick = onCheckUpdates,
+                                enabled = updateCheckResult !is UpdateCheckResult.Checking,
+                                modifier = Modifier.fillMaxWidth().height(44.dp),
+                                shape = RoundedCornerShape(10.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                            ) {
+                                if (updateCheckResult is UpdateCheckResult.Checking) {
+                                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = Color(0xFF003166))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(stringResource(R.string.update_checking), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                                } else {
+                                    Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(stringResource(R.string.btn_check_updates), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                                }
+                            }
+
+                            when (updateCheckResult) {
+                                is UpdateCheckResult.UpToDate -> {
+                                    Text(stringResource(R.string.update_up_to_date), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = SuccessGreen)
+                                }
+                                is UpdateCheckResult.Error -> {
+                                    Text(updateCheckResult.message, fontSize = 12.sp, color = DeleteRed)
+                                }
+                                is UpdateCheckResult.UpdateAvailable -> {
+                                    val info = updateCheckResult.info
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .background(BrandBlue.copy(alpha = 0.12f))
+                                            .border(BorderStroke(1.dp, BrandBlue.copy(alpha = 0.4f)), RoundedCornerShape(10.dp))
+                                            .padding(12.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Text(stringResource(R.string.update_available_msg, info.latestVersionName), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
+                                        if (isDownloadingUpdate) {
+                                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = BrandBlue)
+                                            Text(stringResource(R.string.update_downloading), fontSize = 11.sp, color = BrandBlue)
+                                        } else if (downloadedApkUri != null) {
+                                            Button(
+                                                onClick = { onInstallUpdate(downloadedApkUri) },
+                                                modifier = Modifier.fillMaxWidth().height(40.dp),
+                                                shape = RoundedCornerShape(8.dp),
+                                                colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White)
+                                            ) {
+                                                Text(stringResource(R.string.btn_install_now), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                            }
+                                        } else {
+                                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                Button(
+                                                    onClick = { onDownloadUpdate(info) },
+                                                    modifier = Modifier.weight(1f).height(40.dp),
+                                                    shape = RoundedCornerShape(8.dp),
+                                                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                                                ) {
+                                                    Text(stringResource(R.string.btn_download), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                                }
+                                                OutlinedButton(
+                                                    onClick = { AppUpdateManager.openFDroidPage(context, info.fdroidPageUrl) },
+                                                    modifier = Modifier.weight(1f).height(40.dp),
+                                                    shape = RoundedCornerShape(8.dp)
+                                                ) {
+                                                    Text("F-Droid", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = BrandBlue)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                else -> {}
+                            }
+                        }
+
+                        // Auto-check & auto-download toggles
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(c.surfaceColor)
+                                .border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(14.dp))
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(stringResource(R.string.setting_auto_check_updates_title), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = c.textPrimary)
+                                    Spacer(Modifier.height(2.dp))
+                                    Text(stringResource(R.string.setting_auto_check_updates_sub), fontSize = 11.sp, color = c.textSecondary)
+                                }
+                                Switch(
+                                    checked = autoCheckUpdates,
+                                    onCheckedChange = onAutoCheckUpdatesChange,
+                                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = BrandBlue, uncheckedThumbColor = c.textDisabled, uncheckedTrackColor = c.surfaceVariant)
+                                )
+                            }
+                            HorizontalDivider(color = c.outlineColor.copy(alpha = 0.5f))
+                            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(stringResource(R.string.setting_auto_download_updates_title), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = c.textPrimary)
+                                    Spacer(Modifier.height(2.dp))
+                                    Text(stringResource(R.string.setting_auto_download_updates_sub), fontSize = 11.sp, color = c.textSecondary)
+                                }
+                                Switch(
+                                    checked = autoDownloadUpdates,
+                                    onCheckedChange = onAutoDownloadUpdatesChange,
+                                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = BrandBlue, uncheckedThumbColor = c.textDisabled, uncheckedTrackColor = c.surfaceVariant)
+                                )
+                            }
+                        }
+                    }
+                    } // end ScrollableFadeBox
+                }
                 "Permissions" -> {
                     val subScroll = rememberScrollState()
                     LaunchedEffect(subScroll.isScrollInProgress) { onScrollingChange(subScroll.isScrollInProgress) }
@@ -3176,6 +3485,14 @@ fun SettingsPageView(
                 description = stringResource(R.string.setting_desc_permissions),
                 accentTint = if (missingPerms) WarningAmber else BrandBlue,
                 onClick = { onSubpageChange("Permissions") }
+            )
+
+            SettingsCategoryRow(
+                icon = Icons.Default.Refresh,
+                title = stringResource(R.string.setting_cat_updates),
+                description = stringResource(R.string.setting_desc_updates),
+                accentTint = if (updateCheckResult is UpdateCheckResult.UpdateAvailable) SuccessGreen else BrandBlue,
+                onClick = { onSubpageChange("Updates") }
             )
 
             Spacer(Modifier.height(4.dp))
@@ -4239,7 +4556,7 @@ fun AboutPageView(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Beema's FINCON", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
                 Spacer(Modifier.width(8.dp))
-                Text("Version 2.1", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
+                Text("Version 2.3", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
                     modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(SuccessGreen.copy(alpha = 0.15f)).padding(horizontal = 8.dp, vertical = 2.dp))
             }
             Spacer(Modifier.height(8.dp))
@@ -4306,11 +4623,23 @@ fun AboutPageView(
             Text(stringResource(R.string.release_history_subtitle), fontSize = 12.sp, color = c.textSecondary)
             Spacer(Modifier.height(4.dp))
 
-            // v2.1 — Expanded by default (current release)
+            // v2.3 — Expanded by default (current release)
             ExpandableReleaseNoteCard(
-                version = stringResource(R.string.rel_v2_1_title),
+                version = stringResource(R.string.rel_v2_3_title),
                 badgeText = stringResource(R.string.badge_latest),
                 isInitiallyExpanded = true,
+                items = listOf(
+                    "🔄" to stringResource(R.string.rel_v2_3_item1),
+                    "⬇️" to stringResource(R.string.rel_v2_3_item2),
+                    "🎨" to stringResource(R.string.rel_v2_3_item3)
+                )
+            )
+
+            // v2.1 — Collapsed
+            ExpandableReleaseNoteCard(
+                version = stringResource(R.string.rel_v2_1_title),
+                badgeText = "v2.1",
+                isInitiallyExpanded = false,
                 items = listOf(
                     "✨" to stringResource(R.string.rel_v2_1_item1),
                     "🔁" to stringResource(R.string.rel_v2_1_item2),
