@@ -250,6 +250,12 @@ Cyclic Alarms is built directly from source by the F-Droid build server using re
 
 ## 📝 Changelog
 
+### v2.4
+- 🐛 **GitHub Bug & Feedback Reporter**: Replaced the Outlook email link in Settings with a built-in **Report a Bug / Feedback** dialog that pre-fills GitHub issues with mandatory diagnostic device info and a one-click **Copy Report** button.
+- ⭐ **Star on GitHub**: Added a **Star on GitHub** option in Settings to easily support the repository.
+- ↔️ **Directional Tab Transitions**: Added smooth horizontal slide animations when switching between Alarms, Timers, Stopwatch, and Settings.
+- 🏝️ **Scroll-Aware Navigation Island**: Bottom navigation island now stays hidden while scrolling down and reappears when scrolling up.
+
 ### v2.3
 - 🔄 **F-Droid Update Checker**: Added **Settings → Updates** with manual **Check for Updates**, optional check-on-launch, and optional auto-download + install prompt from F-Droid.
 - 🎨 **Card & Navigation Polish**: Distinct card backgrounds per recurrence type with matching contrasting sound chips, tap-to-edit alarm cards, stronger bottom scroll blur, and auto-hiding floating island navigation bar.
