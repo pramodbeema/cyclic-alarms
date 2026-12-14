@@ -1,3 +1,4 @@
 - Replaced Outlook email contact with a built-in GitHub "Report a Bug / Feedback" flow with automatic diagnostic device info and one-click copy.
+- Added a "Star on GitHub" option in Settings to easily support the project.
 - Added smooth directional horizontal slide animations when switching between main tabs.
 - Fixed bottom navigation island to stay hidden while scrolling down and reappear when scrolling up.

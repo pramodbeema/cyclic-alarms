@@ -4618,6 +4618,33 @@ fun AboutPageView(
                 }
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(18.dp))
             }
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(BrandPurple.copy(alpha = 0.12f))
+                    .border(BorderStroke(1.dp, BrandPurple.copy(alpha = 0.3f)), RoundedCornerShape(12.dp))
+                    .clickable {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/pramodbeema/cyclic-alarms"))
+                        context.startActivity(intent)
+                    }
+                    .padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                    Box(modifier = Modifier.size(40.dp).background(BrandPurple.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Star, contentDescription = null, tint = BrandPurple, modifier = Modifier.size(20.dp))
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text("Star on GitHub", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = c.textPrimary)
+                        Text("Enjoying Cyclic Alarms? Give us a star!", fontSize = 11.sp, color = BrandPurple, fontWeight = FontWeight.Medium)
+                    }
+                }
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = BrandPurple, modifier = Modifier.size(18.dp))
+            }
         }
 
         if (showBugReportDialog) {
