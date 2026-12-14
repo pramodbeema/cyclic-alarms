@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -669,16 +670,27 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
 
     var isScrollingContent by remember { mutableStateOf(false) }
     var isBottomBarVisible by remember { mutableStateOf(true) }
-    LaunchedEffect(isScrollingContent, currentTab) {
-        if (isScrollingContent) {
-            isBottomBarVisible = false
-        } else {
-            delay(380)
-            isBottomBarVisible = true
+    LaunchedEffect(currentTab) {
+        isBottomBarVisible = true
+    }
+    val bottomBarNestedScroll = remember {
+        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+            override fun onPreScroll(
+                available: androidx.compose.ui.geometry.Offset,
+                source: androidx.compose.ui.input.nestedscroll.NestedScrollSource
+            ): androidx.compose.ui.geometry.Offset {
+                if (available.y < -8f) {
+                    isBottomBarVisible = false
+                } else if (available.y > 8f) {
+                    isBottomBarVisible = true
+                }
+                return androidx.compose.ui.geometry.Offset.Zero
+            }
         }
     }
 
     Scaffold(
+        modifier = Modifier.nestedScroll(bottomBarNestedScroll),
         containerColor = c.appBackground,
         floatingActionButton = {
             if (currentTab == 0) {
@@ -881,7 +893,15 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             Spacer(modifier = Modifier.height(12.dp))
 
             // Tab content
-            AnimatedContent(targetState = currentTab, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "tabs") { tab ->
+            AnimatedContent(
+                targetState = currentTab,
+                transitionSpec = {
+                    val forward = targetState > initialState
+                    (slideInHorizontally(animationSpec = tween(260)) { width -> if (forward) width else -width } + fadeIn(tween(220))) togetherWith
+                        (slideOutHorizontally(animationSpec = tween(260)) { width -> if (forward) -width else width } + fadeOut(tween(180)))
+                },
+                label = "tabs"
+            ) { tab ->
                 when (tab) {
                     0 -> {
                         if (alarms.isEmpty()) {
@@ -4564,6 +4584,7 @@ fun AboutPageView(
         }
 
         // ── SUPPORT & COMMUNITY CARD ──
+        var showBugReportDialog by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -4580,29 +4601,27 @@ fun AboutPageView(
                     .clip(RoundedCornerShape(12.dp))
                     .background(BrandBlue.copy(alpha = 0.12f))
                     .border(BorderStroke(1.dp, BrandBlue.copy(alpha = 0.3f)), RoundedCornerShape(12.dp))
-                    .clickable {
-                        val intent = Intent(Intent.ACTION_SENDTO).apply {
-                            data = Uri.parse("mailto:bp.beema@outlook.com")
-                            putExtra(Intent.EXTRA_SUBJECT, "Cyclic Alarms - Feedbacks, Suggestions or Bugs")
-                        }
-                        context.startActivity(Intent.createChooser(intent, "Send Email"))
-                    }
+                    .clickable { showBugReportDialog = true }
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                     Box(modifier = Modifier.size(40.dp).background(BrandBlue.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Email, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Default.Build, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(20.dp))
                     }
                     Spacer(Modifier.width(12.dp))
                     Column {
-                        Text(stringResource(R.string.support_email_title), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = c.textPrimary)
-                        Text("bp.beema@outlook.com", fontSize = 11.sp, color = BrandBlue, fontWeight = FontWeight.Medium)
+                        Text("Report a Bug / Feedback", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = c.textPrimary)
+                        Text("Submit directly on GitHub", fontSize = 11.sp, color = BrandBlue, fontWeight = FontWeight.Medium)
                     }
                 }
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(18.dp))
             }
+        }
+
+        if (showBugReportDialog) {
+            ReportBugFeedbackDialog(onDismiss = { showBugReportDialog = false })
         }
 
         // ── EXPANDABLE RELEASE NOTES ──
@@ -5288,6 +5307,196 @@ fun RingingScreen(activeAlarm: com.example.service.RingingState.ActiveAlarm, tim
             }
         }
     }
+}
+
+@Composable
+fun ReportBugFeedbackDialog(onDismiss: () -> Unit) {
+    val c = LocalAppColors.current
+    val context = LocalContext.current
+    val clipboardManager = androidx.compose.ui.platform.LocalClipboardManager.current
+
+    val issueTypes = listOf("Bug Report", "Feature Request", "Feedback")
+    var selectedType by remember { mutableStateOf(issueTypes[0]) }
+    var title by remember { mutableStateOf("") }
+    var description by remember { mutableStateOf("") }
+
+    val appVersion = remember {
+        try {
+            val pInfo = context.packageManager.getPackageInfo(context.packageName, 0)
+            val vName = pInfo.versionName ?: "unknown"
+            val vCode = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                pInfo.longVersionCode
+            } else {
+                @Suppress("DEPRECATION")
+                pInfo.versionCode.toLong()
+            }
+            "v$vName ($vCode)"
+        } catch (_: Exception) {
+            "unknown"
+        }
+    }
+    val deviceInfoBlock = remember(appVersion) {
+        """
+        |---
+        |**Device & App Info (Mandatory)**
+        |- App Version: $appVersion
+        |- Android OS: ${android.os.Build.VERSION.RELEASE} (SDK ${android.os.Build.VERSION.SDK_INT})
+        |- Device Model: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}
+        """.trimMargin()
+    }
+
+    val formattedTitle = if (title.isBlank()) "[$selectedType] " else "[$selectedType] ${title.trim()}"
+    val formattedBody = buildString {
+        appendLine("**Type:** $selectedType")
+        appendLine()
+        appendLine("**Description:**")
+        appendLine(description.trim().ifBlank { "(No description provided)" })
+        appendLine()
+        append(deviceInfoBlock)
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = c.surfaceColor,
+        shape = RoundedCornerShape(20.dp),
+        title = {
+            Text(
+                "Report a Bug / Feedback",
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 18.sp,
+                color = c.textPrimary
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text("Issue Type", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textSecondary)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    issueTypes.forEach { type ->
+                        val isSelected = selectedType == type
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isSelected) BrandBlue.copy(alpha = 0.2f) else c.surfaceVariant)
+                                .border(
+                                    BorderStroke(1.dp, if (isSelected) BrandBlue else c.outlineColor),
+                                    RoundedCornerShape(10.dp)
+                                )
+                                .clickable { selectedType = type }
+                                .padding(vertical = 8.dp, horizontal = 4.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                type,
+                                fontSize = 11.sp,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isSelected) BrandBlue else c.textSecondary,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
+
+                OutlinedTextField(
+                    value = title,
+                    onValueChange = { title = it },
+                    label = { Text("Title", fontSize = 12.sp) },
+                    placeholder = { Text("Short summary of the issue", fontSize = 12.sp) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                )
+
+                OutlinedTextField(
+                    value = description,
+                    onValueChange = { description = it },
+                    label = { Text("Description", fontSize = 12.sp) },
+                    placeholder = { Text("What happened? Steps to reproduce...", fontSize = 12.sp) },
+                    minLines = 3,
+                    maxLines = 5,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                )
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(c.surfaceVariant)
+                        .border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(10.dp))
+                        .padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        "Diagnostic Info (Auto-attached)",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = c.textPrimary
+                    )
+                    Text(
+                        "App: $appVersion • Android ${android.os.Build.VERSION.RELEASE} (SDK ${android.os.Build.VERSION.SDK_INT})\nDevice: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}",
+                        fontSize = 10.sp,
+                        color = c.textSecondary,
+                        lineHeight = 14.sp
+                    )
+                }
+
+                Text(
+                    "Note: A GitHub account is required to submit the issue on GitHub. You can also copy your report below so you don't lose your work.",
+                    fontSize = 11.sp,
+                    color = c.textSecondary,
+                    lineHeight = 15.sp
+                )
+            }
+        },
+        confirmButton = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        val fullCopy = "$formattedTitle\n\n$formattedBody"
+                        clipboardManager.setText(androidx.compose.ui.text.AnnotatedString(fullCopy))
+                        android.widget.Toast.makeText(context, "Report copied to clipboard", android.widget.Toast.LENGTH_SHORT).show()
+                    },
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(10.dp),
+                    border = BorderStroke(1.dp, c.outlineColor)
+                ) {
+                    Text("Copy Report", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textPrimary)
+                }
+                Button(
+                    onClick = {
+                        val url = "https://github.com/pramodbeema/cyclic-alarms/issues/new" +
+                            "?title=${Uri.encode(formattedTitle)}" +
+                            "&body=${Uri.encode(formattedBody)}"
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        context.startActivity(intent)
+                        onDismiss()
+                    },
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                ) {
+                    Text("Open GitHub", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel", color = c.textSecondary, fontSize = 12.sp)
+            }
+        }
+    )
 }
 
 
