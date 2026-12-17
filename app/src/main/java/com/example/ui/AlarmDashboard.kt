@@ -31,6 +31,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -43,6 +47,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -805,7 +810,11 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             modifier = Modifier.size(32.dp)
                         ) {
                             Icon(
-                                imageVector = if (alarmViewMode == "CARDS") Icons.AutoMirrored.Filled.List else Icons.Default.ViewAgenda,
+                                imageVector = when (alarmViewMode) {
+                                    "LIST" -> Icons.AutoMirrored.Filled.List
+                                    "GRID" -> Icons.Default.GridView
+                                    else -> Icons.Default.ViewAgenda
+                                },
                                 contentDescription = "Toggle View Mode",
                                 tint = c.textSecondary,
                                 modifier = Modifier.size(18.dp)
@@ -908,47 +917,77 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             EmptyStateView(Icons.Default.Notifications, stringResource(R.string.no_alarms_yet), stringResource(R.string.no_alarms_hint))
                         } else {
                             val alarmsListState = rememberLazyListState()
-                            LaunchedEffect(alarmsListState.isScrollInProgress) {
-                                isScrollingContent = alarmsListState.isScrollInProgress
+                            val alarmsGridState = rememberLazyGridState()
+                            LaunchedEffect(alarmsListState.isScrollInProgress, alarmsGridState.isScrollInProgress, alarmViewMode) {
+                                isScrollingContent = if (alarmViewMode == "GRID") {
+                                    alarmsGridState.isScrollInProgress
+                                } else {
+                                    alarmsListState.isScrollInProgress
+                                }
                             }
                             ScrollableFadeBox(
-                                canScrollForward = alarmsListState.canScrollForward,
+                                canScrollForward = if (alarmViewMode == "GRID") alarmsGridState.canScrollForward else alarmsListState.canScrollForward,
                                 fadeColor = c.appBackground,
                                 fadeHeight = 96.dp,
                                 modifier = Modifier.fillMaxSize()
                             ) {
-                                LazyColumn(
-                                    state = alarmsListState,
-                                    verticalArrangement = Arrangement.spacedBy(if (alarmViewMode == "LIST") 6.dp else 10.dp),
-                                    modifier = Modifier.fillMaxSize(),
-                                    contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 92.dp)
-                                ) {
-                                    items(alarms, key = { it.id }) { alarm ->
-                                        val isSel = selectedIds.contains(alarm.id)
-                                        if (alarmViewMode == "LIST") {
-                                            AlarmListItem(
+                                if (alarmViewMode == "GRID") {
+                                    LazyVerticalGrid(
+                                        columns = GridCells.Fixed(2),
+                                        state = alarmsGridState,
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 92.dp)
+                                    ) {
+                                        items(alarms, key = { it.id }) { alarm ->
+                                            val isSel = selectedIds.contains(alarm.id)
+                                            AlarmGridItem(
                                                 alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
                                                 timeFormat = timeFormat,
                                                 onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
                                                 onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
                                                 onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
                                                 onDelete = { viewModel.deleteAlarm(alarm) },
-                                                onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
                                                 onLongPress = { selectedIds = selectedIds + alarm.id },
                                                 onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
                                             )
-                                        } else {
-                                            AlarmCard(
-                                                alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
-                                                timeFormat = timeFormat,
-                                                onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
-                                                onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
-                                                onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
-                                                onDelete = { viewModel.deleteAlarm(alarm) },
-                                                onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
-                                                onLongPress = { selectedIds = selectedIds + alarm.id },
-                                                onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
-                                            )
+                                        }
+                                    }
+                                } else {
+                                    LazyColumn(
+                                        state = alarmsListState,
+                                        verticalArrangement = Arrangement.spacedBy(if (alarmViewMode == "LIST") 6.dp else 10.dp),
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 92.dp)
+                                    ) {
+                                        items(alarms, key = { it.id }) { alarm ->
+                                            val isSel = selectedIds.contains(alarm.id)
+                                            if (alarmViewMode == "LIST") {
+                                                AlarmListItem(
+                                                    alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
+                                                    timeFormat = timeFormat,
+                                                    onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
+                                                    onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
+                                                    onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
+                                                    onDelete = { viewModel.deleteAlarm(alarm) },
+                                                    onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
+                                                    onLongPress = { selectedIds = selectedIds + alarm.id },
+                                                    onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
+                                                )
+                                            } else {
+                                                AlarmCard(
+                                                    alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
+                                                    timeFormat = timeFormat,
+                                                    onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
+                                                    onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
+                                                    onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
+                                                    onDelete = { viewModel.deleteAlarm(alarm) },
+                                                    onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
+                                                    onLongPress = { selectedIds = selectedIds + alarm.id },
+                                                    onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -1631,6 +1670,150 @@ fun AlarmListItem(
                         ),
                         modifier = Modifier.scale(0.85f).testTag("alarm_switch_${alarm.id}")
                     )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun AlarmGridItem(
+    alarm: Alarm, isSelected: Boolean, isSelectionMode: Boolean,
+    timeFormat: String = "12H",
+    onToggle: () -> Unit, onEdit: () -> Unit, onDuplicate: () -> Unit, onDelete: () -> Unit,
+    onLongPress: () -> Unit, onSelectToggle: () -> Unit
+) {
+    val isCyclic   = alarm.alarmType == "CYCLIC" || alarm.alarmType == "DAILY"
+    val isMonthly  = alarm.alarmType == "MONTHLY"
+    val isYearly   = alarm.alarmType == "YEARLY"
+    val isOnce     = alarm.alarmType == "ONCE" || alarm.isOneOff
+    val c          = LocalAppColors.current
+    val tintAmt    = if (c.isDark) 0.14f else 0.10f
+    val cardBg     = when {
+        isYearly  -> lerp(c.surfaceColor, Color(0xFF10B981), tintAmt)
+        isMonthly -> lerp(c.surfaceColor, Color(0xFFFF9800), tintAmt)
+        isOnce    -> lerp(c.surfaceColor, Color(0xFF00B4D8), tintAmt)
+        isCyclic  -> c.cyclicCardBg
+        else      -> c.weeklyCardBg
+    }
+    val cardBorder = when {
+        isYearly  -> Color(0xFF10B981).copy(alpha = 0.35f)
+        isMonthly -> Color(0xFFFF9800).copy(alpha = 0.35f)
+        isOnce    -> Color(0xFF00B4D8).copy(alpha = 0.35f)
+        isCyclic  -> c.cyclicCardBorder
+        else      -> c.weeklyCardBorder
+    }
+    val accent     = when { isYearly -> Color(0xFF10B981); isMonthly -> Color(0xFFFF9800); isOnce -> Color(0xFF00B4D8); isCyclic -> CyclicAccent; else -> WeeklyAccent }
+    val timeCol    = when { isYearly -> Color(0xFF10B981); isMonthly -> Color(0xFFFF9800); isOnce -> Color(0xFF00B4D8); isCyclic -> c.cyclicTimeColor; else -> c.weeklyTimeColor }
+    val alpha      = if (alarm.isEnabled) 1f else 0.4f
+
+    val is24H       = timeFormat == "24H"
+    val displayHour = if (is24H) alarm.hour else when { alarm.hour == 0 -> 12; alarm.hour > 12 -> alarm.hour - 12; else -> alarm.hour }
+    val ampm        = if (is24H) "" else if (alarm.hour >= 12) "PM" else "AM"
+    val timeStr     = String.format("%02d:%02d", displayHour, alarm.minute)
+    val headerText  = getAlarmScheduleDescription(alarm)
+
+    Card(
+        modifier = Modifier.fillMaxWidth()
+            .shadow(if (alarm.isEnabled) 2.dp else 0.dp, RoundedCornerShape(12.dp))
+            .combinedClickable(
+                onClick = { if (isSelectionMode) onSelectToggle() else onEdit() },
+                onLongClick = onLongPress
+            ),
+        colors = CardDefaults.cardColors(containerColor = if (isSelected) accent.copy(alpha = 0.18f) else cardBg),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, if (isSelected) accent else cardBorder)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(accent.copy(alpha = 0.15f))
+                        .padding(horizontal = 5.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        headerText,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = accent.copy(alpha = alpha),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (isSelectionMode) {
+                    Checkbox(
+                        checked = isSelected,
+                        onCheckedChange = { onSelectToggle() },
+                        colors = CheckboxDefaults.colors(checkedColor = accent, uncheckedColor = c.textDisabled),
+                        modifier = Modifier.size(24.dp)
+                    )
+                } else {
+                    Switch(
+                        checked = alarm.isEnabled,
+                        onCheckedChange = { onToggle() },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = Color.White,
+                            checkedTrackColor = accent,
+                            uncheckedThumbColor = c.textDisabled,
+                            uncheckedTrackColor = c.surfaceVariant
+                        ),
+                        modifier = Modifier.scale(0.75f).height(24.dp).testTag("alarm_switch_${alarm.id}")
+                    )
+                }
+            }
+
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(
+                    timeStr,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Black,
+                    color = timeCol.copy(alpha = alpha),
+                    fontFamily = FontFamily.Monospace
+                )
+                if (!is24H) {
+                    Spacer(modifier = Modifier.width(3.dp))
+                    Text(
+                        ampm,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = accent.copy(alpha = alpha),
+                        modifier = Modifier.padding(bottom = 2.dp)
+                    )
+                }
+            }
+
+            if (alarm.label.isNotEmpty()) {
+                Text(
+                    alarm.label,
+                    fontSize = 11.sp,
+                    color = c.textSecondary.copy(alpha = alpha),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            if (!isSelectionMode) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = onDuplicate, modifier = Modifier.size(26.dp)) {
+                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(R.string.duplicate), tint = accent.copy(alpha = alpha), modifier = Modifier.size(14.dp))
+                    }
+                    IconButton(onClick = onDelete, modifier = Modifier.size(26.dp)) {
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete), tint = DeleteRed.copy(alpha = alpha), modifier = Modifier.size(15.dp))
+                    }
                 }
             }
         }

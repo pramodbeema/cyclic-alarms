@@ -141,7 +141,7 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putBoolean("timer_auto_open_on_finish", autoOpen).apply()
     }
 
-    // Alarm view mode: "CARDS" or "LIST"
+    // Alarm view mode: "CARDS", "LIST", or "GRID"
     private val _alarmViewMode = MutableStateFlow(prefs.getString("alarm_view_mode", "CARDS") ?: "CARDS")
     val alarmViewMode = _alarmViewMode.asStateFlow()
 
@@ -161,7 +161,11 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun toggleAlarmViewMode() {
-        val next = if (_alarmViewMode.value == "CARDS") "LIST" else "CARDS"
+        val next = when (_alarmViewMode.value) {
+            "CARDS" -> "LIST"
+            "LIST" -> "GRID"
+            else -> "CARDS"
+        }
         setAlarmViewMode(next)
     }
 

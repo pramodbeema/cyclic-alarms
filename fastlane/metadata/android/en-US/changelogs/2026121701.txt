@@ -1,0 +1,2 @@
+- Added a Grid View option to the alarms page, allowing users to cycle through Large List, Compact List, and Grid View.
+- Updated the view toggle button icon to dynamically reflect the currently selected view mode.
