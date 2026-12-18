@@ -73,6 +73,59 @@ class AlarmScheduler(private val context: Context) {
             )
             Log.w("AlarmScheduler", "Fallback to non-exact alarm due to security exception", e)
         }
+
+        scheduleReminder(alarm, triggerTime)
+    }
+
+    private fun scheduleReminder(alarm: Alarm, triggerTime: Long) {
+        if (!alarm.reminderEnabled || alarm.reminderMinutes <= 0) {
+            cancelReminder(alarm)
+            return
+        }
+        val reminderTime = triggerTime - alarm.reminderMinutes * 60_000L
+        if (reminderTime <= System.currentTimeMillis()) {
+            cancelReminder(alarm)
+            return
+        }
+        val intent = Intent(context, AlarmReceiver::class.java).apply {
+            action = "ACTION_REMINDER"
+            putExtra("ALARM_ID", alarm.id)
+            putExtra("ALARM_LABEL", alarm.label)
+            putExtra("ALARM_HOUR", alarm.hour)
+            putExtra("ALARM_MINUTE", alarm.minute)
+            putExtra("REMINDER_MINUTES", alarm.reminderMinutes)
+        }
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            alarm.id + REMINDER_REQUEST_CODE_OFFSET,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, reminderTime, pendingIntent)
+            } else {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, reminderTime, pendingIntent)
+            }
+        } catch (e: SecurityException) {
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, reminderTime, pendingIntent)
+        }
+    }
+
+    private fun cancelReminder(alarm: Alarm) {
+        val intent = Intent(context, AlarmReceiver::class.java).apply {
+            action = "ACTION_REMINDER"
+        }
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            alarm.id + REMINDER_REQUEST_CODE_OFFSET,
+            intent,
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+        )
+        if (pendingIntent != null) {
+            alarmManager.cancel(pendingIntent)
+            pendingIntent.cancel()
+        }
     }
 
     fun cancel(alarm: Alarm) {
@@ -88,9 +141,11 @@ class AlarmScheduler(private val context: Context) {
             pendingIntent.cancel()
             Log.d("AlarmScheduler", "Alarm canceled for ${alarm.label} (ID: ${alarm.id})")
         }
+        cancelReminder(alarm)
     }
 
     companion object {
+        private const val REMINDER_REQUEST_CODE_OFFSET = 100_000
         fun calculateNextTriggerTime(alarm: Alarm): Long {
             val now = System.currentTimeMillis()
             return when (alarm.alarmType) {

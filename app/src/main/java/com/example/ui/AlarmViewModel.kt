@@ -23,6 +23,7 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
 
     val alarms: StateFlow<List<Alarm>>
     val logs: StateFlow<List<AlarmLog>>
+    val groups: StateFlow<List<com.example.data.AlarmGroup>>
 
     // Theme mode: "Pure Dark", "Dark", "Light", or "System"
     private val _themeMode = MutableStateFlow(prefs.getString("theme_mode", "Dark") ?: "Dark")
@@ -189,7 +190,7 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         val database = AppDatabase.getDatabase(application)
-        repository = AlarmRepository(database.alarmDao(), application)
+        repository = AlarmRepository(database.alarmDao(), application, database.alarmGroupDao())
 
         alarms = repository.alarms.stateIn(
             scope = viewModelScope,
@@ -198,6 +199,12 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
         )
 
         logs = repository.logs.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
+        groups = repository.groups.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
@@ -304,6 +311,75 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
     fun clearLogs() {
         viewModelScope.launch {
             repository.clearLogs()
+        }
+    }
+
+    fun createGroup(name: String, onCreated: (Int) -> Unit = {}) {
+        viewModelScope.launch {
+            val id = repository.insertGroup(com.example.data.AlarmGroup(name = name.trim()))
+            if (id > 0) onCreated(id.toInt())
+        }
+    }
+
+    fun updateGroup(group: com.example.data.AlarmGroup) {
+        viewModelScope.launch {
+            repository.updateGroup(group)
+        }
+    }
+
+    fun deleteGroup(group: com.example.data.AlarmGroup) {
+        viewModelScope.launch {
+            repository.deleteGroup(group)
+        }
+    }
+
+    fun toggleGroupAlarms(groupId: Int, enable: Boolean) {
+        viewModelScope.launch {
+            alarms.value.filter { it.groupId == groupId }.forEach { alarm ->
+                if (alarm.isEnabled != enable) {
+                    repository.updateAlarm(alarm.copy(isEnabled = enable))
+                }
+            }
+        }
+    }
+
+    fun moveAlarmsToGroup(alarmIds: Set<Int>, groupId: Int?) {
+        viewModelScope.launch {
+            alarms.value.filter { it.id in alarmIds }.forEach { alarm ->
+                repository.updateAlarm(alarm.copy(groupId = groupId))
+            }
+        }
+    }
+
+    fun applyGroupSettingsToAlarms(group: com.example.data.AlarmGroup) {
+        viewModelScope.launch {
+            alarms.value.filter { it.groupId == group.id }.forEach { alarm ->
+                repository.updateAlarm(
+                    alarm.copy(
+                        soundPreset = group.soundPreset,
+                        customTrackUri = group.customTrackUri,
+                        vibrate = group.vibrate,
+                        reminderEnabled = group.reminderEnabled,
+                        reminderMinutes = group.reminderMinutes
+                    )
+                )
+            }
+        }
+    }
+
+    fun bulkUpdateAlarms(alarmIds: Set<Int>, transform: (Alarm) -> Alarm) {
+        viewModelScope.launch {
+            alarms.value.filter { it.id in alarmIds }.forEach { alarm ->
+                repository.updateAlarm(transform(alarm))
+            }
+        }
+    }
+
+    fun bulkDeleteAlarms(alarmIds: Set<Int>) {
+        viewModelScope.launch {
+            alarms.value.filter { it.id in alarmIds }.forEach { alarm ->
+                repository.deleteAlarm(alarm)
+            }
         }
     }
 

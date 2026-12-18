@@ -13,7 +13,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
 import androidx.compose.animation.core.LinearEasing
@@ -119,6 +121,8 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     var isDuplicating by remember { mutableStateOf(false) }
     var currentTab    by remember { mutableStateOf(0) }
     var settingsSubpage by remember { mutableStateOf<String?>(null) }
+    val groups by viewModel.groups.collectAsStateWithLifecycle()
+    var selectedGroupId by remember { mutableStateOf<Int?>(null) }
 
     // Handle navigation requests from notification taps
     val requestedTab by viewModel.requestedTab.collectAsStateWithLifecycle()
@@ -131,6 +135,20 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     var selectedIds   by remember { mutableStateOf(setOf<Int>()) }
     var showHistory   by remember { mutableStateOf(false) }
     val selectionMode = selectedIds.isNotEmpty()
+
+    BackHandler(
+        enabled = showAddEdit || showHistory || selectionMode || selectedGroupId != null ||
+            (currentTab == 3 && settingsSubpage != null) || currentTab != 0
+    ) {
+        when {
+            showAddEdit -> { showAddEdit = false; editTarget = null; isDuplicating = false }
+            showHistory -> showHistory = false
+            selectionMode -> selectedIds = emptySet()
+            selectedGroupId != null -> selectedGroupId = null
+            currentTab == 3 && settingsSubpage != null -> settingsSubpage = null
+            currentTab != 0 -> currentTab = 0
+        }
+    }
 
     val themeMode        by viewModel.themeMode.collectAsStateWithLifecycle()
     val timeFormat       by viewModel.timeFormat.collectAsStateWithLifecycle()
@@ -899,6 +917,17 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                 }
             }
 
+            if (currentTab == 0) {
+                AlarmGroupsRow(
+                    groups = groups,
+                    alarms = alarms,
+                    onGroupClick = { group -> selectedGroupId = group.id },
+                    onCreateGroup = { name -> viewModel.createGroup(name) },
+                    onToggleGroup = { group, enable -> viewModel.toggleGroupAlarms(group.id, enable) },
+                    onImportAlarms = { imported -> imported.forEach { viewModel.addAlarm(it) } }
+                )
+            }
+
             Spacer(modifier = Modifier.height(12.dp))
 
             // Tab content
@@ -1133,6 +1162,35 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     }
 
     // History bottom sheet
+    val activeGroup = selectedGroupId?.let { gid -> groups.find { it.id == gid } }
+    if (activeGroup != null) {
+        GroupDetailsPage(
+            group = activeGroup,
+            allAlarms = alarms,
+            allGroups = groups,
+            timeFormat = timeFormat,
+            onBack = { selectedGroupId = null },
+            onRenameGroup = { g, newName -> viewModel.updateGroup(g.copy(name = newName)) },
+            onDeleteGroup = { g -> viewModel.deleteGroup(g) },
+            onToggleGroupAlarms = { gid, enable -> viewModel.toggleGroupAlarms(gid, enable) },
+            onSaveGroupSettings = { updatedGroup, applyToExisting ->
+                viewModel.updateGroup(updatedGroup)
+                if (applyToExisting) {
+                    viewModel.applyGroupSettingsToAlarms(updatedGroup)
+                }
+            },
+            onToggleAlarm = { alarm -> viewModel.toggleAlarm(alarm) },
+            onEditAlarm = { alarm ->
+                editTarget = alarm
+                isDuplicating = false
+                showAddEdit = true
+            },
+            onMoveAlarmsToGroup = { ids, targetGroupId -> viewModel.moveAlarmsToGroup(ids, targetGroupId) },
+            onBulkUpdateAlarms = { ids, transform -> viewModel.bulkUpdateAlarms(ids, transform) },
+            onBulkDeleteAlarms = { ids -> viewModel.bulkDeleteAlarms(ids) }
+        )
+    }
+
     if (showHistory) {
         val c2 = LocalAppColors.current
         Dialog(onDismissRequest = { showHistory = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
