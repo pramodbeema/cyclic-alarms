@@ -1,16 +1,15 @@
 # Cyclic Alarms
 
-[![F-Droid Exclusive](https://img.shields.io/badge/F--Droid-Exclusive-1976D2?style=for-the-badge&logo=f-droid&logoColor=white)](https://f-droid.org/en/packages/com.beemasfincon.cyclicalarms/)
+[![Get it on F-Droid](https://img.shields.io/badge/Get%20it%20on-F--Droid-3DDC84?style=for-the-badge&logo=f-droid&logoColor=white)](https://f-droid.org/en/packages/com.beemasfincon.cyclicalarms/)
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Get it on F-Droid](https://img.shields.io/badge/Get%20it%20on-F--Droid-3DDC84.svg?logo=f-droid&logoColor=white)](https://f-droid.org/en/packages/com.beemasfincon.cyclicalarms/)
-[![Platform](https://img.shields.io/badge/Platform-Android_7.0%2B_(API_24)-green.svg)](https://android.com)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-purple.svg)](https://kotlinlang.org)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android_7.0%2B_(API_24)-green.svg)](https://www.android.com/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-purple.svg)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack_Compose_Material_3-4285F4.svg)](https://developer.android.com/jetpack/compose)
-[![Architecture](https://img.shields.io/badge/Architecture-MVI%20%2F%20MVVM%20%2B%20Room-informational.svg)](#architecture)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25_Offline_%7C_Zero_Telemetry-success.svg)](#privacy--permissions)
+[![Architecture](https://img.shields.io/badge/Architecture-MVVM_%2B_Room-informational.svg)](#-architecture--tech-stack)
+[![Privacy](https://img.shields.io/badge/Privacy-No_Ads_%7C_Zero_Telemetry-success.svg)](#-privacy--permissions)
 
-> A modern, robust, **100% ad-free** Android alarm clock built for irregular rosters, shift workers, rotating schedules, and custom cyclical routines that standard weekly alarm apps cannot handle.
+> **Cyclic & shift alarms with groups, skip dates, timers, stopwatch & reminders.** A modern, robust, **100% ad-free** Android alarm clock built for irregular rosters, shift workers, rotating schedules, and custom cyclical routines that standard weekly alarm apps cannot handle.
 
 > [!IMPORTANT]
 > **F-Droid Exclusive:** Official signed releases of **Cyclic Alarms** are distributed **exclusively on [F-Droid](https://f-droid.org/en/packages/com.beemasfincon.cyclicalarms/)** — not on Google Play or third-party app stores.

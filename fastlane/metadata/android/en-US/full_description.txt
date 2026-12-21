@@ -1,19 +1,19 @@
-A simple, 100% ad-free alarm app built for people who work shift schedules, rotating rosters, or any repeating cycle that does not fit a standard Mon-Fri pattern.
+A powerful, 100% ad-free Android alarm clock built for shift workers, rotating rosters, and custom repeating schedules that standard weekly alarm apps cannot handle.
 
-Most alarm apps only support weekly repeats. If your work schedule repeats every 3 days, every 5 days, or any other interval, you are stuck setting alarms manually each time. Cyclic Alarms solves exactly that. Pick a start date and an interval, and the alarm fires on that cycle forever — no manual resetting needed. It also supports regular weekly alarms.
+Whether your routine repeats every 3 days, every 2 weeks, on the 3rd Tuesday of each month, or once a year on a specific date, Cyclic Alarms handles it reliably — with zero tracking, zero ads, and zero sign-in.
 
-Features:
-• Cyclic alarms — repeat every N days from a start date
-• Weekly alarms — pick any combination of weekdays
-• Multiple Timers — run up to 5 independent countdown timers simultaneously
-• Stopwatch — elapsed time tracker with lap recording
-• Background Timer and Stopwatch via Foreground Service
-• 8 built-in synth alarm sounds (generated in code, no audio files bundled)
-• Custom audio — use any audio file from your device
-• Rings in Silent and DND mode
-• Pure dark mode (true AMOLED black)
-• Dark / Light / System themes with brightness slider
-• Per-alarm snooze duration with live on-screen +/- adjustments
-• Strict lock screen security — only shows over keyguard while ringing
-• Alarm history log
-• Zero ads. Zero tracking. Zero sign-in.
+Key Features:
+• Flexible Recurrence: Once, Daily, Every N Days (Cyclic), Weekly / Every N Weeks, Monthly (fixed date, Nth/last weekday, or multi-date grid), and Yearly (fixed date, ordinal weekday, or selected months)
+• Skip Upcoming Occurrences: Skip the next 1, 2, 3, or any number of consecutive occurrences without altering the original schedule; preview dates before confirming and restore skipped dates anytime
+• Alarm Groups & Bulk Management: Organize alarms into groups with dedicated group pages, group-level enable/disable toggles, shared sound/vibration/reminder settings, and long-press multi-select bulk actions
+• Reminder Notifications: Optional pre-alarm reminder alerts (default 30 min before, customizable) for alarms and groups
+• Duplicate Time Conflict Detection: Warns about overlapping alarms projected up to 365 days ahead
+• Export & Import: Back up selected alarms as JSON and re-import later with a duplicate-alarm warning gate
+• Home Screen Widget & Quick Settings Tiles: Instant access to your next alarm, timer, and stopwatch
+• Multi-Timer & Stopwatch: Run up to 5 concurrent countdown timers (with rename & compact view) plus a millisecond-precision lap stopwatch
+• Built-in Synth & Custom Audio: 8 code-synthesized alarm sounds plus support for any audio file on your device
+• Lock Screen & Snooze: Shows strictly over the lock screen while ringing, with live snooze countdown notifications
+• F-Droid Update Checker: Check and download updates directly from F-Droid in Settings
+• Adaptive UI & Themes: Cards, List, and Grid views, AMOLED Pure Dark, Dark, Light (with luminosity slider), System theme, and 12H/24H format consistency
+• 11 Offline Languages: English, Arabic, German, Spanish, French, Hindi, Japanese, Portuguese, Russian, Turkish, and Chinese
+• Privacy First: Zero ads, zero analytics, zero telemetry, zero sign-in

@@ -170,7 +170,7 @@
 
     <!-- About Subpage -->
     <string name="about_release_notes_header">ABOUT &amp; RELEASE NOTES</string>
-    <string name="hero_tagline">Smart shift, roster &amp; repeating cycle alarm app</string>
+    <string name="hero_tagline">Cyclic &amp; shift alarms with groups, skip dates, timers, stopwatch &amp; reminders.</string>
     <string name="support_community_header">SUPPORT &amp; COMMUNITY</string>
     <string name="support_email_title">Feedbacks, Suggestions or Bugs Reporting</string>
     <string name="release_history_title">Release History &amp; Notes</string>
