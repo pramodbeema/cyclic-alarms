@@ -74,7 +74,9 @@ import androidx.compose.ui.res.stringResource
 import com.example.R
 import com.example.util.AppUpdateManager
 import com.example.util.LocaleManager
+import com.example.util.ReleaseNotes
 import com.example.util.UpdateCheckResult
+import com.example.util.UpdateInstallState
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -134,13 +136,15 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     }
     var selectedIds   by remember { mutableStateOf(setOf<Int>()) }
     var showHistory   by remember { mutableStateOf(false) }
+    var skipTarget    by remember { mutableStateOf<Alarm?>(null) }
     val selectionMode = selectedIds.isNotEmpty()
 
     BackHandler(
-        enabled = showAddEdit || showHistory || selectionMode || selectedGroupId != null ||
+        enabled = skipTarget != null || showAddEdit || showHistory || selectionMode || selectedGroupId != null ||
             (currentTab == 3 && settingsSubpage != null) || currentTab != 0
     ) {
         when {
+            skipTarget != null -> skipTarget = null
             showAddEdit -> { showAddEdit = false; editTarget = null; isDuplicating = false }
             showHistory -> showHistory = false
             selectionMode -> selectedIds = emptySet()
@@ -168,6 +172,8 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     val showUpdatePrompt by viewModel.showUpdatePrompt.collectAsStateWithLifecycle()
     val isDownloadingUpdate by viewModel.isDownloadingUpdate.collectAsStateWithLifecycle()
     val downloadedApkUri by viewModel.downloadedApkUri.collectAsStateWithLifecycle()
+    val updateInstallState by viewModel.updateInstallState.collectAsStateWithLifecycle()
+    val installedVersion = remember(context) { ReleaseNotes.getInstalledVersion(context) }
     var selectedThemeForSetup by remember { mutableStateOf(themeMode) }
     var selectedLanguageForSetup by remember { mutableStateOf(appLanguage) }
 
@@ -232,6 +238,8 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                     (context.getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager)?.canUseFullScreenIntent() ?: true
                 else true
                 hasOverlay = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) Settings.canDrawOverlays(context) else true
+                // Automatically resume pending APK install if user just returned from Unknown App Sources settings
+                viewModel.onResumeCheckPendingInstall(context)
             }
         }
         dashLifecycle.addObserver(observer)
@@ -588,8 +596,11 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                 Icon(Icons.Default.Star, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(30.dp))
             }
             Spacer(Modifier.height(14.dp))
+            val latestNotes = remember(installedVersion.versionName) {
+                ReleaseNotes.forVersion(installedVersion.versionName)
+            }
             Text(
-                stringResource(R.string.whats_new_title),
+                "What's New in v${installedVersion.versionName}",
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Black,
                 color = c.textPrimary,
@@ -597,7 +608,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                stringResource(R.string.whats_new_subtitle),
+                "Version ${installedVersion.versionName} (${installedVersion.versionCode})",
                 fontSize = 13.sp,
                 color = c.textSecondary,
                 textAlign = TextAlign.Center
@@ -616,12 +627,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                         .verticalScroll(wnScrollState),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    listOf(
-                        "✨" to stringResource(R.string.rel_v2_1_item1),
-                        "🔁" to stringResource(R.string.rel_v2_1_item2),
-                        "⚙️" to stringResource(R.string.rel_v2_1_item3),
-                        "📦" to stringResource(R.string.rel_v2_1_item4)
-                    ).forEach { (emoji, text) ->
+                    latestNotes.items.forEach { (emoji, text) ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -1012,6 +1018,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                                                     onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
                                                     onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
                                                     onDelete = { viewModel.deleteAlarm(alarm) },
+                                                    onSkip = { skipTarget = alarm },
                                                     onPlayPreview = { viewModel.previewSound(alarm.soundPreset, alarm.volume) },
                                                     onLongPress = { selectedIds = selectedIds + alarm.id },
                                                     onSelectToggle = { selectedIds = if (isSel) selectedIds - alarm.id else selectedIds + alarm.id }
@@ -1062,9 +1069,10 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             updateCheckResult = updateCheckResult,
                             isDownloadingUpdate = isDownloadingUpdate,
                             downloadedApkUri = downloadedApkUri,
+                            updateInstallState = updateInstallState,
                             onCheckUpdates = { viewModel.checkForUpdates(isManual = true) },
                             onDownloadUpdate = { info -> viewModel.downloadUpdate(info) },
-                            onInstallUpdate = { uri -> AppUpdateManager.promptInstallApk(context, uri) },
+                            onInstallUpdate = { _ -> viewModel.installDownloadedUpdate(context) },
                             currentSubpage = settingsSubpage,
                             onSubpageChange = { settingsSubpage = it },
                             onScrollingChange = { isScrollingContent = it }
@@ -1091,15 +1099,33 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     }
 
     // Global F-Droid Update Prompt Dialog
-    if (showUpdatePrompt && (downloadedApkUri != null || updateCheckResult is UpdateCheckResult.UpdateAvailable)) {
+    if (showUpdatePrompt && (
+            updateInstallState !is UpdateInstallState.Idle ||
+                downloadedApkUri != null ||
+                updateCheckResult is UpdateCheckResult.UpdateAvailable
+            )
+    ) {
         val availInfo = (updateCheckResult as? UpdateCheckResult.UpdateAvailable)?.info
+            ?: when (val st = updateInstallState) {
+                is UpdateInstallState.ReadyToInstall -> st.info
+                is UpdateInstallState.WaitingForPermission -> st.info
+                is UpdateInstallState.Installing -> st.info
+                else -> null
+            }
+        val dialogTitle = when (updateInstallState) {
+            is UpdateInstallState.ReadyToInstall -> "Update Ready to Install"
+            is UpdateInstallState.WaitingForPermission -> "Permission Required to Install"
+            is UpdateInstallState.Downloading -> "Downloading Update…"
+            is UpdateInstallState.Error -> "Update Error"
+            else -> if (downloadedApkUri != null) stringResource(R.string.update_ready_title)
+                    else stringResource(R.string.update_available_title)
+        }
         AlertDialog(
             onDismissRequest = { viewModel.dismissUpdatePrompt() },
             containerColor = c.surfaceColor,
             title = {
                 Text(
-                    text = if (downloadedApkUri != null) stringResource(R.string.update_ready_title)
-                    else stringResource(R.string.update_available_title),
+                    text = dialogTitle,
                     fontWeight = FontWeight.ExtraBold,
                     color = c.textPrimary,
                     fontSize = 16.sp
@@ -1107,57 +1133,159 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (downloadedApkUri != null) {
+                    // Version & Source Metadata Card
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(c.surfaceVariant.copy(alpha = 0.6f))
+                            .padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
                         Text(
-                            stringResource(R.string.update_ready_msg, availInfo?.latestVersionName ?: ""),
-                            fontSize = 13.sp,
+                            "Installed: v${installedVersion.versionName} (${installedVersion.versionCode})",
+                            fontSize = 12.sp,
                             color = c.textSecondary
                         )
-                    } else if (availInfo != null) {
-                        Text(
-                            stringResource(R.string.update_available_msg, availInfo.latestVersionName),
-                            fontSize = 13.sp,
-                            color = c.textSecondary
-                        )
-                        if (isDownloadingUpdate) {
-                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = BrandBlue)
-                            Text(stringResource(R.string.update_downloading), fontSize = 12.sp, color = BrandBlue, fontWeight = FontWeight.Bold)
+                        if (availInfo != null) {
+                            Text(
+                                "Latest: v${availInfo.latestVersionName} (${availInfo.latestVersionCode})",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = SuccessGreen
+                            )
+                            Text(
+                                "Source: ${availInfo.source}",
+                                fontSize = 11.sp,
+                                color = c.textSecondary
+                            )
+                        }
+                    }
+
+                    when (val st = updateInstallState) {
+                        is UpdateInstallState.Downloading -> {
+                            if (st.progressPercent in 0..100) {
+                                LinearProgressIndicator(
+                                    progress = { st.progressPercent / 100f },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    color = BrandBlue
+                                )
+                                Text(
+                                    "${st.statusText} (${st.progressPercent}%)",
+                                    fontSize = 12.sp,
+                                    color = BrandBlue,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            } else {
+                                LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = BrandBlue)
+                                Text(st.statusText, fontSize = 12.sp, color = BrandBlue, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        is UpdateInstallState.ReadyToInstall -> {
+                            Text(
+                                "APK verified and ready to install. No app restart needed.",
+                                fontSize = 12.sp,
+                                color = SuccessGreen,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                        is UpdateInstallState.WaitingForPermission -> {
+                            Text(
+                                "Android requires 'Install unknown apps' permission to install updates downloaded outside F-Droid. " +
+                                    "After enabling it in Settings, return here and installation will resume automatically.",
+                                fontSize = 12.sp,
+                                color = c.textPrimary
+                            )
+                        }
+                        is UpdateInstallState.Error -> {
+                            Text(st.message, fontSize = 12.sp, color = DeleteRed, fontWeight = FontWeight.Medium)
+                        }
+                        else -> {
+                            if (availInfo != null) {
+                                Text(
+                                    stringResource(R.string.update_available_msg, availInfo.latestVersionName),
+                                    fontSize = 13.sp,
+                                    color = c.textSecondary
+                                )
+                            }
                         }
                     }
                 }
             },
             confirmButton = {
-                if (downloadedApkUri != null) {
-                    Button(
-                        onClick = {
-                            AppUpdateManager.promptInstallApk(context, downloadedApkUri!!)
-                            viewModel.dismissUpdatePrompt()
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White)
-                    ) {
-                        Text(stringResource(R.string.btn_install_now), fontWeight = FontWeight.Bold)
+                when (updateInstallState) {
+                    is UpdateInstallState.ReadyToInstall -> {
+                        Button(
+                            onClick = { viewModel.installDownloadedUpdate(context) },
+                            colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White)
+                        ) {
+                            Text(stringResource(R.string.btn_install_now), fontWeight = FontWeight.Bold)
+                        }
                     }
-                } else if (availInfo != null && !isDownloadingUpdate) {
-                    Button(
-                        onClick = { viewModel.downloadUpdate(availInfo) },
-                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
-                    ) {
-                        Text(stringResource(R.string.btn_download), fontWeight = FontWeight.Bold)
+                    is UpdateInstallState.WaitingForPermission -> {
+                        Button(
+                            onClick = {
+                                if (AppUpdateManager.canInstallPackages(context)) {
+                                    viewModel.installDownloadedUpdate(context)
+                                } else {
+                                    AppUpdateManager.openInstallPermissionSettings(context)
+                                }
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                        ) {
+                            Text(
+                                if (AppUpdateManager.canInstallPackages(context)) "Install Now" else "Allow & Install",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                    is UpdateInstallState.Downloading -> {}
+                    is UpdateInstallState.Error -> {
+                        if (availInfo != null) {
+                            Button(
+                                onClick = { viewModel.downloadUpdate(availInfo) },
+                                colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                            ) {
+                                Text("Retry Download", fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                    else -> {
+                        if (availInfo != null) {
+                            Button(
+                                onClick = { viewModel.downloadUpdate(availInfo) },
+                                colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                            ) {
+                                Text(stringResource(R.string.btn_download), fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
                 }
             },
             dismissButton = {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (availInfo != null && downloadedApkUri == null) {
+                    if (availInfo != null) {
                         TextButton(onClick = { AppUpdateManager.openFDroidPage(context, availInfo.fdroidPageUrl) }) {
-                            Text("F-Droid", color = BrandBlue, fontWeight = FontWeight.Bold)
+                            Text("Open in F-Droid", color = BrandBlue, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                     }
                     TextButton(onClick = { viewModel.dismissUpdatePrompt() }) {
-                        Text(stringResource(R.string.btn_later), color = c.textSecondary)
+                        Text(stringResource(R.string.btn_later), color = c.textSecondary, fontSize = 12.sp)
                     }
                 }
             }
+        )
+    }
+
+    skipTarget?.let { target ->
+        val latestTarget = alarms.find { it.id == target.id } ?: target
+        SkipOccurrencesDialog(
+            alarm = latestTarget,
+            timeFormat = timeFormat,
+            onDismiss = { skipTarget = null },
+            onConfirmSkip = { dateKeys -> viewModel.skipAlarmOccurrences(latestTarget, dateKeys) },
+            onUnskipDate = { key -> viewModel.unskipAlarmDate(latestTarget, key) },
+            onClearAllSkips = { viewModel.clearSkippedDates(latestTarget) }
         )
     }
 
@@ -1479,7 +1607,8 @@ fun AlarmCard(
     alarm: Alarm, isSelected: Boolean, isSelectionMode: Boolean,
     timeFormat: String = "12H",
     onToggle: () -> Unit, onEdit: () -> Unit, onDuplicate: () -> Unit, onDelete: () -> Unit,
-    onPlayPreview: () -> Unit, onLongPress: () -> Unit, onSelectToggle: () -> Unit
+    onPlayPreview: () -> Unit, onLongPress: () -> Unit, onSelectToggle: () -> Unit,
+    onSkip: () -> Unit = {}
 ) {
     val isCyclic   = alarm.alarmType == "CYCLIC" || alarm.alarmType == "DAILY"
     val isMonthly  = alarm.alarmType == "MONTHLY"
@@ -1571,10 +1700,39 @@ fun AlarmCard(
                 }
             }
 
-            // Label
-            if (alarm.label.isNotEmpty()) {
+            // Label + skipped badge
+            if (alarm.label.isNotEmpty() || alarm.hasSkippedDates) {
                 Spacer(modifier = Modifier.height(2.dp))
-                Text(alarm.label, fontSize = 12.sp, color = c.textSecondary.copy(alpha = alpha), fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (alarm.label.isNotEmpty()) {
+                        Text(
+                            alarm.label,
+                            fontSize = 12.sp,
+                            color = c.textSecondary.copy(alpha = alpha),
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                    }
+                    if (alarm.hasSkippedDates) {
+                        val skippedCount = alarm.getSkippedDatesSet().size
+                        Text(
+                            "$skippedCount skipped",
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color(0xFFFF9800),
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(Color(0xFFFF9800).copy(alpha = 0.16f))
+                                .padding(horizontal = 5.dp, vertical = 1.dp)
+                        )
+                    }
+                }
             }
 
             if (!isSelectionMode) {
@@ -1582,8 +1740,18 @@ fun AlarmCard(
                 HorizontalDivider(color = cardBorder)
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Compact Duplicate + Edit + Delete buttons
+                // Compact Skip (for recurring) + Duplicate + Edit + Delete buttons
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (alarm.isRecurring) {
+                        Button(onClick = onSkip, modifier = Modifier.weight(1f).height(32.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF9800).copy(alpha = 0.16f), contentColor = Color(0xFFFF9800)),
+                            shape = RoundedCornerShape(8.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                            elevation = ButtonDefaults.buttonElevation(0.dp)) {
+                            Icon(Icons.Default.EventBusy, contentDescription = "Skip", modifier = Modifier.size(13.dp))
+                            Spacer(Modifier.width(3.dp))
+                            Text("Skip", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
                     Button(onClick = onDuplicate, modifier = Modifier.weight(1f).height(32.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = accent.copy(alpha = 0.15f), contentColor = accent),
                         shape = RoundedCornerShape(8.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
@@ -3021,6 +3189,7 @@ fun SettingsPageView(
     updateCheckResult: UpdateCheckResult = UpdateCheckResult.Idle,
     isDownloadingUpdate: Boolean = false,
     downloadedApkUri: Uri? = null,
+    updateInstallState: UpdateInstallState = UpdateInstallState.Idle,
     onCheckUpdates: () -> Unit = {},
     onDownloadUpdate: (com.example.util.FDroidUpdateInfo) -> Unit = {},
     onInstallUpdate: (Uri) -> Unit = {},
@@ -3030,6 +3199,7 @@ fun SettingsPageView(
 ) {
     val c = LocalAppColors.current
     val context = LocalContext.current
+    val installedVersion = remember(context) { ReleaseNotes.getInstalledVersion(context) }
 
     // Helper functions to check permissions live
     fun checkNotif(): Boolean {
@@ -3505,8 +3675,13 @@ fun SettingsPageView(
                                 .padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
+                            val installedVer = remember(context) { ReleaseNotes.getInstalledVersion(context) }
                             Text(stringResource(R.string.check_for_updates_title), fontWeight = FontWeight.Bold, fontSize = 15.sp, color = c.textPrimary)
-                            Text(stringResource(R.string.check_for_updates_sub), fontSize = 12.sp, color = c.textSecondary)
+                            Text(
+                                "Installed: v${installedVer.versionName} (${installedVer.versionCode}) • Source: F-Droid",
+                                fontSize = 12.sp,
+                                color = c.textSecondary
+                            )
 
                             Button(
                                 onClick = onCheckUpdates,
@@ -3544,35 +3719,85 @@ fun SettingsPageView(
                                             .padding(12.dp),
                                         verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        Text(stringResource(R.string.update_available_msg, info.latestVersionName), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
-                                        if (isDownloadingUpdate) {
-                                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = BrandBlue)
-                                            Text(stringResource(R.string.update_downloading), fontSize = 11.sp, color = BrandBlue)
-                                        } else if (downloadedApkUri != null) {
-                                            Button(
-                                                onClick = { onInstallUpdate(downloadedApkUri) },
-                                                modifier = Modifier.fillMaxWidth().height(40.dp),
-                                                shape = RoundedCornerShape(8.dp),
-                                                colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White)
-                                            ) {
-                                                Text(stringResource(R.string.btn_install_now), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                        Text(
+                                            "Latest: v${info.latestVersionName} (${info.latestVersionCode})",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = BrandBlue
+                                        )
+                                        Text(
+                                            "Download source: ${info.source}",
+                                            fontSize = 11.sp,
+                                            color = c.textSecondary
+                                        )
+                                        when (val st = updateInstallState) {
+                                            is UpdateInstallState.Downloading -> {
+                                                if (st.progressPercent in 0..100) {
+                                                    LinearProgressIndicator(
+                                                        progress = { st.progressPercent / 100f },
+                                                        modifier = Modifier.fillMaxWidth(),
+                                                        color = BrandBlue
+                                                    )
+                                                    Text("${st.statusText} (${st.progressPercent}%)", fontSize = 11.sp, color = BrandBlue, fontWeight = FontWeight.Bold)
+                                                } else {
+                                                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = BrandBlue)
+                                                    Text(st.statusText, fontSize = 11.sp, color = BrandBlue, fontWeight = FontWeight.Bold)
+                                                }
                                             }
-                                        } else {
-                                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            is UpdateInstallState.ReadyToInstall -> {
+                                                Text("APK verified and ready to install.", fontSize = 11.sp, color = SuccessGreen, fontWeight = FontWeight.Medium)
                                                 Button(
-                                                    onClick = { onDownloadUpdate(info) },
-                                                    modifier = Modifier.weight(1f).height(40.dp),
+                                                    onClick = { onInstallUpdate(downloadedApkUri ?: Uri.EMPTY) },
+                                                    modifier = Modifier.fillMaxWidth().height(40.dp),
+                                                    shape = RoundedCornerShape(8.dp),
+                                                    colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White)
+                                                ) {
+                                                    Text(stringResource(R.string.btn_install_now), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                                }
+                                            }
+                                            is UpdateInstallState.WaitingForPermission -> {
+                                                Text(
+                                                    "Waiting for 'Install unknown apps' permission. Return here after enabling it to auto-resume installation.",
+                                                    fontSize = 11.sp,
+                                                    color = c.textPrimary
+                                                )
+                                                Button(
+                                                    onClick = { onInstallUpdate(downloadedApkUri ?: Uri.EMPTY) },
+                                                    modifier = Modifier.fillMaxWidth().height(40.dp),
                                                     shape = RoundedCornerShape(8.dp),
                                                     colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
                                                 ) {
-                                                    Text(stringResource(R.string.btn_download), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                                    Text("Allow & Install", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                                                 }
-                                                OutlinedButton(
-                                                    onClick = { AppUpdateManager.openFDroidPage(context, info.fdroidPageUrl) },
-                                                    modifier = Modifier.weight(1f).height(40.dp),
-                                                    shape = RoundedCornerShape(8.dp)
+                                            }
+                                            is UpdateInstallState.Error -> {
+                                                Text(st.message, fontSize = 11.sp, color = DeleteRed)
+                                                Button(
+                                                    onClick = { onDownloadUpdate(info) },
+                                                    modifier = Modifier.fillMaxWidth().height(40.dp),
+                                                    shape = RoundedCornerShape(8.dp),
+                                                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
                                                 ) {
-                                                    Text("F-Droid", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = BrandBlue)
+                                                    Text("Retry Download", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                                }
+                                            }
+                                            else -> {
+                                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                    Button(
+                                                        onClick = { onDownloadUpdate(info) },
+                                                        modifier = Modifier.weight(1f).height(40.dp),
+                                                        shape = RoundedCornerShape(8.dp),
+                                                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                                                    ) {
+                                                        Text(stringResource(R.string.btn_download), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                                    }
+                                                    OutlinedButton(
+                                                        onClick = { AppUpdateManager.openFDroidPage(context, info.fdroidPageUrl) },
+                                                        modifier = Modifier.weight(1f).height(40.dp),
+                                                        shape = RoundedCornerShape(8.dp)
+                                                    ) {
+                                                        Text("Open F-Droid", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = BrandBlue)
+                                                    }
                                                 }
                                             }
                                         }
@@ -3954,6 +4179,7 @@ fun TimerScreen(
 ) {
     val c = LocalAppColors.current
     val context = LocalContext.current
+    val installedVersion = remember(context) { ReleaseNotes.getInstalledVersion(context) }
     val timers by com.example.service.TimerStopwatchState.timers.collectAsStateWithLifecycle()
 
     // Ensure at least one timer exists initially
@@ -4594,6 +4820,7 @@ fun StopwatchScreen(
 ) {
     val c = LocalAppColors.current
     val context = LocalContext.current
+    val installedVersion = remember(context) { ReleaseNotes.getInstalledVersion(context) }
 
     val elapsedMs by com.example.service.TimerStopwatchState.swElapsedMs.collectAsStateWithLifecycle()
     val isRunning by com.example.service.TimerStopwatchState.swRunning.collectAsStateWithLifecycle()
@@ -4773,6 +5000,7 @@ fun AboutPageView(
 ) {
     val c = LocalAppColors.current
     val context = LocalContext.current
+    val installedVersion = remember(context) { ReleaseNotes.getInstalledVersion(context) }
 
     val aboutScrollState = rememberScrollState()
     LaunchedEffect(aboutScrollState.isScrollInProgress) { onScrollingChange(aboutScrollState.isScrollInProgress) }
@@ -4817,7 +5045,7 @@ fun AboutPageView(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Beema's FINCON", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
                 Spacer(Modifier.width(8.dp))
-                Text("Version 2.3", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
+                Text("Version ${installedVersion.versionName} (${installedVersion.versionCode})", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = SuccessGreen,
                     modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(SuccessGreen.copy(alpha = 0.15f)).padding(horizontal = 8.dp, vertical = 2.dp))
             }
             Spacer(Modifier.height(8.dp))
@@ -4910,42 +5138,16 @@ fun AboutPageView(
             Text(stringResource(R.string.release_history_subtitle), fontSize = 12.sp, color = c.textSecondary)
             Spacer(Modifier.height(4.dp))
 
-            // v2.3 — Expanded by default (current release)
-            ExpandableReleaseNoteCard(
-                version = stringResource(R.string.rel_v2_3_title),
-                badgeText = stringResource(R.string.badge_latest),
-                isInitiallyExpanded = true,
-                items = listOf(
-                    "🔄" to stringResource(R.string.rel_v2_3_item1),
-                    "⬇️" to stringResource(R.string.rel_v2_3_item2),
-                    "🎨" to stringResource(R.string.rel_v2_3_item3)
+            // Dynamic Release Notes (latest expanded by default)
+            ReleaseNotes.all.forEachIndexed { index, entry ->
+                val isCurrent = entry.versionName == installedVersion.versionName || (index == 0 && ReleaseNotes.all.none { it.versionName == installedVersion.versionName })
+                ExpandableReleaseNoteCard(
+                    version = if (isCurrent) "${entry.title} (Current Release)" else entry.title,
+                    badgeText = if (isCurrent) stringResource(R.string.badge_latest) else entry.badge,
+                    isInitiallyExpanded = isCurrent,
+                    items = entry.items
                 )
-            )
-
-            // v2.1 — Collapsed
-            ExpandableReleaseNoteCard(
-                version = stringResource(R.string.rel_v2_1_title),
-                badgeText = "v2.1",
-                isInitiallyExpanded = false,
-                items = listOf(
-                    "✨" to stringResource(R.string.rel_v2_1_item1),
-                    "🔁" to stringResource(R.string.rel_v2_1_item2),
-                    "⚙️" to stringResource(R.string.rel_v2_1_item3),
-                    "📦" to stringResource(R.string.rel_v2_1_item4)
-                )
-            )
-
-            // v2.0 — Collapsed
-            ExpandableReleaseNoteCard(
-                version = stringResource(R.string.rel_v2_0_title),
-                badgeText = "v2.0",
-                isInitiallyExpanded = false,
-                items = listOf(
-                    "🏝️" to stringResource(R.string.rel_v2_0_item1),
-                    "🌫️" to stringResource(R.string.rel_v2_0_item2),
-                    "✨" to stringResource(R.string.rel_v2_0_item3)
-                )
-            )
+            }
 
             // v1.8.4 — Collapsed
             ExpandableReleaseNoteCard(
@@ -5581,6 +5783,7 @@ fun RingingScreen(activeAlarm: com.example.service.RingingState.ActiveAlarm, tim
 fun ReportBugFeedbackDialog(onDismiss: () -> Unit) {
     val c = LocalAppColors.current
     val context = LocalContext.current
+    val installedVersion = remember(context) { ReleaseNotes.getInstalledVersion(context) }
     val clipboardManager = androidx.compose.ui.platform.LocalClipboardManager.current
 
     val issueTypes = listOf("Bug Report", "Feature Request", "Feedback")

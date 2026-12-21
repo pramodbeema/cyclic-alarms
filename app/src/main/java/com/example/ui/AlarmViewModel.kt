@@ -10,6 +10,8 @@ import com.example.data.*
 import com.example.util.AppUpdateManager
 import com.example.util.FDroidUpdateInfo
 import com.example.util.UpdateCheckResult
+import com.example.util.UpdateInstallState
+import java.io.File
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -38,10 +40,15 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
     val isThemeSetupDone = _isThemeSetupDone.asStateFlow()
 
     // What's New dialog/screen on first install or app update (shown before permissions)
-    private val currentAppVersionCode: Long = try {
+    val currentAppVersionCode: Long = try {
         val pkgInfo = application.packageManager.getPackageInfo(application.packageName, 0)
         PackageInfoCompat.getLongVersionCode(pkgInfo)
     } catch (_: Exception) { 0L }
+
+    val currentAppVersionName: String = try {
+        val pkgInfo = application.packageManager.getPackageInfo(application.packageName, 0)
+        pkgInfo.versionName ?: "2.7"
+    } catch (_: Exception) { "2.7" }
 
     private val _showWhatsNew = MutableStateFlow(
         currentAppVersionCode > 0L && prefs.getLong("last_seen_version_code", 0L) < currentAppVersionCode
@@ -74,6 +81,11 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
     private val _downloadedApkUri = MutableStateFlow<android.net.Uri?>(null)
     val downloadedApkUri = _downloadedApkUri.asStateFlow()
 
+    private val _updateInstallState = MutableStateFlow<UpdateInstallState>(UpdateInstallState.Idle)
+    val updateInstallState = _updateInstallState.asStateFlow()
+
+    private var waitingForInstallPermission = false
+
     fun setAutoCheckUpdates(enabled: Boolean) {
         _autoCheckUpdates.value = enabled
         prefs.edit().putBoolean("auto_check_updates", enabled).apply()
@@ -90,6 +102,56 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearDownloadedApk() {
         _downloadedApkUri.value = null
+        _updateInstallState.value = UpdateInstallState.Idle
+        waitingForInstallPermission = false
+        clearPendingApkPrefs()
+    }
+
+    private fun savePendingApkPrefs(file: File, info: FDroidUpdateInfo) {
+        prefs.edit()
+            .putString("pending_update_apk_path", file.absolutePath)
+            .putString("pending_update_version_name", info.latestVersionName)
+            .putLong("pending_update_version_code", info.latestVersionCode)
+            .putBoolean("pending_update_waiting_perm", waitingForInstallPermission)
+            .apply()
+    }
+
+    private fun clearPendingApkPrefs() {
+        prefs.edit()
+            .remove("pending_update_apk_path")
+            .remove("pending_update_version_name")
+            .remove("pending_update_version_code")
+            .remove("pending_update_waiting_perm")
+            .apply()
+    }
+
+    private fun restorePendingApkIfValid(context: Context) {
+        val path = prefs.getString("pending_update_apk_path", null) ?: return
+        val vName = prefs.getString("pending_update_version_name", null) ?: return
+        val vCode = prefs.getLong("pending_update_version_code", 0L)
+        val wasWaitingPerm = prefs.getBoolean("pending_update_waiting_perm", false)
+        if (vCode <= currentAppVersionCode) {
+            clearPendingApkPrefs()
+            return
+        }
+        val file = File(path)
+        if (AppUpdateManager.validateApkFile(context, file) != null) {
+            clearPendingApkPrefs()
+            return
+        }
+        val info = FDroidUpdateInfo(
+            latestVersionName = vName,
+            latestVersionCode = vCode,
+            apkUrl = "https://f-droid.org/repo/${context.packageName}_$vCode.apk",
+            fdroidPageUrl = AppUpdateManager.FDROID_PAGE_URL
+        )
+        _downloadedApkUri.value = AppUpdateManager.getFileProviderUri(context, file)
+        waitingForInstallPermission = wasWaitingPerm
+        _updateInstallState.value = if (wasWaitingPerm) {
+            UpdateInstallState.WaitingForPermission(file, info)
+        } else {
+            UpdateInstallState.ReadyToInstall(file, info)
+        }
     }
 
     fun checkForUpdates(isManual: Boolean = true) {
@@ -110,12 +172,83 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
     fun downloadUpdate(info: FDroidUpdateInfo) {
         if (_isDownloadingUpdate.value) return
         _isDownloadingUpdate.value = true
-        AppUpdateManager.downloadApk(getApplication(), info) { uri ->
+        _downloadedApkUri.value = null
+        _updateInstallState.value = UpdateInstallState.Downloading(0, 0L, 0L, "Preparing download…")
+        viewModelScope.launch {
+            val result = AppUpdateManager.downloadApkWithProgress(getApplication(), info) { progress ->
+                _updateInstallState.value = progress
+            }
             _isDownloadingUpdate.value = false
-            if (uri != null) {
-                _downloadedApkUri.value = uri
+            result.onSuccess { file ->
+                _downloadedApkUri.value = AppUpdateManager.getFileProviderUri(getApplication(), file)
+                _updateInstallState.value = UpdateInstallState.ReadyToInstall(file, info)
+                waitingForInstallPermission = false
+                savePendingApkPrefs(file, info)
+                _showUpdatePrompt.value = true
+            }.onFailure { err ->
+                clearPendingApkPrefs()
+                _updateInstallState.value = UpdateInstallState.Error(
+                    err.localizedMessage ?: "Download failed. Please try again."
+                )
                 _showUpdatePrompt.value = true
             }
+        }
+    }
+
+    fun installDownloadedUpdate(context: Context) {
+        val currentState = _updateInstallState.value
+        val fileAndInfo = when (currentState) {
+            is UpdateInstallState.ReadyToInstall -> currentState.apkFile to currentState.info
+            is UpdateInstallState.WaitingForPermission -> currentState.apkFile to currentState.info
+            is UpdateInstallState.Installing -> {
+                val path = prefs.getString("pending_update_apk_path", null)
+                val vName = prefs.getString("pending_update_version_name", null)
+                val vCode = prefs.getLong("pending_update_version_code", 0L)
+                if (path != null && vName != null) {
+                    File(path) to FDroidUpdateInfo(vName, vCode, "", AppUpdateManager.FDROID_PAGE_URL)
+                } else null
+            }
+            else -> null
+        } ?: run {
+            val path = prefs.getString("pending_update_apk_path", null) ?: return
+            val vName = prefs.getString("pending_update_version_name", null) ?: return
+            val vCode = prefs.getLong("pending_update_version_code", 0L)
+            File(path) to FDroidUpdateInfo(vName, vCode, "", AppUpdateManager.FDROID_PAGE_URL)
+        }
+
+        val (file, info) = fileAndInfo
+        when (val result = AppUpdateManager.promptInstallApkFile(context, file)) {
+            is AppUpdateManager.InstallLaunchResult.Launched -> {
+                waitingForInstallPermission = false
+                savePendingApkPrefs(file, info)
+                _updateInstallState.value = UpdateInstallState.Installing(info)
+                _showUpdatePrompt.value = false
+            }
+            is AppUpdateManager.InstallLaunchResult.PermissionRequired -> {
+                waitingForInstallPermission = true
+                savePendingApkPrefs(file, info)
+                _updateInstallState.value = UpdateInstallState.WaitingForPermission(file, info)
+                _showUpdatePrompt.value = true
+            }
+            is AppUpdateManager.InstallLaunchResult.InvalidApk -> {
+                waitingForInstallPermission = false
+                clearPendingApkPrefs()
+                _downloadedApkUri.value = null
+                _updateInstallState.value = UpdateInstallState.Error(result.message)
+                _showUpdatePrompt.value = true
+            }
+        }
+    }
+
+    fun onResumeCheckPendingInstall(context: Context) {
+        if (!waitingForInstallPermission && prefs.getBoolean("pending_update_waiting_perm", false)) {
+            restorePendingApkIfValid(context)
+        }
+        val state = _updateInstallState.value
+        if (state is UpdateInstallState.WaitingForPermission && AppUpdateManager.canInstallPackages(context)) {
+            waitingForInstallPermission = false
+            savePendingApkPrefs(state.apkFile, state.info)
+            installDownloadedUpdate(context)
         }
     }
 
@@ -209,6 +342,8 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
         )
+
+        restorePendingApkIfValid(application)
 
         if (_autoCheckUpdates.value) {
             checkForUpdates(isManual = false)
@@ -380,6 +515,35 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
             alarms.value.filter { it.id in alarmIds }.forEach { alarm ->
                 repository.deleteAlarm(alarm)
             }
+        }
+    }
+
+    fun skipAlarmOccurrences(alarm: Alarm, dateKeysToSkip: Set<String>) {
+        if (dateKeysToSkip.isEmpty()) return
+        val todayKey = AlarmScheduler.dateKey(System.currentTimeMillis())
+        val updated = (alarm.getSkippedDatesSet() + dateKeysToSkip)
+            .filter { it >= todayKey }
+            .sorted()
+            .joinToString(",")
+        viewModelScope.launch {
+            repository.updateAlarm(alarm.copy(skippedDates = updated))
+        }
+    }
+
+    fun unskipAlarmDate(alarm: Alarm, dateKey: String) {
+        val todayKey = AlarmScheduler.dateKey(System.currentTimeMillis())
+        val updated = (alarm.getSkippedDatesSet() - dateKey)
+            .filter { it >= todayKey }
+            .sorted()
+            .joinToString(",")
+        viewModelScope.launch {
+            repository.updateAlarm(alarm.copy(skippedDates = updated))
+        }
+    }
+
+    fun clearSkippedDates(alarm: Alarm) {
+        viewModelScope.launch {
+            repository.updateAlarm(alarm.copy(skippedDates = ""))
         }
     }
 

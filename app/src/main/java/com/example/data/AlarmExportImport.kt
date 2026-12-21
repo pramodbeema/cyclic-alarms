@@ -33,6 +33,7 @@ object AlarmExportImport {
                 put("recurrenceInterval", alarm.recurrenceInterval)
                 put("reminderEnabled", alarm.reminderEnabled)
                 put("reminderMinutes", alarm.reminderMinutes)
+                put("skippedDates", alarm.skippedDates)
             }
             arr.put(obj)
         }
@@ -70,7 +71,8 @@ object AlarmExportImport {
                     recurrenceInterval = obj.optInt("recurrenceInterval", 1).coerceAtLeast(1),
                     groupId = null,
                     reminderEnabled = obj.optBoolean("reminderEnabled", false),
-                    reminderMinutes = obj.optInt("reminderMinutes", 30).coerceAtLeast(1)
+                    reminderMinutes = obj.optInt("reminderMinutes", 30).coerceAtLeast(1),
+                    skippedDates = obj.optString("skippedDates", "")
                 )
             )
         }

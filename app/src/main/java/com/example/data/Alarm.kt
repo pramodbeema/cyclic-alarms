@@ -45,7 +45,10 @@ data class Alarm(
     // Grouping & Reminder fields (v2.6)
     val groupId: Int? = null,
     val reminderEnabled: Boolean = false,
-    val reminderMinutes: Int = 30
+    val reminderMinutes: Int = 30,
+
+    // Skipped upcoming occurrences (v2.7) — comma-separated local date keys "yyyy-MM-dd"
+    val skippedDates: String = ""
 ) {
     fun getWeeklyDaysSet(): Set<Int> {
         if (weeklyDays.isEmpty()) return emptySet()
@@ -61,6 +64,17 @@ data class Alarm(
         if (yearlyMonths.isEmpty()) return emptySet()
         return yearlyMonths.split(",").mapNotNull { it.trim().toIntOrNull() }.toSet()
     }
+
+    fun getSkippedDatesSet(): Set<String> {
+        if (skippedDates.isBlank()) return emptySet()
+        return skippedDates.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+    }
+
+    val hasSkippedDates: Boolean
+        get() = getSkippedDatesSet().isNotEmpty()
+
+    val isRecurring: Boolean
+        get() = !isOneOff
 
     val isOneOff: Boolean
         get() = when (alarmType) {

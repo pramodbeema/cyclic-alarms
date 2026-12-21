@@ -1,0 +1,6 @@
+Cyclic Alarms v2.7 (2026122101)
+- Skip Upcoming Occurrences: Skip the next 1, 2, 3, or any number of consecutive upcoming occurrences for Daily, Cyclic (every X days), Weekly (every X weeks), Monthly, and Yearly alarms without modifying the schedule. Preview exact dates before confirming, restore skipped dates, or clear all skips.
+- Improved Update Experience: Displays installed version, latest version, source (F-Droid), live download progress, and validates the downloaded APK before installation.
+- Seamless Install Permission Resume: Automatically resumes APK installation when returning from Android "Install unknown apps" settings — no app restart needed.
+- Dynamic Version & Release Notes: What's New and Settings -> About now always display the actual installed version and latest changelog.
+- DST & Recurrence Hardening: Improved cyclic DST transition handling and added last-weekday-of-month (ordinal -1) support for monthly/yearly alarms.

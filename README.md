@@ -250,6 +250,20 @@ Cyclic Alarms is built directly from source by the F-Droid build server using re
 
 ## 📝 Changelog
 
+### v2.7
+- ⏭️ **Skip Upcoming Occurrences**: Skip the next 1, 2, 3, or any number of consecutive upcoming occurrences for Daily, Cyclic (every X days), Weekly (every X weeks), Monthly, and Yearly alarms without modifying the original recurrence interval or start date. Preview exact dates before confirming, restore skipped dates, or clear all skips.
+- 🔄 **Improved Update Experience**: Displays currently installed version, latest available version, download source (`F-Droid`), live download progress bar (`%` and `MB / MB`), and validates downloaded APKs before installation.
+- ⚡ **Seamless Permission Resume**: Automatically resumes APK installation upon returning from Android's *Install unknown apps* settings—no app restart required.
+- 📝 **Dynamic Version & Release Notes**: **What's New** and **Settings → About** now read the installed version dynamically from `PackageManager` and stay synchronized with the latest changelog.
+- 🛡️ **DST & Recurrence Hardening**: Added DST safety margin for cyclic day calculations and last-weekday-of-month (`ordinal = -1`) support for monthly/yearly alarms.
+
+### v2.6
+- 📁 **Alarm Groups & Details Page**: Create, rename, delete, and toggle entire alarm groups with dedicated group details pages.
+- ☑️ **Bulk Alarm Management**: Long-press alarms inside a group to multi-select for bulk sound, vibration, ringtone, enable/disable, move, remove from group, or delete actions.
+- 🔔 **Reminder Notifications**: Configurable pre-alarm reminder alerts (default 30 min before) for alarms and groups.
+- 📤 **JSON Export & Import**: Export selected alarms and import them later with a duplicate-alarm warning gate.
+- ↩️ **Global Back Navigation**: Consistent system back button and edge-swipe support across all nested screens.
+
 ### v2.4
 - 🐛 **GitHub Bug & Feedback Reporter**: Replaced the Outlook email link in Settings with a built-in **Report a Bug / Feedback** dialog that pre-fills GitHub issues with mandatory diagnostic device info and a one-click **Copy Report** button.
 - ⭐ **Star on GitHub**: Added a **Star on GitHub** option in Settings to easily support the repository.

@@ -146,8 +146,22 @@ class AlarmScheduler(private val context: Context) {
 
     companion object {
         private const val REMINDER_REQUEST_CODE_OFFSET = 100_000
-        fun calculateNextTriggerTime(alarm: Alarm): Long {
-            val now = System.currentTimeMillis()
+
+        /**
+         * Returns a timezone-local calendar date key in "yyyy-MM-dd" format.
+         */
+        fun dateKey(timeMillis: Long): String {
+            val cal = Calendar.getInstance().apply { this.timeInMillis = timeMillis }
+            return String.format(
+                java.util.Locale.US,
+                "%04d-%02d-%02d",
+                cal.get(Calendar.YEAR),
+                cal.get(Calendar.MONTH) + 1,
+                cal.get(Calendar.DAY_OF_MONTH)
+            )
+        }
+
+        private fun calculateRawNextTriggerTime(alarm: Alarm, now: Long): Long {
             return when (alarm.alarmType) {
                 "ONCE" -> calculateOneOffNextTrigger(alarm, now)
                 "DAILY" -> calculateDailyNextTrigger(alarm, now)
@@ -157,6 +171,66 @@ class AlarmScheduler(private val context: Context) {
                 "YEARLY" -> calculateYearlyNextTrigger(alarm, now)
                 else -> calculateWeeklyNextTrigger(alarm, now)
             }
+        }
+
+        /**
+         * Returns the next scheduled trigger time strictly after [fromMillis],
+         * automatically skipping any date key in [Alarm.skippedDates].
+         */
+        fun calculateNextTriggerTime(alarm: Alarm, fromMillis: Long = System.currentTimeMillis()): Long {
+            val skipped = alarm.getSkippedDatesSet()
+            var cursor = fromMillis
+            val maxIterations = if (skipped.isEmpty()) 1 else (skipped.size + 64).coerceAtMost(500)
+            repeat(maxIterations) {
+                val candidate = calculateRawNextTriggerTime(alarm, cursor)
+                if (candidate <= 0L) return candidate
+                if (!skipped.contains(dateKey(candidate))) {
+                    return candidate
+                }
+                // Advance past this skipped occurrence strictly without modifying the alarm's schedule
+                cursor = candidate + 60_000L
+            }
+            return calculateRawNextTriggerTime(alarm, cursor)
+        }
+
+        /**
+         * Projects the next [count] scheduled occurrences starting after [fromMillis].
+         * If [includeSkipped] is true, skipped dates are included in the list so the UI
+         * can display them with a "Skipped" badge and allow restoring them.
+         * If [includeSkipped] is false, only active (non-skipped) occurrences are returned.
+         */
+        fun calculateUpcomingOccurrences(
+            alarm: Alarm,
+            count: Int = 10,
+            fromMillis: Long = System.currentTimeMillis(),
+            includeSkipped: Boolean = true
+        ): List<Long> {
+            if (count <= 0) return emptyList()
+            if (alarm.isOneOff) {
+                val next = calculateRawNextTriggerTime(alarm, fromMillis)
+                if (next <= 0L) return emptyList()
+                return if (!includeSkipped && alarm.getSkippedDatesSet().contains(dateKey(next))) {
+                    emptyList()
+                } else {
+                    listOf(next)
+                }
+            }
+            val skipped = alarm.getSkippedDatesSet()
+            val results = mutableListOf<Long>()
+            var cursor = fromMillis
+            var guard = 0
+            val maxGuard = (count + skipped.size + 50).coerceAtMost(600)
+            while (results.size < count && guard < maxGuard) {
+                guard++
+                val next = calculateRawNextTriggerTime(alarm, cursor)
+                if (next <= 0L || next <= cursor) break
+                val isSkipped = skipped.contains(dateKey(next))
+                if (includeSkipped || !isSkipped) {
+                    results.add(next)
+                }
+                cursor = next + 60_000L
+            }
+            return results
         }
 
         private fun calculateOneOffNextTrigger(alarm: Alarm, now: Long): Long {
@@ -204,8 +278,9 @@ class AlarmScheduler(private val context: Context) {
             
             val diffMs = now - startCal.timeInMillis
             val intervalMs = interval * 24L * 60 * 60 * 1000
-            val numIntervals = (diffMs / intervalMs)
-            startCal.add(Calendar.DAY_OF_YEAR, (numIntervals * interval).toInt())
+            // Subtract 2 intervals as safety margin against DST 1-hour shifts
+            val roughIntervals = ((diffMs / intervalMs) - 2L).coerceAtLeast(0L)
+            startCal.add(Calendar.DAY_OF_YEAR, (roughIntervals * interval).toInt())
             
             while (startCal.timeInMillis <= now) {
                 startCal.add(Calendar.DAY_OF_YEAR, interval)
@@ -326,7 +401,11 @@ class AlarmScheduler(private val context: Context) {
                         val firstDow = testCal.get(Calendar.DAY_OF_WEEK)
                         val daysUntilFirst = (dayOfWeek - firstDow + 7) % 7
                         testCal.add(Calendar.DAY_OF_MONTH, daysUntilFirst)
-                        if (ordinal > 1) {
+                        if (ordinal == -1) {
+                            while (testCal.get(Calendar.DAY_OF_MONTH) + 7 <= testCal.getActualMaximum(Calendar.DAY_OF_MONTH)) {
+                                testCal.add(Calendar.DAY_OF_MONTH, 7)
+                            }
+                        } else if (ordinal > 1) {
                             testCal.add(Calendar.DAY_OF_MONTH, (ordinal - 1) * 7)
                         }
                         if (testCal.get(Calendar.MONTH) == targetMonth && testCal.timeInMillis > now) {
@@ -437,7 +516,11 @@ class AlarmScheduler(private val context: Context) {
                         val firstDow = testCal.get(Calendar.DAY_OF_WEEK)
                         val daysUntilFirst = (dayOfWeek - firstDow + 7) % 7
                         testCal.add(Calendar.DAY_OF_MONTH, daysUntilFirst)
-                        if (ordinal > 1) {
+                        if (ordinal == -1) {
+                            while (testCal.get(Calendar.DAY_OF_MONTH) + 7 <= testCal.getActualMaximum(Calendar.DAY_OF_MONTH)) {
+                                testCal.add(Calendar.DAY_OF_MONTH, 7)
+                            }
+                        } else if (ordinal > 1) {
                             testCal.add(Calendar.DAY_OF_MONTH, (ordinal - 1) * 7)
                         }
                         if (testCal.get(Calendar.MONTH) == targetMonth && testCal.timeInMillis > now) {
