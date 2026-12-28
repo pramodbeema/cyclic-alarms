@@ -94,6 +94,8 @@ class AlarmScheduler(private val context: Context) {
             putExtra("ALARM_HOUR", alarm.hour)
             putExtra("ALARM_MINUTE", alarm.minute)
             putExtra("REMINDER_MINUTES", alarm.reminderMinutes)
+            putExtra("OCCURRENCE_DATE_KEY", dateKey(triggerTime))
+            putExtra("TRIGGER_TIME", triggerTime)
         }
         val pendingIntent = PendingIntent.getBroadcast(
             context,

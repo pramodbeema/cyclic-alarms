@@ -137,13 +137,23 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     var selectedIds   by remember { mutableStateOf(setOf<Int>()) }
     var showHistory   by remember { mutableStateOf(false) }
     var skipTarget    by remember { mutableStateOf<Alarm?>(null) }
+    var turnOffTarget by remember { mutableStateOf<Alarm?>(null) }
     val selectionMode = selectedIds.isNotEmpty()
 
+    val requestToggleAlarm: (Alarm) -> Unit = { alarm ->
+        if (alarm.isEnabled && !alarm.isOneOff) {
+            turnOffTarget = alarm
+        } else {
+            viewModel.toggleAlarm(alarm)
+        }
+    }
+
     BackHandler(
-        enabled = skipTarget != null || showAddEdit || showHistory || selectionMode || selectedGroupId != null ||
+        enabled = turnOffTarget != null || skipTarget != null || showAddEdit || showHistory || selectionMode || selectedGroupId != null ||
             (currentTab == 3 && settingsSubpage != null) || currentTab != 0
     ) {
         when {
+            turnOffTarget != null -> turnOffTarget = null
             skipTarget != null -> skipTarget = null
             showAddEdit -> { showAddEdit = false; editTarget = null; isDuplicating = false }
             showHistory -> showHistory = false
@@ -210,6 +220,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             else true
         )
     }
+    val permPrefs = remember { context.getSharedPreferences("alarm_settings", Context.MODE_PRIVATE) }
     var hasFullScreen by remember {
         mutableStateOf(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -221,6 +232,19 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
         mutableStateOf(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) Settings.canDrawOverlays(context) else true
         )
+    }
+    var fullScreenEverGranted by remember {
+        mutableStateOf(
+            permPrefs.getBoolean("perm_fullscreen_granted_once", false) ||
+                hasFullScreen ||
+                (isThemeSetupDone && hasExactAlarm && hasOverlay)
+        )
+    }
+    LaunchedEffect(hasFullScreen) {
+        if (hasFullScreen && !permPrefs.getBoolean("perm_fullscreen_granted_once", false)) {
+            permPrefs.edit().putBoolean("perm_fullscreen_granted_once", true).apply()
+            fullScreenEverGranted = true
+        }
     }
 
     // Re-read all permissions on every Activity resume (no force-quit needed)
@@ -234,9 +258,14 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                 hasExactAlarm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
                     (context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager)?.canScheduleExactAlarms() ?: true
                 else true
-                hasFullScreen = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+                val fsNow = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
                     (context.getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager)?.canUseFullScreenIntent() ?: true
                 else true
+                hasFullScreen = fsNow
+                if (fsNow) {
+                    permPrefs.edit().putBoolean("perm_fullscreen_granted_once", true).apply()
+                    fullScreenEverGranted = true
+                }
                 hasOverlay = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) Settings.canDrawOverlays(context) else true
                 // Automatically resume pending APK install if user just returned from Unknown App Sources settings
                 viewModel.onResumeCheckPendingInstall(context)
@@ -495,8 +524,11 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
         }
     }
 
-    // ── PERMISSION GATE — block app until critical permissions are granted ──
-    val criticalMissing = !hasExactAlarm || !hasFullScreen || !hasOverlay
+    // ── PERMISSION GATE — block app only on initial setup or when exact alarm / overlay is missing.
+    // On Android 14+, USE_FULL_SCREEN_INTENT can be reset/reported false after an app update;
+    // once the user has granted it before, do not lock them out of the app after every update.
+    val needsFullScreenGate = !hasFullScreen && !fullScreenEverGranted
+    val criticalMissing = !hasExactAlarm || needsFullScreenGate || !hasOverlay
     if (criticalMissing) {
         Column(
             modifier = Modifier
@@ -542,7 +574,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                 )
                 Spacer(Modifier.height(12.dp))
             }
-            if (!hasFullScreen) {
+            if (needsFullScreenGate) {
                 PermissionGateItem(
                     icon = Icons.Default.Fullscreen,
                     title = stringResource(R.string.perm_fullscreen),
@@ -948,8 +980,13 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             ) { tab ->
                 when (tab) {
                     0 -> {
-                        if (alarms.isEmpty()) {
-                            EmptyStateView(Icons.Default.Notifications, stringResource(R.string.no_alarms_yet), stringResource(R.string.no_alarms_hint))
+                        val ungroupedAlarms = remember(alarms) { alarms.filter { it.groupId == null } }
+                        if (ungroupedAlarms.isEmpty()) {
+                            if (groups.isNotEmpty() && alarms.isNotEmpty()) {
+                                EmptyStateView(Icons.Default.Folder, "All Alarms Are in Groups", "Tap a group above to view or manage its alarms.")
+                            } else {
+                                EmptyStateView(Icons.Default.Notifications, stringResource(R.string.no_alarms_yet), stringResource(R.string.no_alarms_hint))
+                            }
                         } else {
                             val alarmsListState = rememberLazyListState()
                             val alarmsGridState = rememberLazyGridState()
@@ -975,12 +1012,12 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                                         modifier = Modifier.fillMaxSize(),
                                         contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 92.dp)
                                     ) {
-                                        items(alarms, key = { it.id }) { alarm ->
+                                        items(ungroupedAlarms, key = { it.id }) { alarm ->
                                             val isSel = selectedIds.contains(alarm.id)
                                             AlarmGridItem(
                                                 alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
                                                 timeFormat = timeFormat,
-                                                onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
+                                                onToggle = { if (!selectionMode) requestToggleAlarm(alarm) },
                                                 onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
                                                 onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
                                                 onDelete = { viewModel.deleteAlarm(alarm) },
@@ -996,13 +1033,13 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                                         modifier = Modifier.fillMaxSize(),
                                         contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 92.dp)
                                     ) {
-                                        items(alarms, key = { it.id }) { alarm ->
+                                        items(ungroupedAlarms, key = { it.id }) { alarm ->
                                             val isSel = selectedIds.contains(alarm.id)
                                             if (alarmViewMode == "LIST") {
                                                 AlarmListItem(
                                                     alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
                                                     timeFormat = timeFormat,
-                                                    onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
+                                                    onToggle = { if (!selectionMode) requestToggleAlarm(alarm) },
                                                     onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
                                                     onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
                                                     onDelete = { viewModel.deleteAlarm(alarm) },
@@ -1014,7 +1051,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                                                 AlarmCard(
                                                     alarm = alarm, isSelected = isSel, isSelectionMode = selectionMode,
                                                     timeFormat = timeFormat,
-                                                    onToggle = { if (!selectionMode) viewModel.toggleAlarm(alarm) },
+                                                    onToggle = { if (!selectionMode) requestToggleAlarm(alarm) },
                                                     onEdit = { editTarget = alarm; isDuplicating = false; showAddEdit = true },
                                                     onDuplicate = { editTarget = alarm; isDuplicating = true; showAddEdit = true },
                                                     onDelete = { viewModel.deleteAlarm(alarm) },
@@ -1307,7 +1344,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                     viewModel.applyGroupSettingsToAlarms(updatedGroup)
                 }
             },
-            onToggleAlarm = { alarm -> viewModel.toggleAlarm(alarm) },
+            onToggleAlarm = { alarm -> requestToggleAlarm(alarm) },
             onEditAlarm = { alarm ->
                 editTarget = alarm
                 isDuplicating = false
@@ -1316,6 +1353,79 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             onMoveAlarmsToGroup = { ids, targetGroupId -> viewModel.moveAlarmsToGroup(ids, targetGroupId) },
             onBulkUpdateAlarms = { ids, transform -> viewModel.bulkUpdateAlarms(ids, transform) },
             onBulkDeleteAlarms = { ids -> viewModel.bulkDeleteAlarms(ids) }
+        )
+    }
+
+    turnOffTarget?.let { alarm ->
+        val c2 = LocalAppColors.current
+        val upcoming = remember(alarm) {
+            AlarmScheduler.calculateUpcomingOccurrences(alarm, count = 2, includeSkipped = false)
+        }
+        val nextMillis = upcoming.getOrNull(0)
+        val afterNextMillis = upcoming.getOrNull(1)
+        val dateFmt = remember { SimpleDateFormat("EEE, MMM d", Locale.getDefault()) }
+        val timeFmt = remember(timeFormat) {
+            SimpleDateFormat(if (timeFormat == "24H") "HH:mm" else "h:mm a", Locale.getDefault())
+        }
+        AlertDialog(
+            onDismissRequest = { turnOffTarget = null },
+            containerColor = c2.surfaceColor,
+            shape = RoundedCornerShape(18.dp),
+            title = {
+                Text(
+                    "Turn off alarm?",
+                    color = c2.textPrimary,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 17.sp
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "${alarm.label.ifBlank { "Alarm" }} (${timeFmt.format(Date(nextMillis ?: System.currentTimeMillis()))})",
+                        color = c2.textPrimary,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
+                    )
+                    val skipDesc = if (nextMillis != null && afterNextMillis != null) {
+                        "Skip ${dateFmt.format(Date(nextMillis))} only. It will automatically turn back on for ${dateFmt.format(Date(afterNextMillis))}."
+                    } else {
+                        "Skip just the next occurrence and keep the alarm enabled for future occurrences."
+                    }
+                    Text(skipDesc, color = c2.textSecondary, fontSize = 12.sp, lineHeight = 17.sp)
+                    Spacer(Modifier.height(4.dp))
+                    Button(
+                        onClick = {
+                            if (nextMillis != null) {
+                                viewModel.skipAlarmOccurrences(alarm, setOf(AlarmScheduler.dateKey(nextMillis)))
+                            }
+                            turnOffTarget = null
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                    ) {
+                        Text("Turn Back On Next Time", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            viewModel.toggleAlarm(alarm)
+                            turnOffTarget = null
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, DeleteRed.copy(alpha = 0.5f))
+                    ) {
+                        Text("Turn Off Completely", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = DeleteRed)
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { turnOffTarget = null }) {
+                    Text(stringResource(R.string.cancel), color = c2.textSecondary, fontWeight = FontWeight.Bold)
+                }
+            }
         )
     }
 
@@ -1344,6 +1454,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                     if (logs.isEmpty()) {
                         EmptyStateView(Icons.AutoMirrored.Filled.List, stringResource(R.string.no_history_title), stringResource(R.string.no_history_desc))
                     } else {
+                        val existingAlarmIds = remember(alarms) { alarms.map { it.id }.toSet() }
                         val historyListState = rememberLazyListState()
                         ScrollableFadeBox(
                             canScrollForward = historyListState.canScrollForward,
@@ -1352,7 +1463,9 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                             modifier = Modifier.fillMaxSize()
                         ) {
                             LazyColumn(state = historyListState, verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxSize()) {
-                                items(logs, key = { it.id }) { LogItem(it, timeFormat) }
+                                items(logs, key = { it.id }) { log ->
+                                    LogItem(log, timeFormat, isDeleted = log.alarmId !in existingAlarmIds)
+                                }
                             }
                         }
                     }
@@ -2050,21 +2163,59 @@ fun AlarmGridItem(
 //  LOG ITEM
 // ════════════════════════════════════════════════════════
 @Composable
-fun LogItem(log: AlarmLog, timeFormat: String = "12H") {
+fun LogItem(log: AlarmLog, timeFormat: String = "12H", isDeleted: Boolean = false) {
     val c = LocalAppColors.current
     val tfPattern = if (timeFormat == "24H") "MMM d, yyyy · HH:mm" else "MMM d, yyyy · hh:mm a"
     val dateStr = remember(log.triggerTime, timeFormat) { SimpleDateFormat(tfPattern, Locale.getDefault()).format(Date(log.triggerTime)) }
-    val color = when (log.action) { "DISMISSED" -> BrandBlue; "SNOOZED" -> BrandPurple; else -> c.textSecondary }
-    val icon  = when (log.action) { "DISMISSED" -> Icons.Default.Close; "SNOOZED" -> Icons.Default.Refresh; else -> Icons.Default.Notifications }
-    Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = c.surfaceColor), shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, c.outlineColor)) {
+    val color = when {
+        isDeleted -> DeleteRed
+        log.action == "DISMISSED" -> BrandBlue
+        log.action == "SNOOZED" -> BrandPurple
+        else -> c.textSecondary
+    }
+    val icon  = when {
+        isDeleted -> Icons.Default.DeleteOutline
+        log.action == "DISMISSED" -> Icons.Default.Close
+        log.action == "SNOOZED" -> Icons.Default.Refresh
+        else -> Icons.Default.Notifications
+    }
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = if (isDeleted) c.surfaceColor.copy(alpha = 0.72f) else c.surfaceColor),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, if (isDeleted) DeleteRed.copy(alpha = 0.35f) else c.outlineColor)
+    ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(36.dp).background(color.copy(alpha = 0.15f), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
             }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(log.label.ifEmpty { "Alarm" }, color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        log.label.ifEmpty { "Alarm" },
+                        color = if (isDeleted) c.textSecondary else c.textPrimary,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (isDeleted) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(DeleteRed.copy(alpha = 0.15f))
+                                .padding(horizontal = 5.dp, vertical = 1.dp)
+                        ) {
+                            Text("DELETED", color = DeleteRed, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold)
+                        }
+                    }
+                }
                 Text(dateStr, color = c.textSecondary, fontSize = 11.sp)
+                if (isDeleted) {
+                    Text("Alarm no longer exists", color = DeleteRed.copy(alpha = 0.85f), fontSize = 10.sp, fontWeight = FontWeight.Medium)
+                }
             }
             Box(modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(color.copy(alpha = 0.15f)).padding(horizontal = 8.dp, vertical = 3.dp)) {
                 Text(log.action, color = color, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
@@ -2246,6 +2397,11 @@ fun AlarmAddEditDialog(
     // Per-Alarm Snooze Duration
     var snoozeMinutes  by remember { mutableIntStateOf(alarm?.snoozeMinutes ?: 5) }
     var customSnooze   by remember { mutableStateOf((alarm?.snoozeMinutes ?: 5).toString()) }
+
+    // Pre-Alarm Reminder Notification (v2.8)
+    var reminderEnabled by remember { mutableStateOf(alarm?.reminderEnabled ?: false) }
+    var reminderMinutes by remember { mutableIntStateOf((alarm?.reminderMinutes ?: 30).coerceAtLeast(1)) }
+    var customReminder  by remember { mutableStateOf((alarm?.reminderMinutes ?: 30).coerceAtLeast(1).toString()) }
 
     val context = LocalContext.current
     val presets = listOf("High Pitch","Zen Bowl","Sunrise Chime","Digital Beeps","Morning Forest","Synth Wave Beat","Cyber Alert","Lofi Chord")
@@ -2886,6 +3042,68 @@ fun AlarmAddEditDialog(
                         }
                     }
 
+                    // PRE-ALARM REMINDER NOTIFICATION
+                    item {
+                        SectionCard("UPCOMING ALARM REMINDER") {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text("Notify Before Alarm", color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                    Text("Send a notification with a Skip action before ringing", fontSize = 11.sp, color = c.textSecondary)
+                                }
+                                Switch(
+                                    checked = reminderEnabled,
+                                    onCheckedChange = { reminderEnabled = it }
+                                )
+                            }
+                            if (reminderEnabled) {
+                                Spacer(Modifier.height(10.dp))
+                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    listOf(10, 15, 30, 60).forEach { opt ->
+                                        val sel = opt == reminderMinutes
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(1f).height(34.dp)
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .background(if (sel) BrandBlue else c.surfaceVariant)
+                                                .border(BorderStroke(1.dp, if (sel) BrandBlue else c.outlineColor), RoundedCornerShape(8.dp))
+                                                .clickable { reminderMinutes = opt; customReminder = opt.toString() },
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text("${opt}m", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold,
+                                                color = if (sel) Color(0xFF003166) else c.textSecondary)
+                                        }
+                                    }
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("Custom:", color = c.textPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                    Spacer(Modifier.width(10.dp))
+                                    OutlinedTextField(
+                                        value = customReminder,
+                                        onValueChange = { input ->
+                                            if (input.all { it.isDigit() } && input.length <= 3) {
+                                                customReminder = input
+                                                input.toIntOrNull()?.let { reminderMinutes = it.coerceIn(1, 240) }
+                                            }
+                                        },
+                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                        modifier = Modifier.width(78.dp),
+                                        singleLine = true,
+                                        shape = RoundedCornerShape(8.dp),
+                                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BrandBlue, unfocusedBorderColor = c.outlineColor, focusedTextColor = c.textPrimary, unfocusedTextColor = c.textPrimary, cursorColor = BrandBlue),
+                                        textStyle = TextStyle(textAlign = TextAlign.Center, color = c.textPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                    )
+                                    Spacer(Modifier.width(8.dp))
+                                    Text("minutes before", color = c.textSecondary, fontSize = 13.sp)
+                                }
+                            }
+                        }
+                    }
+
                     // SOUND
                     item {
                         SectionCard(stringResource(R.string.alarm_sound_section)) {
@@ -3050,7 +3268,11 @@ fun AlarmAddEditDialog(
                         monthlyDayOrdinal = finalOrdinal,
                         monthlyDayOfWeek = finalDow,
                         yearlyMonths = finalYearlyMonths,
-                        recurrenceInterval = recInterval
+                        recurrenceInterval = recInterval,
+                        groupId = if (isDuplicate) null else alarm?.groupId,
+                        reminderEnabled = reminderEnabled,
+                        reminderMinutes = reminderMinutes.coerceIn(1, 240),
+                        skippedDates = if (isDuplicate) "" else (alarm?.skippedDates ?: "")
                     )
                 }
 
@@ -3986,7 +4208,7 @@ fun SettingsPageView(
             SettingsCategoryRow(
                 icon = Icons.Default.Info,
                 title = stringResource(R.string.about_cyclic_alarms),
-                description = stringResource(R.string.about_cyclic_alarms_subtitle),
+                description = stringResource(R.string.about_cyclic_alarms_subtitle, installedVersion.versionName),
                 highlighted = true,
                 onClick = { onSubpageChange("About") }
             )
@@ -5790,6 +6012,39 @@ fun ReportBugFeedbackDialog(onDismiss: () -> Unit) {
     var selectedType by remember { mutableStateOf(issueTypes[0]) }
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
+    var attachments by remember { mutableStateOf<List<Uri>>(emptyList()) }
+
+    val attachmentPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris ->
+        if (uris.isNotEmpty()) {
+            uris.forEach { uri ->
+                try {
+                    context.contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (_: Exception) {}
+            }
+            attachments = (attachments + uris).distinct()
+        }
+    }
+
+    fun resolveAttachmentName(uri: Uri): String {
+        return try {
+            context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor ->
+                    if (cursor.moveToFirst()) cursor.getString(0) else null
+                } ?: uri.lastPathSegment ?: "Attachment"
+        } catch (_: Exception) {
+            uri.lastPathSegment ?: "Attachment"
+        }
+    }
+
+    fun isVideoUri(uri: Uri): Boolean {
+        val mime = try { context.contentResolver.getType(uri) } catch (_: Exception) { null }
+        return mime?.startsWith("video/") == true
+    }
 
     val appVersion = remember {
         try {
@@ -5822,6 +6077,13 @@ fun ReportBugFeedbackDialog(onDismiss: () -> Unit) {
         appendLine()
         appendLine("**Description:**")
         appendLine(description.trim().ifBlank { "(No description provided)" })
+        if (attachments.isNotEmpty()) {
+            appendLine()
+            appendLine("**Attachments (${attachments.size}):**")
+            attachments.forEach { uri ->
+                appendLine("- ${resolveAttachmentName(uri)}")
+            }
+        }
         appendLine()
         append(deviceInfoBlock)
     }
@@ -5897,6 +6159,80 @@ fun ReportBugFeedbackDialog(onDismiss: () -> Unit) {
                     shape = RoundedCornerShape(12.dp)
                 )
 
+                // Attachments (Images & Videos)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(c.surfaceVariant)
+                        .border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(10.dp))
+                        .padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "Attachments (${attachments.size})",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = c.textPrimary
+                        )
+                        TextButton(
+                            onClick = { attachmentPicker.launch(arrayOf("image/*", "video/*")) },
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                        ) {
+                            Icon(Icons.Default.Add, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("Attach Image / Video", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = BrandBlue)
+                        }
+                    }
+                    if (attachments.isEmpty()) {
+                        Text(
+                            "Optional: attach screenshots or screen recordings.",
+                            fontSize = 10.sp,
+                            color = c.textSecondary
+                        )
+                    } else {
+                        attachments.forEach { uri ->
+                            val isVid = isVideoUri(uri)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(c.surfaceColor)
+                                    .border(BorderStroke(1.dp, c.outlineColor), RoundedCornerShape(8.dp))
+                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    if (isVid) Icons.Default.Videocam else Icons.Default.Image,
+                                    contentDescription = null,
+                                    tint = BrandBlue,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Text(
+                                    resolveAttachmentName(uri),
+                                    fontSize = 11.sp,
+                                    color = c.textPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                IconButton(
+                                    onClick = { attachments = attachments - uri },
+                                    modifier = Modifier.size(22.dp)
+                                ) {
+                                    Icon(Icons.Default.Close, contentDescription = "Remove attachment", tint = DeleteRed, modifier = Modifier.size(14.dp))
+                                }
+                            }
+                        }
+                    }
+                }
+
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -5921,7 +6257,7 @@ fun ReportBugFeedbackDialog(onDismiss: () -> Unit) {
                 }
 
                 Text(
-                    "Note: A GitHub account is required to submit the issue on GitHub. You can also copy your report below so you don't lose your work.",
+                    "Tip: Use 'Share' to send your report along with attached images/videos via email or another app. GitHub web issues require attaching files manually on the GitHub page.",
                     fontSize = 11.sp,
                     color = c.textSecondary,
                     lineHeight = 15.sp
@@ -5929,36 +6265,80 @@ fun ReportBugFeedbackDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        val fullCopy = "$formattedTitle\n\n$formattedBody"
-                        clipboardManager.setText(androidx.compose.ui.text.AnnotatedString(fullCopy))
-                        android.widget.Toast.makeText(context, "Report copied to clipboard", android.widget.Toast.LENGTH_SHORT).show()
-                    },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(10.dp),
-                    border = BorderStroke(1.dp, c.outlineColor)
-                ) {
-                    Text("Copy Report", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textPrimary)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                if (attachments.isNotEmpty()) {
+                    Button(
+                        onClick = {
+                            try {
+                                val shareIntent = if (attachments.size == 1) {
+                                    Intent(Intent.ACTION_SEND).apply {
+                                        type = context.contentResolver.getType(attachments.first()) ?: "*/*"
+                                        putExtra(Intent.EXTRA_SUBJECT, formattedTitle)
+                                        putExtra(Intent.EXTRA_TEXT, formattedBody)
+                                        putExtra(Intent.EXTRA_STREAM, attachments.first())
+                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    }
+                                } else {
+                                    Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                                        type = "*/*"
+                                        putExtra(Intent.EXTRA_SUBJECT, formattedTitle)
+                                        putExtra(Intent.EXTRA_TEXT, formattedBody)
+                                        putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(attachments))
+                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    }
+                                }
+                                val clipData = android.content.ClipData.newUri(context.contentResolver, "attachment", attachments.first())
+                                attachments.drop(1).forEach { clipData.addItem(android.content.ClipData.Item(it)) }
+                                shareIntent.clipData = clipData
+                                context.startActivity(Intent.createChooser(shareIntent, "Share Report & Attachments"))
+                            } catch (e: Exception) {
+                                android.widget.Toast.makeText(context, "Unable to share attachments", android.widget.Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White)
+                    ) {
+                        Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Share with Attachments (${attachments.size})", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                    }
                 }
-                Button(
-                    onClick = {
-                        val url = "https://github.com/pramodbeema/cyclic-alarms/issues/new" +
-                            "?title=${Uri.encode(formattedTitle)}" +
-                            "&body=${Uri.encode(formattedBody)}"
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                        context.startActivity(intent)
-                        onDismiss()
-                    },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Open GitHub", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                    OutlinedButton(
+                        onClick = {
+                            val fullCopy = "$formattedTitle\n\n$formattedBody"
+                            clipboardManager.setText(androidx.compose.ui.text.AnnotatedString(fullCopy))
+                            android.widget.Toast.makeText(context, "Report copied to clipboard", android.widget.Toast.LENGTH_SHORT).show()
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, c.outlineColor)
+                    ) {
+                        Text("Copy Report", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textPrimary)
+                    }
+                    Button(
+                        onClick = {
+                            if (attachments.isNotEmpty()) {
+                                val fullCopy = "$formattedTitle\n\n$formattedBody"
+                                clipboardManager.setText(androidx.compose.ui.text.AnnotatedString(fullCopy))
+                            }
+                            val url = "https://github.com/pramodbeema/cyclic-alarms/issues/new" +
+                                "?title=${Uri.encode(formattedTitle)}" +
+                                "&body=${Uri.encode(formattedBody)}"
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                            context.startActivity(intent)
+                            onDismiss()
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166))
+                    ) {
+                        Text("Open GitHub", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                    }
                 }
             }
         },

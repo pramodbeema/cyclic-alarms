@@ -21,20 +21,35 @@ object ReleaseNotes {
         return try {
             val pkg = context.packageManager.getPackageInfo(context.packageName, 0)
             AppVersionInfo(
-                versionName = pkg.versionName ?: "2.7",
+                versionName = pkg.versionName ?: "2.8",
                 versionCode = PackageInfoCompat.getLongVersionCode(pkg)
             )
         } catch (_: Exception) {
-            AppVersionInfo(versionName = "2.7", versionCode = 2026122101L)
+            AppVersionInfo(versionName = "2.8", versionCode = 2026122801L)
         }
     }
 
     val all: List<ReleaseNoteEntry> = listOf(
         ReleaseNoteEntry(
+            versionName = "2.8",
+            versionCode = 2026122801L,
+            title = "v2.8",
+            badge = "Latest",
+            items = listOf(
+                "📁" to "Alarm Group Isolation — alarms added to a group now appear only inside that group, keeping the main alarm list clean and clutter-free",
+                "🗑️" to "Deleted Alarm History — history entries for deleted alarms now show a clear DELETED badge and 'Alarm no longer exists' label",
+                "🔔" to "Upcoming Alarm Controls — configure pre-alarm reminder notifications (default 30 min) with a direct 'Skip This Occurrence' notification action",
+                "⏭️" to "Turn Off Next-Time Option — manually disabling a recurring alarm now offers a Samsung Clock–style option to skip just the next occurrence and turn back on automatically",
+                "🔄" to "Improved In-App Updater — added redirect handling, highest-version fallback, and direct HTTP streaming download fallback when DownloadManager is unavailable",
+                "📎" to "Feedback Attachments — attach images and videos when submitting bug reports, feedback, or feature requests, and share them directly via email or other apps",
+                "ℹ️" to "Dynamic About Version — About subtitle now always reflects the actual installed app version across all 11 languages"
+            )
+        ),
+        ReleaseNoteEntry(
             versionName = "2.7",
             versionCode = 2026122101L,
             title = "v2.7",
-            badge = "Latest",
+            badge = "v2.7",
             items = listOf(
                 "⏭️" to "Skip Upcoming Occurrences — skip the next 1, 2, 3, or any number of consecutive occurrences for Daily, Cyclic, Weekly, Monthly, and Yearly alarms without changing their schedule, plus restore skipped dates anytime",
                 "🔄" to "Improved Update Flow — shows installed version, latest version, source (F-Droid), live download progress, and APK integrity validation before installing",

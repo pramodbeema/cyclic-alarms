@@ -1,0 +1,6 @@
+- Alarm Group Isolation: Alarms added to a group now appear only inside that group, not in the main alarm list.
+- Deleted Alarm History: History entries belonging to deleted alarms are clearly marked with a DELETED badge and "Alarm no longer exists" label.
+- Upcoming Alarm Controls: Configure pre-alarm reminder notifications (default 30 min) with a direct "Skip This Occurrence" action button, plus a Samsung Clock-style prompt when turning off a recurring alarm to skip only the next occurrence and re-enable automatically.
+- About Version Consistency: Fixed the About subtitle across all 11 languages to dynamically display the actual installed app version.
+- App Update Reliability: Improved F-Droid in-app updater with redirect handling, highest-version fallback, and direct HTTP streaming download fallback.
+- Feedback Attachments: Attach images and videos to bug reports, feedback, and feature requests, and share them via email or other apps.

@@ -249,6 +249,17 @@ Cyclic Alarms is built directly from source by the F-Droid build server using re
 
 ## 📝 Changelog
 
+### v2.8
+- 📁 **Alarm Group Isolation**: Alarms added to a group now appear only inside that group, keeping the main alarm list clean and clutter-free.
+- 🗑️ **Deleted Alarm History**: History entries belonging to deleted alarms are clearly marked with a `DELETED` badge and *"Alarm no longer exists"* subtitle.
+- 🔔 **Upcoming Alarm Controls**:
+  - Configurable pre-alarm reminder notifications (default: 30 min before) directly in the Add/Edit Alarm dialog.
+  - Notification action button to skip that occurrence only without changing the recurrence schedule.
+  - Samsung Clock–style prompt when manually turning off a recurring alarm to skip just the next occurrence and automatically re-enable afterward.
+- ℹ️ **Dynamic About Version**: Fixed the About subtitle across all 11 languages to dynamically display the actual installed app version.
+- 🔄 **In-App Updater Reliability**: Added HTTP redirect handling, highest-version fallback, and direct HTTP streaming download fallback when `DownloadManager` is unavailable.
+- 📎 **Feedback Attachments**: Attach images and videos when submitting bug reports, feedback, or feature requests, and share them directly via email or other apps.
+
 ### v2.7
 - ⏭️ **Skip Upcoming Occurrences**: Skip the next 1, 2, 3, or any number of consecutive upcoming occurrences for Daily, Cyclic (every X days), Weekly (every X weeks), Monthly, and Yearly alarms without modifying the original recurrence interval or start date. Preview exact dates before confirming, restore skipped dates, or clear all skips.
 - 🔄 **Improved Update Experience**: Displays currently installed version, latest available version, download source (`F-Droid`), live download progress bar (`%` and `MB / MB`), and validates downloaded APKs before installation.

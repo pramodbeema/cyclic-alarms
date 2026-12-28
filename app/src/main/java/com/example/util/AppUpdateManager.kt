@@ -65,8 +65,9 @@ object AppUpdateManager {
             val url = URL(FDROID_API_URL)
             conn = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
-                connectTimeout = 8000
-                readTimeout = 8000
+                instanceFollowRedirects = true
+                connectTimeout = 10_000
+                readTimeout = 10_000
                 setRequestProperty("Accept", "application/json")
                 setRequestProperty("User-Agent", "CyclicAlarms-Android")
             }
@@ -86,14 +87,20 @@ object AppUpdateManager {
 
             if (packages != null && packages.length() > 0) {
                 var matched: JSONObject? = null
+                var highest: JSONObject? = null
+                var highestCode = 0L
                 for (i in 0 until packages.length()) {
                     val pkg = packages.optJSONObject(i) ?: continue
-                    if (pkg.optLong("versionCode", 0L) == suggestedCode) {
+                    val vCode = pkg.optLong("versionCode", 0L)
+                    if (vCode > highestCode) {
+                        highestCode = vCode
+                        highest = pkg
+                    }
+                    if (suggestedCode > 0L && vCode == suggestedCode) {
                         matched = pkg
-                        break
                     }
                 }
-                val chosen = matched ?: packages.optJSONObject(0)
+                val chosen = matched ?: highest ?: packages.optJSONObject(0)
                 if (chosen != null) {
                     latestVersionCode = chosen.optLong("versionCode", suggestedCode)
                     latestVersionName = chosen.optString("versionName", latestVersionCode.toString())
@@ -145,74 +152,131 @@ object AppUpdateManager {
             }
 
             val destFile = File(destDir, fileName)
-            val dm = appContext.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
-            val req = DownloadManager.Request(Uri.parse(info.apkUrl))
-                .setTitle("Cyclic Alarms v${info.latestVersionName}")
-                .setDescription("Downloading update from ${info.source}…")
-                .setMimeType("application/vnd.android.package-archive")
-                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setDestinationUri(Uri.fromFile(destFile))
-                .setAllowedOverMetered(true)
-                .setAllowedOverRoaming(true)
-
-            val downloadId = dm.enqueue(req)
-            onProgress(UpdateInstallState.Downloading(0, 0L, 0L, "Starting download…"))
-
-            var completed = false
-            var failedReason: String? = null
-            var lastTick = System.currentTimeMillis()
-
-            while (!completed && failedReason == null) {
-                delay(400)
-                val query = DownloadManager.Query().setFilterById(downloadId)
-                dm.query(query)?.use { cursor ->
-                    if (!cursor.moveToFirst()) {
-                        // Download disappeared / cancelled
-                        failedReason = "Download cancelled or removed."
-                        return@use
-                    }
-                    val statusIdx = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
-                    val dlIdx = cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
-                    val totalIdx = cursor.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
-                    val reasonIdx = cursor.getColumnIndex(DownloadManager.COLUMN_REASON)
-
-                    val status = if (statusIdx >= 0) cursor.getInt(statusIdx) else -1
-                    val downloaded = if (dlIdx >= 0) cursor.getLong(dlIdx).coerceAtLeast(0L) else 0L
-                    val total = if (totalIdx >= 0) cursor.getLong(totalIdx).coerceAtLeast(0L) else 0L
-                    val percent = if (total > 0L) ((downloaded * 100L) / total).toInt().coerceIn(0, 100) else -1
-
-                    when (status) {
-                        DownloadManager.STATUS_PENDING -> {
-                            onProgress(UpdateInstallState.Downloading(0, 0L, total, "Queued…"))
-                        }
-                        DownloadManager.STATUS_PAUSED -> {
-                            onProgress(UpdateInstallState.Downloading(percent, downloaded, total, "Paused — waiting for network…"))
-                        }
-                        DownloadManager.STATUS_RUNNING -> {
-                            lastTick = System.currentTimeMillis()
-                            val label = if (total > 0L) {
-                                "Downloading… ${formatBytes(downloaded)} / ${formatBytes(total)}"
-                            } else {
-                                "Downloading… ${formatBytes(downloaded)}"
-                            }
-                            onProgress(UpdateInstallState.Downloading(percent, downloaded, total, label))
-                        }
-                        DownloadManager.STATUS_SUCCESSFUL -> {
-                            completed = true
-                        }
-                        DownloadManager.STATUS_FAILED -> {
-                            val reason = if (reasonIdx >= 0) cursor.getInt(reasonIdx) else -1
-                            failedReason = "Download failed (${downloadErrorText(reason)})."
-                        }
-                    }
-                }
-                if (System.currentTimeMillis() - lastTick > 180_000L && !completed) {
-                    failedReason = "Download timed out."
-                }
+            if (destFile.exists()) {
+                destFile.delete()
             }
 
-            if (failedReason != null) {
-                return@withContext Result.failure(IllegalStateException(failedReason))
+            var downloadManagerSucceeded = false
+            try {
+                val dm = appContext.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                val req = DownloadManager.Request(Uri.parse(info.apkUrl))
+                    .setTitle("Cyclic Alarms v${info.latestVersionName}")
+                    .setDescription("Downloading update from ${info.source}…")
+                    .setMimeType("application/vnd.android.package-archive")
+                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                    .setDestinationUri(Uri.fromFile(destFile))
+                    .setAllowedOverMetered(true)
+                    .setAllowedOverRoaming(true)
+
+                val downloadId = dm.enqueue(req)
+                onProgress(UpdateInstallState.Downloading(0, 0L, 0L, "Starting download…"))
+
+                var completed = false
+                var failedReason: String? = null
+                var lastTick = System.currentTimeMillis()
+
+                while (!completed && failedReason == null) {
+                    delay(400)
+                    val query = DownloadManager.Query().setFilterById(downloadId)
+                    dm.query(query)?.use { cursor ->
+                        if (!cursor.moveToFirst()) {
+                            failedReason = "Download cancelled or removed."
+                            return@use
+                        }
+                        val statusIdx = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
+                        val dlIdx = cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
+                        val totalIdx = cursor.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
+                        val reasonIdx = cursor.getColumnIndex(DownloadManager.COLUMN_REASON)
+
+                        val status = if (statusIdx >= 0) cursor.getInt(statusIdx) else -1
+                        val downloaded = if (dlIdx >= 0) cursor.getLong(dlIdx).coerceAtLeast(0L) else 0L
+                        val total = if (totalIdx >= 0) cursor.getLong(totalIdx).coerceAtLeast(0L) else 0L
+                        val percent = if (total > 0L) ((downloaded * 100L) / total).toInt().coerceIn(0, 100) else -1
+
+                        when (status) {
+                            DownloadManager.STATUS_PENDING -> {
+                                onProgress(UpdateInstallState.Downloading(0, 0L, total, "Queued…"))
+                            }
+                            DownloadManager.STATUS_PAUSED -> {
+                                onProgress(UpdateInstallState.Downloading(percent, downloaded, total, "Paused — waiting for network…"))
+                            }
+                            DownloadManager.STATUS_RUNNING -> {
+                                lastTick = System.currentTimeMillis()
+                                val label = if (total > 0L) {
+                                    "Downloading… ${formatBytes(downloaded)} / ${formatBytes(total)}"
+                                } else {
+                                    "Downloading… ${formatBytes(downloaded)}"
+                                }
+                                onProgress(UpdateInstallState.Downloading(percent, downloaded, total, label))
+                            }
+                            DownloadManager.STATUS_SUCCESSFUL -> {
+                                completed = true
+                            }
+                            DownloadManager.STATUS_FAILED -> {
+                                val reason = if (reasonIdx >= 0) cursor.getInt(reasonIdx) else -1
+                                failedReason = "Download failed (${downloadErrorText(reason)})."
+                            }
+                        }
+                    }
+                    if (System.currentTimeMillis() - lastTick > 180_000L && !completed) {
+                        failedReason = "Download timed out."
+                    }
+                }
+
+                if (completed && validateApkFile(appContext, destFile) == null) {
+                    downloadManagerSucceeded = true
+                }
+            } catch (_: Exception) {
+                downloadManagerSucceeded = false
+            }
+
+            // Fallback: direct HTTP stream download (handles devices with disabled/restricted DownloadManager)
+            if (!downloadManagerSucceeded) {
+                if (destFile.exists()) destFile.delete()
+                onProgress(UpdateInstallState.Downloading(0, 0L, 0L, "Downloading directly from F-Droid…"))
+                var httpConn: HttpURLConnection? = null
+                try {
+                    val url = URL(info.apkUrl)
+                    httpConn = (url.openConnection() as HttpURLConnection).apply {
+                        requestMethod = "GET"
+                        instanceFollowRedirects = true
+                        connectTimeout = 15_000
+                        readTimeout = 30_000
+                        setRequestProperty("User-Agent", "CyclicAlarms-Android")
+                    }
+                    val respCode = httpConn.responseCode
+                    if (respCode !in 200..299) {
+                        return@withContext Result.failure(IllegalStateException("Server returned HTTP $respCode"))
+                    }
+                    val totalBytes = httpConn.contentLengthLong.coerceAtLeast(0L)
+                    var downloadedBytes = 0L
+                    var lastEmit = 0L
+                    httpConn.inputStream.use { input ->
+                        destFile.outputStream().use { output ->
+                            val buffer = ByteArray(16 * 1024)
+                            while (true) {
+                                val read = input.read(buffer)
+                                if (read <= 0) break
+                                output.write(buffer, 0, read)
+                                downloadedBytes += read
+                                val now = System.currentTimeMillis()
+                                if (now - lastEmit >= 200L) {
+                                    lastEmit = now
+                                    val pct = if (totalBytes > 0L) ((downloadedBytes * 100L) / totalBytes).toInt().coerceIn(0, 100) else -1
+                                    val lbl = if (totalBytes > 0L) {
+                                        "Downloading… ${formatBytes(downloadedBytes)} / ${formatBytes(totalBytes)}"
+                                    } else {
+                                        "Downloading… ${formatBytes(downloadedBytes)}"
+                                    }
+                                    onProgress(UpdateInstallState.Downloading(pct, downloadedBytes, totalBytes, lbl))
+                                }
+                            }
+                            output.flush()
+                        }
+                    }
+                } finally {
+                    httpConn?.disconnect()
+                }
             }
 
             val validation = validateApkFile(appContext, destFile)

@@ -47,8 +47,8 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
 
     val currentAppVersionName: String = try {
         val pkgInfo = application.packageManager.getPackageInfo(application.packageName, 0)
-        pkgInfo.versionName ?: "2.7"
-    } catch (_: Exception) { "2.7" }
+        pkgInfo.versionName ?: "2.8"
+    } catch (_: Exception) { "2.8" }
 
     private val _showWhatsNew = MutableStateFlow(
         currentAppVersionCode > 0L && prefs.getLong("last_seen_version_code", 0L) < currentAppVersionCode
