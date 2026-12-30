@@ -30,6 +30,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -117,6 +118,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     val alarms by viewModel.alarms.collectAsStateWithLifecycle()
     val logs   by viewModel.logs.collectAsStateWithLifecycle()
     val activeAlarm by com.example.service.RingingState.activeAlarm.collectAsState()
+    val activeSessions by com.example.service.RingingState.sessions.collectAsState()
 
     var showAddEdit   by remember { mutableStateOf(false) }
     var editTarget    by remember { mutableStateOf<Alarm?>(null) }
@@ -299,7 +301,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
         } ?: "No active alarms"
     }
 
-    if (activeAlarm != null) { RingingScreen(activeAlarm = activeAlarm!!, timeFormat = timeFormat); return }
+    if (activeSessions.isNotEmpty()) { RingingScreen(activeSessions = activeSessions, timeFormat = timeFormat); return }
 
     // ── FIRST LAUNCH SETUP DIALOG (Language & Theme Selection) ──
     // Displayed immediately on fresh install before any permission blocks
@@ -1856,6 +1858,16 @@ fun AlarmCard(
                     Box(modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(c.surfaceVariant).padding(horizontal = 6.dp, vertical = 2.dp)) {
                         Text("💤 ${alarm.snoozeMinutes}m", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = c.textSecondary.copy(alpha = alpha))
                     }
+                    if (alarm.wakeUpAssuranceEnabled) {
+                        val badgeEmoji = when (alarm.wakeUpChallengeType) {
+                            com.example.data.WakeUpSession.CHALLENGE_QR -> "📷 QR"
+                            com.example.data.WakeUpSession.CHALLENGE_STEPS -> "🚶 ${alarm.wakeUpStepsTarget}"
+                            else -> "🧮 ${alarm.wakeUpMathCount}"
+                        }
+                        Box(modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(BrandGreen.copy(alpha = 0.16f)).padding(horizontal = 6.dp, vertical = 2.dp)) {
+                            Text("🛡 $badgeEmoji", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = BrandGreen.copy(alpha = alpha))
+                        }
+                    }
                 }
                 if (isSelectionMode) {
                     Checkbox(checked = isSelected, onCheckedChange = { onSelectToggle() },
@@ -2485,6 +2497,17 @@ fun AlarmAddEditDialog(
     var reminderEnabled by remember { mutableStateOf(alarm?.reminderEnabled ?: false) }
     var reminderMinutes by remember { mutableIntStateOf((alarm?.reminderMinutes ?: 30).coerceAtLeast(1)) }
     var customReminder  by remember { mutableStateOf((alarm?.reminderMinutes ?: 30).coerceAtLeast(1).toString()) }
+
+    // Wake-Up Assurance Mode (v2.9.2) — optional per-alarm, disabled by default
+    var wakeUpAssuranceEnabled by remember { mutableStateOf(alarm?.wakeUpAssuranceEnabled ?: false) }
+    var wakeUpMaxSnoozes by remember { mutableIntStateOf((alarm?.wakeUpMaxSnoozes ?: 3).coerceIn(0, 10)) }
+    var wakeUpChallengeType by remember { mutableStateOf(alarm?.wakeUpChallengeType ?: com.example.data.WakeUpSession.CHALLENGE_QR) }
+    var wakeUpMathDifficulty by remember { mutableStateOf(alarm?.wakeUpMathDifficulty ?: com.example.data.WakeUpSession.DIFFICULTY_MEDIUM) }
+    var wakeUpMathCount by remember { mutableIntStateOf((alarm?.wakeUpMathCount ?: 3).coerceIn(1, 5)) }
+    var wakeUpStepsTarget by remember { mutableIntStateOf((alarm?.wakeUpStepsTarget ?: 25).coerceIn(10, 200)) }
+    var wakeUpQrCode by remember { mutableStateOf(alarm?.wakeUpQrCode ?: "") }
+    var showQrRegisterDialog by remember { mutableStateOf(false) }
+    var showQrTestMode by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
     val presets = listOf("High Pitch","Zen Bowl","Sunrise Chime","Digital Beeps","Morning Forest","Synth Wave Beat","Cyber Alert","Lofi Chord")
@@ -3187,6 +3210,316 @@ fun AlarmAddEditDialog(
                         }
                     }
 
+                    // WAKE-UP ASSURANCE MODE (v2.9.2)
+                    item {
+                        SectionCard(stringResource(R.string.wakeup_section_title)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        stringResource(R.string.wakeup_toggle_title),
+                                        color = c.textPrimary,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 13.sp
+                                    )
+                                    Text(
+                                        stringResource(R.string.wakeup_toggle_subtitle),
+                                        fontSize = 11.sp,
+                                        color = c.textSecondary
+                                    )
+                                }
+                                Switch(
+                                    checked = wakeUpAssuranceEnabled,
+                                    onCheckedChange = { wakeUpAssuranceEnabled = it }
+                                )
+                            }
+
+                            if (wakeUpAssuranceEnabled) {
+                                Spacer(Modifier.height(12.dp))
+                                Text(
+                                    stringResource(R.string.wakeup_max_snoozes_label),
+                                    color = c.textPrimary,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    if (wakeUpMaxSnoozes == 0) stringResource(R.string.wakeup_max_snoozes_zero_hint)
+                                    else stringResource(R.string.wakeup_max_snoozes_hint, wakeUpMaxSnoozes),
+                                    fontSize = 11.sp,
+                                    color = c.textSecondary
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    listOf(0, 1, 2, 3, 5).forEach { opt ->
+                                        val sel = opt == wakeUpMaxSnoozes
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(1f).height(34.dp)
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .background(if (sel) BrandBlue else c.surfaceVariant)
+                                                .border(BorderStroke(1.dp, if (sel) BrandBlue else c.outlineColor), RoundedCornerShape(8.dp))
+                                                .clickable { wakeUpMaxSnoozes = opt },
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                "$opt",
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.ExtraBold,
+                                                color = if (sel) Color(0xFF003166) else c.textSecondary
+                                            )
+                                        }
+                                    }
+                                }
+
+                                Spacer(Modifier.height(14.dp))
+                                Text(
+                                    stringResource(R.string.wakeup_challenge_type_label),
+                                    color = c.textPrimary,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp
+                                )
+                                Spacer(Modifier.height(8.dp))
+
+                                // QR Code option (Recommended • Strongest)
+                                val qrSelected = wakeUpChallengeType == com.example.data.WakeUpSession.CHALLENGE_QR
+                                Surface(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { wakeUpChallengeType = com.example.data.WakeUpSession.CHALLENGE_QR },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = if (qrSelected) BrandGreen.copy(alpha = 0.14f) else c.surfaceVariant,
+                                    border = BorderStroke(
+                                        width = if (qrSelected) 1.5.dp else 1.dp,
+                                        color = if (qrSelected) BrandGreen else c.outlineColor
+                                    )
+                                ) {
+                                    Column(modifier = Modifier.padding(12.dp)) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text(
+                                                "📷 ${stringResource(R.string.wakeup_type_qr)}",
+                                                color = c.textPrimary,
+                                                fontWeight = FontWeight.ExtraBold,
+                                                fontSize = 13.sp
+                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(6.dp))
+                                                    .background(BrandGreen.copy(alpha = 0.22f))
+                                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                            ) {
+                                                Text(
+                                                    stringResource(R.string.wakeup_badge_recommended),
+                                                    fontSize = 9.sp,
+                                                    fontWeight = FontWeight.Black,
+                                                    color = BrandGreen
+                                                )
+                                            }
+                                        }
+                                        Spacer(Modifier.height(3.dp))
+                                        Text(
+                                            stringResource(R.string.wakeup_type_qr_desc),
+                                            color = c.textSecondary,
+                                            fontSize = 11.sp
+                                        )
+                                        if (qrSelected) {
+                                            Spacer(Modifier.height(10.dp))
+                                            if (wakeUpQrCode.isNotBlank()) {
+                                                Text(
+                                                    "${stringResource(R.string.wakeup_qr_registered_status)}  (${com.example.util.WakeUpChallengeEngine.formatQrPreview(wakeUpQrCode)})",
+                                                    color = BrandGreen,
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontSize = 11.sp
+                                                )
+                                                Spacer(Modifier.height(8.dp))
+                                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                    OutlinedButton(
+                                                        onClick = { showQrTestMode = true; showQrRegisterDialog = true },
+                                                        modifier = Modifier.weight(1f),
+                                                        border = BorderStroke(1.dp, BrandGreen)
+                                                    ) {
+                                                        Text(stringResource(R.string.wakeup_qr_test_btn), fontSize = 11.sp, color = BrandGreen, fontWeight = FontWeight.Bold)
+                                                    }
+                                                    OutlinedButton(
+                                                        onClick = { showQrTestMode = false; showQrRegisterDialog = true },
+                                                        modifier = Modifier.weight(1f)
+                                                    ) {
+                                                        Text(stringResource(R.string.wakeup_qr_rescan_btn), fontSize = 11.sp)
+                                                    }
+                                                    TextButton(onClick = { wakeUpQrCode = "" }) {
+                                                        Text(stringResource(R.string.wakeup_qr_clear_btn), fontSize = 11.sp, color = BrandRed)
+                                                    }
+                                                }
+                                            } else {
+                                                Text(
+                                                    stringResource(R.string.wakeup_qr_not_registered_warning),
+                                                    color = BrandOrange,
+                                                    fontSize = 11.sp
+                                                )
+                                                Spacer(Modifier.height(8.dp))
+                                                Button(
+                                                    onClick = { showQrTestMode = false; showQrRegisterDialog = true },
+                                                    colors = ButtonDefaults.buttonColors(containerColor = BrandGreen, contentColor = Color(0xFF003314)),
+                                                    modifier = Modifier.fillMaxWidth()
+                                                ) {
+                                                    Text(stringResource(R.string.wakeup_qr_register_btn), fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Spacer(Modifier.height(8.dp))
+
+                                // Math Problem option
+                                val mathSelected = wakeUpChallengeType == com.example.data.WakeUpSession.CHALLENGE_MATH
+                                Surface(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { wakeUpChallengeType = com.example.data.WakeUpSession.CHALLENGE_MATH },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = if (mathSelected) BrandBlue.copy(alpha = 0.14f) else c.surfaceVariant,
+                                    border = BorderStroke(
+                                        width = if (mathSelected) 1.5.dp else 1.dp,
+                                        color = if (mathSelected) BrandBlue else c.outlineColor
+                                    )
+                                ) {
+                                    Column(modifier = Modifier.padding(12.dp)) {
+                                        Text(
+                                            "🧮 ${stringResource(R.string.wakeup_type_math)}",
+                                            color = c.textPrimary,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            fontSize = 13.sp
+                                        )
+                                        Spacer(Modifier.height(2.dp))
+                                        Text(
+                                            stringResource(R.string.wakeup_type_math_desc),
+                                            color = c.textSecondary,
+                                            fontSize = 11.sp
+                                        )
+                                        if (mathSelected) {
+                                            Spacer(Modifier.height(10.dp))
+                                            Text(stringResource(R.string.wakeup_math_difficulty_label), color = c.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            Spacer(Modifier.height(6.dp))
+                                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                listOf(
+                                                    com.example.data.WakeUpSession.DIFFICULTY_EASY to R.string.wakeup_diff_easy,
+                                                    com.example.data.WakeUpSession.DIFFICULTY_MEDIUM to R.string.wakeup_diff_medium,
+                                                    com.example.data.WakeUpSession.DIFFICULTY_HARD to R.string.wakeup_diff_hard
+                                                ).forEach { (diffKey, labelRes) ->
+                                                    val sel = wakeUpMathDifficulty == diffKey
+                                                    Box(
+                                                        modifier = Modifier
+                                                            .weight(1f).height(32.dp)
+                                                            .clip(RoundedCornerShape(8.dp))
+                                                            .background(if (sel) BrandBlue else c.surfaceColor)
+                                                            .border(BorderStroke(1.dp, if (sel) BrandBlue else c.outlineColor), RoundedCornerShape(8.dp))
+                                                            .clickable { wakeUpMathDifficulty = diffKey },
+                                                        contentAlignment = Alignment.Center
+                                                    ) {
+                                                        Text(stringResource(labelRes), fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                                                            color = if (sel) Color(0xFF003166) else c.textSecondary)
+                                                    }
+                                                }
+                                            }
+                                            Spacer(Modifier.height(10.dp))
+                                            Text(stringResource(R.string.wakeup_math_count_label), color = c.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            Spacer(Modifier.height(6.dp))
+                                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                listOf(1, 2, 3, 4, 5).forEach { cnt ->
+                                                    val sel = wakeUpMathCount == cnt
+                                                    Box(
+                                                        modifier = Modifier
+                                                            .weight(1f).height(32.dp)
+                                                            .clip(RoundedCornerShape(8.dp))
+                                                            .background(if (sel) BrandBlue else c.surfaceColor)
+                                                            .border(BorderStroke(1.dp, if (sel) BrandBlue else c.outlineColor), RoundedCornerShape(8.dp))
+                                                            .clickable { wakeUpMathCount = cnt },
+                                                        contentAlignment = Alignment.Center
+                                                    ) {
+                                                        Text("$cnt", fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                                            color = if (sel) Color(0xFF003166) else c.textSecondary)
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Spacer(Modifier.height(8.dp))
+
+                                // Steps option
+                                val stepsSelected = wakeUpChallengeType == com.example.data.WakeUpSession.CHALLENGE_STEPS
+                                Surface(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { wakeUpChallengeType = com.example.data.WakeUpSession.CHALLENGE_STEPS },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = if (stepsSelected) BrandOrange.copy(alpha = 0.14f) else c.surfaceVariant,
+                                    border = BorderStroke(
+                                        width = if (stepsSelected) 1.5.dp else 1.dp,
+                                        color = if (stepsSelected) BrandOrange else c.outlineColor
+                                    )
+                                ) {
+                                    Column(modifier = Modifier.padding(12.dp)) {
+                                        Text(
+                                            "🚶 ${stringResource(R.string.wakeup_type_steps)}",
+                                            color = c.textPrimary,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            fontSize = 13.sp
+                                        )
+                                        Spacer(Modifier.height(2.dp))
+                                        Text(
+                                            stringResource(R.string.wakeup_type_steps_desc),
+                                            color = c.textSecondary,
+                                            fontSize = 11.sp
+                                        )
+                                        if (stepsSelected) {
+                                            Spacer(Modifier.height(10.dp))
+                                            Text(stringResource(R.string.wakeup_steps_target_label), color = c.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            Spacer(Modifier.height(6.dp))
+                                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                listOf(15, 25, 40, 60, 100).forEach { target ->
+                                                    val sel = wakeUpStepsTarget == target
+                                                    Box(
+                                                        modifier = Modifier
+                                                            .weight(1f).height(32.dp)
+                                                            .clip(RoundedCornerShape(8.dp))
+                                                            .background(if (sel) BrandOrange else c.surfaceColor)
+                                                            .border(BorderStroke(1.dp, if (sel) BrandOrange else c.outlineColor), RoundedCornerShape(8.dp))
+                                                            .clickable { wakeUpStepsTarget = target },
+                                                        contentAlignment = Alignment.Center
+                                                    ) {
+                                                        Text("$target", fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                                                            color = if (sel) Color(0xFF3A1D00) else c.textSecondary)
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if (showQrRegisterDialog) {
+                            QrCodeRegisterDialog(
+                                existingQrCode = wakeUpQrCode,
+                                isTestMode = showQrTestMode,
+                                onDismiss = { showQrRegisterDialog = false },
+                                onQrRegistered = { scanned ->
+                                    wakeUpQrCode = scanned
+                                }
+                            )
+                        }
+                    }
+
                     // SOUND
                     item {
                         SectionCard(stringResource(R.string.alarm_sound_section)) {
@@ -3355,7 +3688,14 @@ fun AlarmAddEditDialog(
                         groupId = if (isDuplicate) null else alarm?.groupId,
                         reminderEnabled = reminderEnabled,
                         reminderMinutes = reminderMinutes.coerceIn(1, 240),
-                        skippedDates = if (isDuplicate) "" else (alarm?.skippedDates ?: "")
+                        skippedDates = if (isDuplicate) "" else (alarm?.skippedDates ?: ""),
+                        wakeUpAssuranceEnabled = wakeUpAssuranceEnabled,
+                        wakeUpMaxSnoozes = wakeUpMaxSnoozes.coerceIn(0, 10),
+                        wakeUpChallengeType = wakeUpChallengeType,
+                        wakeUpMathDifficulty = wakeUpMathDifficulty,
+                        wakeUpMathCount = wakeUpMathCount.coerceIn(1, 5),
+                        wakeUpStepsTarget = wakeUpStepsTarget.coerceIn(10, 200),
+                        wakeUpQrCode = wakeUpQrCode
                     )
                 }
 
@@ -5968,8 +6308,21 @@ private fun ExpandableReleaseNoteCard(
 //  RINGING SCREEN
 // ════════════════════════════════════════════════════════
 @Composable
-fun RingingScreen(activeAlarm: com.example.service.RingingState.ActiveAlarm, timeFormat: String = "12H") {
+fun RingingScreen(
+    activeSessions: List<com.example.service.RingingState.ActiveAlarm>,
+    timeFormat: String = "12H"
+) {
     val context = LocalContext.current
+    var selectedSessionId by remember { mutableStateOf(activeSessions.firstOrNull()?.sessionId ?: "") }
+    val activeAlarm = activeSessions.firstOrNull { it.sessionId == selectedSessionId }
+        ?: activeSessions.first()
+
+    LaunchedEffect(activeSessions.map { it.sessionId }) {
+        if (activeSessions.none { it.sessionId == selectedSessionId }) {
+            selectedSessionId = activeSessions.firstOrNull()?.sessionId ?: ""
+        }
+    }
+
     var ticks by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) { while (true) { delay(800); ticks++ } }
 
@@ -5980,6 +6333,10 @@ fun RingingScreen(activeAlarm: com.example.service.RingingState.ActiveAlarm, tim
             delay(1000L)
         }
     }
+
+    var userOpenedChallenge by remember(activeAlarm.sessionId) { mutableStateOf(false) }
+    val showChallenge = activeAlarm.wakeUpAssuranceEnabled &&
+        (activeAlarm.isChallengeRequired || activeAlarm.isChallengeActive || userOpenedChallenge)
 
     val is24H = timeFormat == "24H"
     val currentTimeStr = remember(currentTimeMillis, is24H) {
@@ -6004,13 +6361,22 @@ fun RingingScreen(activeAlarm: com.example.service.RingingState.ActiveAlarm, tim
         } else ""
     }
 
-    val accentColor = if (activeAlarm.isSnoozed) BrandPurple else BrandBlue
+    val accentColor = when {
+        showChallenge -> BrandGreen
+        activeAlarm.isSnoozed -> BrandPurple
+        else -> BrandBlue
+    }
 
     val pulse by animateFloatAsState(
         targetValue = if (ticks % 2 == 0) 1.1f else 0.92f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
         label = "pulse"
     )
+
+    // Keep user on challenge screen when Wake-Up Assurance requires it
+    BackHandler(enabled = activeAlarm.wakeUpAssuranceEnabled) {
+        // Intentionally block accidental back-dismiss while Wake-Up Assurance alarm is active
+    }
 
     Box(
         modifier = Modifier
@@ -6022,223 +6388,320 @@ fun RingingScreen(activeAlarm: com.example.service.RingingState.ActiveAlarm, tim
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxHeight().padding(vertical = 36.dp)
+            modifier = Modifier.fillMaxHeight().padding(vertical = 28.dp)
         ) {
-
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = if (activeAlarm.isSnoozed) {
-                        stringResource(R.string.snoozed_alarm_ringing_title)
-                    } else {
-                        stringResource(R.string.alarm_ringing_title)
-                    },
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = accentColor,
-                    letterSpacing = 2.sp
-                )
-                Spacer(Modifier.height(20.dp))
-                Box(
-                    modifier = Modifier
-                        .size(140.dp)
-                        .graphicsLayer(scaleX = pulse, scaleY = pulse)
-                        .background(accentColor.copy(alpha = 0.15f), CircleShape)
-                        .border(BorderStroke(2.dp, accentColor.copy(alpha = 0.35f)), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = if (activeAlarm.isSnoozed) Icons.Default.Refresh else Icons.Default.Notifications,
-                        contentDescription = null,
-                        tint = accentColor,
-                        modifier = Modifier.size(70.dp)
-                    )
-                }
-            }
-
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    stringResource(R.string.current_time_label).uppercase(),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = accentColor,
-                    letterSpacing = 1.5.sp
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    currentTimeStr,
-                    fontSize = 54.sp,
-                    fontWeight = FontWeight.Black,
-                    color = TextPrimary,
-                    fontFamily = FontFamily.Monospace
-                )
-                Text(
-                    currentDateStr,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = TextSecondary
-                )
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    activeAlarm.label.ifEmpty { stringResource(R.string.ringing_default_label) },
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextPrimary,
-                    textAlign = TextAlign.Center
-                )
-
-                Spacer(Modifier.height(10.dp))
-
-                if (activeAlarm.isSnoozed && snoozedAtStr.isNotEmpty()) {
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = BrandPurple.copy(alpha = 0.18f),
-                        border = BorderStroke(1.dp, BrandPurple.copy(alpha = 0.45f)),
-                        modifier = Modifier.padding(horizontal = 8.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                Icons.Default.Refresh,
-                                contentDescription = null,
-                                tint = BrandPurple,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Column {
-                                Text(
-                                    text = stringResource(R.string.ringing_snoozed_info, snoozedAtStr),
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = TextPrimary
-                                )
-                                Text(
-                                    text = if (activeAlarm.snoozedDurationMinutes > 0) {
-                                        stringResource(R.string.ringing_snoozed_subinfo, activeAlarm.snoozedDurationMinutes, originalTimeStr)
-                                    } else {
-                                        stringResource(R.string.ringing_original_time, originalTimeStr)
-                                    },
-                                    fontSize = 11.sp,
-                                    color = TextSecondary
-                                )
-                            }
-                        }
-                    }
-                } else {
-                    Text(
-                        stringResource(R.string.ringing_original_time, originalTimeStr),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = TextSecondary
-                    )
-                }
-            }
-
-            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                var selectedSnoozeMins by remember(activeAlarm.snoozeMinutes) {
-                    mutableIntStateOf(activeAlarm.snoozeMinutes.coerceIn(1, 180))
-                }
-
-                // Stepper Row for Snooze Duration
+            // Concurrent overlapping alarms switcher
+            if (activeSessions.size > 1) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
                 ) {
-                    Text(
-                        stringResource(R.string.ringing_snooze_duration),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = TextSecondary
-                    )
-
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(
-                            onClick = {
-                                if (selectedSnoozeMins > 1) {
-                                    val step = if (selectedSnoozeMins <= 5) 1 else 5
-                                    selectedSnoozeMins = (selectedSnoozeMins - step).coerceAtLeast(1)
-                                }
-                            },
-                            modifier = Modifier
-                                .size(38.dp)
-                                .background(accentColor.copy(alpha = 0.2f), CircleShape)
+                    activeSessions.forEachIndexed { idx, s ->
+                        val sel = s.sessionId == activeAlarm.sessionId
+                        val chipLabel = s.label.ifEmpty { "Alarm ${idx + 1}" }
+                        Surface(
+                            shape = RoundedCornerShape(20.dp),
+                            color = if (sel) accentColor else Color.White.copy(alpha = 0.12f),
+                            modifier = Modifier.clickable { selectedSessionId = s.sessionId }
                         ) {
-                            Icon(Icons.Default.Remove, contentDescription = "Decrease Snooze", tint = accentColor, modifier = Modifier.size(20.dp))
-                        }
-
-                        Spacer(Modifier.width(12.dp))
-
-                        Text(
-                            "${selectedSnoozeMins}m",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Black,
-                            color = TextPrimary,
-                            fontFamily = FontFamily.Monospace
-                        )
-
-                        Spacer(Modifier.width(12.dp))
-
-                        IconButton(
-                            onClick = {
-                                val step = if (selectedSnoozeMins < 5) 1 else 5
-                                selectedSnoozeMins = (selectedSnoozeMins + step).coerceAtMost(180)
-                            },
-                            modifier = Modifier
-                                .size(38.dp)
-                                .background(accentColor.copy(alpha = 0.2f), CircleShape)
-                        ) {
-                            Icon(Icons.Default.Add, contentDescription = "Increase Snooze", tint = accentColor, modifier = Modifier.size(20.dp))
+                            Text(
+                                text = "${idx + 1}/${activeSessions.size} $chipLabel",
+                                color = if (sel) Color(0xFF002030) else Color.White,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
                         }
                     }
                 }
+            }
 
-                Button(
-                    onClick = {
-                        com.example.service.AlarmService.snoozeAlarm(
-                            context = context,
-                            alarmId = activeAlarm.alarmId,
-                            label = activeAlarm.label,
-                            hour = activeAlarm.hour,
-                            minute = activeAlarm.minute,
-                            sound = activeAlarm.soundPreset,
-                            vibrate = activeAlarm.vibrate,
-                            volume = activeAlarm.volume,
-                            snoozeMinutes = selectedSnoozeMins,
-                            customTrackUri = activeAlarm.customTrackUri
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth().height(60.dp).testTag("snooze_active_button"),
-                    colors = ButtonDefaults.buttonColors(containerColor = accentColor, contentColor = Color(0xFF003166)),
-                    shape = RoundedCornerShape(30.dp)
-                ) {
-                    Icon(Icons.Default.Refresh, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.ringing_btn_snooze) + " (${selectedSnoozeMins}m)", fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+            if (showChallenge) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        currentTimeStr,
+                        fontSize = 36.sp,
+                        fontWeight = FontWeight.Black,
+                        color = TextPrimary,
+                        fontFamily = FontFamily.Monospace
+                    )
+                    Text(
+                        activeAlarm.label.ifEmpty { stringResource(R.string.ringing_default_label) },
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextSecondary,
+                        textAlign = TextAlign.Center
+                    )
                 }
 
-                OutlinedButton(
-                    onClick = {
-                        com.example.service.AlarmService.dismissAlarm(
-                            context,
-                            activeAlarm.alarmId,
-                            activeAlarm.label,
-                            activeAlarm.hour,
-                            activeAlarm.minute
-                        )
+                WakeUpChallengeContent(
+                    session = activeAlarm,
+                    onCompleted = {
+                        com.example.service.AlarmService.completeChallenge(context, activeAlarm)
                     },
-                    modifier = Modifier.fillMaxWidth().height(60.dp).testTag("dismiss_active_button"),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = TextPrimary),
-                    border = BorderStroke(2.dp, OutlineColor),
-                    shape = RoundedCornerShape(30.dp)
-                ) {
-                    Icon(Icons.Default.Close, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.ringing_btn_dismiss), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                    onCancelToRinging = if (activeAlarm.canSnooze) {
+                        { userOpenedChallenge = false }
+                    } else null
+                )
+
+                Spacer(Modifier.height(4.dp))
+            } else {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = if (activeAlarm.isSnoozed) {
+                            stringResource(R.string.snoozed_alarm_ringing_title)
+                        } else {
+                            stringResource(R.string.alarm_ringing_title)
+                        },
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = accentColor,
+                        letterSpacing = 2.sp
+                    )
+                    if (activeAlarm.wakeUpAssuranceEnabled) {
+                        Spacer(Modifier.height(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = (if (activeAlarm.canSnooze) BrandGreen else BrandOrange).copy(alpha = 0.18f),
+                            border = BorderStroke(1.dp, (if (activeAlarm.canSnooze) BrandGreen else BrandOrange).copy(alpha = 0.55f))
+                        ) {
+                            Text(
+                                text = if (activeAlarm.canSnooze) {
+                                    "🛡 ${stringResource(R.string.wakeup_snoozes_left_badge, activeAlarm.snoozesRemaining)}"
+                                } else {
+                                    "🛡 ${stringResource(R.string.wakeup_challenge_required_badge)}"
+                                },
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (activeAlarm.canSnooze) BrandGreen else BrandOrange,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(20.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(140.dp)
+                            .graphicsLayer(scaleX = pulse, scaleY = pulse)
+                            .background(accentColor.copy(alpha = 0.15f), CircleShape)
+                            .border(BorderStroke(2.dp, accentColor.copy(alpha = 0.35f)), CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = if (activeAlarm.isSnoozed) Icons.Default.Refresh else Icons.Default.Notifications,
+                            contentDescription = null,
+                            tint = accentColor,
+                            modifier = Modifier.size(70.dp)
+                        )
+                    }
+                }
+
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        stringResource(R.string.current_time_label).uppercase(),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = accentColor,
+                        letterSpacing = 1.5.sp
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        currentTimeStr,
+                        fontSize = 54.sp,
+                        fontWeight = FontWeight.Black,
+                        color = TextPrimary,
+                        fontFamily = FontFamily.Monospace
+                    )
+                    Text(
+                        currentDateStr,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = TextSecondary
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        activeAlarm.label.ifEmpty { stringResource(R.string.ringing_default_label) },
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(Modifier.height(10.dp))
+
+                    if (activeAlarm.isSnoozed && snoozedAtStr.isNotEmpty()) {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = BrandPurple.copy(alpha = 0.18f),
+                            border = BorderStroke(1.dp, BrandPurple.copy(alpha = 0.45f)),
+                            modifier = Modifier.padding(horizontal = 8.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    Icons.Default.Refresh,
+                                    contentDescription = null,
+                                    tint = BrandPurple,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.ringing_snoozed_info, snoozedAtStr),
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextPrimary
+                                    )
+                                    Text(
+                                        text = if (activeAlarm.snoozedDurationMinutes > 0) {
+                                            stringResource(R.string.ringing_snoozed_subinfo, activeAlarm.snoozedDurationMinutes, originalTimeStr)
+                                        } else {
+                                            stringResource(R.string.ringing_original_time, originalTimeStr)
+                                        },
+                                        fontSize = 11.sp,
+                                        color = TextSecondary
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        Text(
+                            stringResource(R.string.ringing_original_time, originalTimeStr),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = TextSecondary
+                        )
+                    }
+                }
+
+                Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    var selectedSnoozeMins by remember(activeAlarm.sessionId, activeAlarm.snoozeMinutes) {
+                        mutableIntStateOf(activeAlarm.snoozeMinutes.coerceIn(1, 180))
+                    }
+
+                    // Stepper Row only when Wake-Up Assurance is disabled (assurance locks to configured interval)
+                    if (!activeAlarm.wakeUpAssuranceEnabled) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(20.dp))
+                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                stringResource(R.string.ringing_snooze_duration),
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = TextSecondary
+                            )
+
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                IconButton(
+                                    onClick = {
+                                        if (selectedSnoozeMins > 1) {
+                                            val step = if (selectedSnoozeMins <= 5) 1 else 5
+                                            selectedSnoozeMins = (selectedSnoozeMins - step).coerceAtLeast(1)
+                                        }
+                                    },
+                                    modifier = Modifier
+                                        .size(38.dp)
+                                        .background(accentColor.copy(alpha = 0.2f), CircleShape)
+                                ) {
+                                    Icon(Icons.Default.Remove, contentDescription = "Decrease Snooze", tint = accentColor, modifier = Modifier.size(20.dp))
+                                }
+
+                                Spacer(Modifier.width(12.dp))
+
+                                Text(
+                                    "${selectedSnoozeMins}m",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Black,
+                                    color = TextPrimary,
+                                    fontFamily = FontFamily.Monospace
+                                )
+
+                                Spacer(Modifier.width(12.dp))
+
+                                IconButton(
+                                    onClick = {
+                                        val step = if (selectedSnoozeMins < 5) 1 else 5
+                                        selectedSnoozeMins = (selectedSnoozeMins + step).coerceAtMost(180)
+                                    },
+                                    modifier = Modifier
+                                        .size(38.dp)
+                                        .background(accentColor.copy(alpha = 0.2f), CircleShape)
+                                ) {
+                                    Icon(Icons.Default.Add, contentDescription = "Increase Snooze", tint = accentColor, modifier = Modifier.size(20.dp))
+                                }
+                            }
+                        }
+                    }
+
+                    if (activeAlarm.canSnooze) {
+                        Button(
+                            onClick = {
+                                com.example.service.AlarmService.snoozeAlarm(
+                                    context = context,
+                                    alarmId = activeAlarm.alarmId,
+                                    label = activeAlarm.label,
+                                    hour = activeAlarm.hour,
+                                    minute = activeAlarm.minute,
+                                    sound = activeAlarm.soundPreset,
+                                    vibrate = activeAlarm.vibrate,
+                                    volume = activeAlarm.volume,
+                                    snoozeMinutes = selectedSnoozeMins,
+                                    customTrackUri = activeAlarm.customTrackUri,
+                                    sessionId = activeAlarm.sessionId
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth().height(60.dp).testTag("snooze_active_button"),
+                            colors = ButtonDefaults.buttonColors(containerColor = accentColor, contentColor = Color(0xFF003166)),
+                            shape = RoundedCornerShape(30.dp)
+                        ) {
+                            Icon(Icons.Default.Refresh, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.ringing_btn_snooze) + " (${selectedSnoozeMins}m)", fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                        }
+                    }
+
+                    if (activeAlarm.wakeUpAssuranceEnabled) {
+                        Button(
+                            onClick = { userOpenedChallenge = true },
+                            modifier = Modifier.fillMaxWidth().height(60.dp).testTag("wakeup_challenge_button"),
+                            colors = ButtonDefaults.buttonColors(containerColor = BrandGreen, contentColor = Color(0xFF003314)),
+                            shape = RoundedCornerShape(30.dp)
+                        ) {
+                            Icon(Icons.Default.Check, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.wakeup_challenge_now_btn), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                        }
+                    } else {
+                        OutlinedButton(
+                            onClick = {
+                                com.example.service.AlarmService.dismissAlarm(
+                                    context = context,
+                                    alarmId = activeAlarm.alarmId,
+                                    label = activeAlarm.label,
+                                    hour = activeAlarm.hour,
+                                    minute = activeAlarm.minute,
+                                    sessionId = activeAlarm.sessionId
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth().height(60.dp).testTag("dismiss_active_button"),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = TextPrimary),
+                            border = BorderStroke(2.dp, OutlineColor),
+                            shape = RoundedCornerShape(30.dp)
+                        ) {
+                            Icon(Icons.Default.Close, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.ringing_btn_dismiss), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                        }
+                    }
                 }
             }
         }

@@ -31,6 +31,14 @@ class AlarmScheduler(private val context: Context) {
             putExtra("ALARM_VIBRATE", alarm.vibrate)
             putExtra("ALARM_VOLUME", alarm.volume)
             putExtra("ALARM_SNOOZE_MINUTES", alarm.snoozeMinutes)
+            putExtra("ALARM_TRIGGER_TIME", triggerTime)
+            putExtra("WAKEUP_ENABLED", alarm.wakeUpAssuranceEnabled)
+            putExtra("WAKEUP_MAX_SNOOZES", alarm.wakeUpMaxSnoozes)
+            putExtra("WAKEUP_CHALLENGE_TYPE", alarm.wakeUpChallengeType)
+            putExtra("WAKEUP_MATH_DIFFICULTY", alarm.wakeUpMathDifficulty)
+            putExtra("WAKEUP_MATH_COUNT", alarm.wakeUpMathCount)
+            putExtra("WAKEUP_STEPS_TARGET", alarm.wakeUpStepsTarget)
+            putExtra("WAKEUP_QR_CODE", alarm.wakeUpQrCode)
         }
 
         // Use a unique requestCode for each alarm
@@ -148,6 +156,90 @@ class AlarmScheduler(private val context: Context) {
 
     companion object {
         private const val REMINDER_REQUEST_CODE_OFFSET = 100_000
+        const val ACTION_SESSION_RING = "ACTION_SESSION_RING"
+        private const val SESSION_REQ_BASE = 300_000
+        private const val SESSION_REQ_MAX = 900_000
+
+        /**
+         * Allocates a unique, persisted PendingIntent requestCode for a wake-up session
+         * so concurrent/overlapping sessions never overwrite each other's alarms.
+         */
+        @Synchronized
+        fun allocateSessionRequestCode(context: Context): Int {
+            val prefs = context.applicationContext.getSharedPreferences("alarm_settings", Context.MODE_PRIVATE)
+            val current = prefs.getInt("session_req_seq", SESSION_REQ_BASE)
+            val next = if (current >= SESSION_REQ_MAX) SESSION_REQ_BASE else current + 1
+            prefs.edit().putInt("session_req_seq", next).apply()
+            return current
+        }
+
+        /**
+         * Schedules the next snooze re-ring within the originating [WakeUpSession].
+         * Does NOT touch or create any row in the `alarms` table.
+         */
+        fun scheduleSessionSnooze(context: Context, session: WakeUpSession) {
+            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val intent = Intent(context, AlarmReceiver::class.java).apply {
+                action = ACTION_SESSION_RING
+                putExtra("SESSION_ID", session.sessionId)
+                putExtra("SESSION_REQUEST_CODE", session.requestCode)
+                putExtra("ALARM_ID", session.alarmId)
+                putExtra("ALARM_LABEL", session.label)
+                putExtra("ALARM_HOUR", session.hour)
+                putExtra("ALARM_MINUTE", session.minute)
+                putExtra("ALARM_SOUND", session.soundPreset)
+                putExtra("ALARM_CUSTOM_URI", session.customTrackUri)
+                putExtra("ALARM_VIBRATE", session.vibrate)
+                putExtra("ALARM_VOLUME", session.volume)
+                putExtra("ALARM_SNOOZE_MINUTES", session.snoozeIntervalMinutes)
+                putExtra("ALARM_TRIGGER_TIME", session.originalTriggerTime)
+                putExtra("ALARM_IS_SNOOZED", true)
+                putExtra("ALARM_SNOOZED_AT", session.snoozedAt)
+                putExtra("ALARM_SNOOZED_DURATION", session.snoozeIntervalMinutes)
+                putExtra("WAKEUP_ENABLED", session.wakeUpAssuranceEnabled)
+                putExtra("WAKEUP_MAX_SNOOZES", session.wakeUpMaxSnoozes)
+                putExtra("WAKEUP_SNOOZE_USED", session.snoozeUsed)
+                putExtra("WAKEUP_CHALLENGE_TYPE", session.wakeUpChallengeType)
+                putExtra("WAKEUP_MATH_DIFFICULTY", session.wakeUpMathDifficulty)
+                putExtra("WAKEUP_MATH_COUNT", session.wakeUpMathCount)
+                putExtra("WAKEUP_STEPS_TARGET", session.wakeUpStepsTarget)
+                putExtra("WAKEUP_QR_CODE", session.wakeUpQrCode)
+            }
+            val pendingIntent = PendingIntent.getBroadcast(
+                context,
+                session.requestCode,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
+                    alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, session.nextRingAt, pendingIntent)
+                } else {
+                    alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, session.nextRingAt, pendingIntent)
+                }
+            } catch (e: SecurityException) {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, session.nextRingAt, pendingIntent)
+            }
+            Log.d("AlarmScheduler", "Session snooze scheduled: ${session.sessionId} (req=${session.requestCode}) at ${session.nextRingAt}")
+        }
+
+        fun cancelSessionSnooze(context: Context, requestCode: Int) {
+            if (requestCode <= 0) return
+            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val intent = Intent(context, AlarmReceiver::class.java).apply {
+                action = ACTION_SESSION_RING
+            }
+            val pendingIntent = PendingIntent.getBroadcast(
+                context,
+                requestCode,
+                intent,
+                PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+            )
+            if (pendingIntent != null) {
+                alarmManager.cancel(pendingIntent)
+                pendingIntent.cancel()
+            }
+        }
 
         /**
          * Returns a timezone-local calendar date key in "yyyy-MM-dd" format.

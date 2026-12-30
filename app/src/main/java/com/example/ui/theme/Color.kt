@@ -12,6 +12,9 @@ val BrandCyan          = Color(0xFF79C0FF)
 val DeleteRed          = Color(0xFFFF4444)
 val SuccessGreen       = Color(0xFF3FB950)
 val WarningAmber       = Color(0xFFD29922)
+val BrandGreen         = SuccessGreen
+val BrandOrange        = WarningAmber
+val BrandRed           = DeleteRed
 
 // ── Dark palette ──
 val AppBackground      = Color(0xFF0D1117)

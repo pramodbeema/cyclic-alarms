@@ -34,6 +34,13 @@ object AlarmExportImport {
                 put("reminderEnabled", alarm.reminderEnabled)
                 put("reminderMinutes", alarm.reminderMinutes)
                 put("skippedDates", alarm.skippedDates)
+                put("wakeUpAssuranceEnabled", alarm.wakeUpAssuranceEnabled)
+                put("wakeUpMaxSnoozes", alarm.wakeUpMaxSnoozes)
+                put("wakeUpChallengeType", alarm.wakeUpChallengeType)
+                put("wakeUpMathDifficulty", alarm.wakeUpMathDifficulty)
+                put("wakeUpMathCount", alarm.wakeUpMathCount)
+                put("wakeUpStepsTarget", alarm.wakeUpStepsTarget)
+                put("wakeUpQrCode", alarm.wakeUpQrCode)
             }
             arr.put(obj)
         }
@@ -72,7 +79,14 @@ object AlarmExportImport {
                     groupId = null,
                     reminderEnabled = obj.optBoolean("reminderEnabled", false),
                     reminderMinutes = obj.optInt("reminderMinutes", 30).coerceAtLeast(1),
-                    skippedDates = obj.optString("skippedDates", "")
+                    skippedDates = obj.optString("skippedDates", ""),
+                    wakeUpAssuranceEnabled = obj.optBoolean("wakeUpAssuranceEnabled", false),
+                    wakeUpMaxSnoozes = obj.optInt("wakeUpMaxSnoozes", 3).coerceIn(0, 10),
+                    wakeUpChallengeType = obj.optString("wakeUpChallengeType", "QR"),
+                    wakeUpMathDifficulty = obj.optString("wakeUpMathDifficulty", "MEDIUM"),
+                    wakeUpMathCount = obj.optInt("wakeUpMathCount", 3).coerceIn(1, 5),
+                    wakeUpStepsTarget = obj.optInt("wakeUpStepsTarget", 25).coerceIn(10, 200),
+                    wakeUpQrCode = obj.optString("wakeUpQrCode", "")
                 )
             )
         }

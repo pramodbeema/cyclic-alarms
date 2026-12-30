@@ -21,20 +21,33 @@ object ReleaseNotes {
         return try {
             val pkg = context.packageManager.getPackageInfo(context.packageName, 0)
             AppVersionInfo(
-                versionName = pkg.versionName ?: "2.9.1",
+                versionName = pkg.versionName ?: "2.9.2",
                 versionCode = PackageInfoCompat.getLongVersionCode(pkg)
             )
         } catch (_: Exception) {
-            AppVersionInfo(versionName = "2.9.1", versionCode = 2026123002L)
+            AppVersionInfo(versionName = "2.9.2", versionCode = 2026123003L)
         }
     }
 
     val all: List<ReleaseNoteEntry> = listOf(
         ReleaseNoteEntry(
+            versionName = "2.9.2",
+            versionCode = 2026123003L,
+            title = "v2.9.2",
+            badge = "Latest",
+            items = listOf(
+                "🛡️" to "Wake-Up Assurance Mode — optional per-alarm mode (off by default) that ensures you wake up completely before completing an alarm",
+                "💤" to "Configurable Snooze Cap & Interval — set max snoozes (0–10) and snooze interval per alarm; snoozes stay inside the original alarm session",
+                "📷" to "QR Code Scan Challenge (Recommended & Strongest) — offline CameraX + ZXing QR scanner to register a code placed in another room",
+                "🧮" to "Math & Steps Challenges — solve configurable arithmetic problems (Easy/Medium/Hard) or walk a target number of steps (with accelerometer fallback)",
+                "🔀" to "Independent Concurrent Alarm Sessions — overlapping alarms ring and persist independently across device restarts without interfering with each other"
+            )
+        ),
+        ReleaseNoteEntry(
             versionName = "2.9.1",
             versionCode = 2026123002L,
             title = "v2.9.1",
-            badge = "Latest",
+            badge = "v2.9.1",
             items = listOf(
                 "🎚️" to "World Clock Time Converter Slider — slide across -12h to +12h in 15-minute steps to compare shifted times, dates, and time differences across Home and all selected countries simultaneously (inspired by Samsung Clock)",
                 "🔄" to "Live Preview Mode & Quick Reset — displays a clear PREVIEW offset badge while scrubbing, hides seconds for clean readability, and resets to live ticking time with one tap"

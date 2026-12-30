@@ -36,10 +36,12 @@ class AlarmReceiver : BroadcastReceiver() {
                 return
             }
         }
-        Log.d("AlarmReceiver", "Alarm received: ID = $alarmId")
+        Log.d("AlarmReceiver", "Alarm received: action=${intent.action}, ID=$alarmId, session=${intent.getStringExtra("SESSION_ID")}")
 
         val serviceIntent = Intent(context, AlarmService::class.java).apply {
             action = "START_ALARM"
+            putExtra("SESSION_ID", intent.getStringExtra("SESSION_ID") ?: "")
+            putExtra("SESSION_REQUEST_CODE", intent.getIntExtra("SESSION_REQUEST_CODE", 0))
             putExtra("ALARM_ID", alarmId)
             putExtra("ALARM_LABEL", intent.getStringExtra("ALARM_LABEL") ?: "Alarm")
             putExtra("ALARM_HOUR", intent.getIntExtra("ALARM_HOUR", 0))
@@ -49,9 +51,18 @@ class AlarmReceiver : BroadcastReceiver() {
             putExtra("ALARM_VIBRATE", intent.getBooleanExtra("ALARM_VIBRATE", true))
             putExtra("ALARM_VOLUME", intent.getFloatExtra("ALARM_VOLUME", 0.8f))
             putExtra("ALARM_SNOOZE_MINUTES", intent.getIntExtra("ALARM_SNOOZE_MINUTES", 5))
+            putExtra("ALARM_TRIGGER_TIME", intent.getLongExtra("ALARM_TRIGGER_TIME", 0L))
             putExtra("ALARM_IS_SNOOZED", intent.getBooleanExtra("ALARM_IS_SNOOZED", false))
             putExtra("ALARM_SNOOZED_AT", intent.getLongExtra("ALARM_SNOOZED_AT", 0L))
             putExtra("ALARM_SNOOZED_DURATION", intent.getIntExtra("ALARM_SNOOZED_DURATION", 0))
+            putExtra("WAKEUP_ENABLED", intent.getBooleanExtra("WAKEUP_ENABLED", false))
+            putExtra("WAKEUP_MAX_SNOOZES", intent.getIntExtra("WAKEUP_MAX_SNOOZES", 3))
+            putExtra("WAKEUP_SNOOZE_USED", intent.getIntExtra("WAKEUP_SNOOZE_USED", 0))
+            putExtra("WAKEUP_CHALLENGE_TYPE", intent.getStringExtra("WAKEUP_CHALLENGE_TYPE") ?: "QR")
+            putExtra("WAKEUP_MATH_DIFFICULTY", intent.getStringExtra("WAKEUP_MATH_DIFFICULTY") ?: "MEDIUM")
+            putExtra("WAKEUP_MATH_COUNT", intent.getIntExtra("WAKEUP_MATH_COUNT", 3))
+            putExtra("WAKEUP_STEPS_TARGET", intent.getIntExtra("WAKEUP_STEPS_TARGET", 25))
+            putExtra("WAKEUP_QR_CODE", intent.getStringExtra("WAKEUP_QR_CODE") ?: "")
         }
 
         try {

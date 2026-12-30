@@ -1,0 +1,6 @@
+- Wake-Up Assurance Mode: optional per-alarm mode (disabled by default) that ensures you wake up completely before completing an alarm.
+- Configurable Snoozes: set maximum snoozes (0-10) and snooze interval per alarm; snoozes stay within the original alarm session.
+- QR Code Scan Challenge (Recommended & Strongest): offline CameraX + ZXing scanner to register a QR code placed in another room.
+- Math & Steps Challenges: solve configurable arithmetic problems (Easy/Medium/Hard) or walk a target number of steps (with accelerometer fallback).
+- Independent Concurrent Alarm Sessions: overlapping alarms ring and persist independently across device restarts without interfering with each other.
+- Full 11-Language Localization Parity: synced all 418 string keys across English, Arabic, German, Spanish, French, Hindi, Japanese, Portuguese, Russian, Turkish, and Chinese.

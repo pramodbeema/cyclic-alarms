@@ -252,6 +252,14 @@ Cyclic Alarms is built directly from source by the F-Droid build server using re
 
 ## 📝 Changelog
 
+### v2.9.2
+- 🛡️ **Wake-Up Assurance Mode**: Optional per-alarm feature (disabled by default) requiring a wake-up task after the final snooze before the alarm is considered complete.
+- 💤 **Configurable Snoozes & Session Cap**: Set maximum snoozes (`0–10`) and snooze intervals per alarm; snoozes stay strictly inside the original alarm session rather than creating duplicate alarms.
+- 📷 **QR Code Scan Challenge (Recommended • Strongest)**: Fully offline CameraX + ZXing QR scanner allowing users to register a QR code placed in another room so they must physically get up to scan it.
+- 🧮 **Math & Steps Challenges**: Configurable arithmetic problems (`Easy`/`Medium`/`Hard`, `1–5` questions) with a built-in numeric keypad, or walking steps using the hardware step detector with a low-battery accelerometer fallback.
+- 🔀 **Independent Concurrent Alarm Sessions**: Overlapping alarms ring and persist independently in Room (`wake_up_sessions`, `MIGRATION_7_8`) and resume reliably across device restarts without interfering with each other.
+- 🌐 **Full 11-Language Parity**: Synced all 418 string keys across English, Arabic, German, Spanish, French, Hindi, Japanese, Portuguese, Russian, Turkish, and Chinese.
+
 ### v2.9.1
 - 🎚️ **World Clock Time Converter Slider**: Added a Samsung Clock–style `-12h` to `+12h` slider (15-minute increments) to preview shifted times, dates, relative days, and time differences across Home and all selected countries simultaneously.
 - 🔄 **Preview Mode & Quick Reset**: Displays a clear `PREVIEW` offset badge while scrubbing and provides a one-tap **Reset to Now** button to return to live ticking time.

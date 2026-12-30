@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">Cyclic Alarms</string>
 
     <!-- Bottom Navigation -->
@@ -456,4 +456,56 @@
     <string name="world_clock_converter_preview">PREVIEW</string>
     <string name="world_clock_converter_reset">Reset to Now</string>
     <string name="world_clock_converter_hint">Slide to compare times across countries</string>
+
+    <!-- v2.9.2 Wake-Up Assurance Mode -->
+    <string name="wakeup_section_title">WAKE-UP ASSURANCE</string>
+    <string name="wakeup_toggle_title">Enable Wake-Up Assurance</string>
+    <string name="wakeup_toggle_subtitle">Require a wake-up task after the final snooze before completing this alarm</string>
+    <string name="wakeup_max_snoozes_label">Maximum Snoozes</string>
+    <string name="wakeup_max_snoozes_hint">After %d snooze(s), snoozing stops and the wake-up challenge starts</string>
+    <string name="wakeup_max_snoozes_zero_hint">Challenge starts immediately on the first ring (no snoozes)</string>
+    <string name="wakeup_challenge_type_label">Wake-Up Challenge</string>
+    <string name="wakeup_badge_recommended">RECOMMENDED • STRONGEST</string>
+    <string name="wakeup_type_qr">QR Code Scan</string>
+    <string name="wakeup_type_qr_desc">Place a QR code in another room so you must physically get out of bed to scan it</string>
+    <string name="wakeup_type_math">Math Problem</string>
+    <string name="wakeup_type_math_desc">Solve arithmetic problems on the alarm screen to wake your brain</string>
+    <string name="wakeup_type_steps">Walk Steps</string>
+    <string name="wakeup_type_steps_desc">Walk a required number of steps before the alarm completes</string>
+    <string name="wakeup_qr_register_btn">Register QR Code</string>
+    <string name="wakeup_qr_rescan_btn">Re-scan</string>
+    <string name="wakeup_qr_test_btn">Test</string>
+    <string name="wakeup_qr_clear_btn">Clear</string>
+    <string name="wakeup_qr_registered_status">QR registered ✓</string>
+    <string name="wakeup_qr_not_registered_warning">No QR code registered yet — Math fallback will be used until you scan one</string>
+    <string name="wakeup_qr_register_title">Register Wake-Up QR</string>
+    <string name="wakeup_qr_register_hint">Scan any QR code placed away from your bed (e.g., bathroom or kitchen)</string>
+    <string name="wakeup_qr_test_title">Test QR Code</string>
+    <string name="wakeup_qr_test_hint">Scan your registered QR code to confirm it matches</string>
+    <string name="wakeup_qr_registered_ok">QR code saved!</string>
+    <string name="wakeup_qr_match_ok">Matched! You are all set.</string>
+    <string name="wakeup_qr_wrong">Wrong QR code — scan your registered code!</string>
+    <string name="wakeup_qr_fallback_math">Use Emergency Math Challenge</string>
+    <string name="wakeup_camera_perm_desc">Camera permission is required to scan your QR code offline. No photos are stored or uploaded.</string>
+    <string name="wakeup_grant_camera">Grant Camera Permission</string>
+    <string name="wakeup_grant_activity">Allow Activity Recognition</string>
+    <string name="wakeup_math_difficulty_label">Difficulty</string>
+    <string name="wakeup_math_count_label">Problems to Solve</string>
+    <string name="wakeup_diff_easy">Easy</string>
+    <string name="wakeup_diff_medium">Medium</string>
+    <string name="wakeup_diff_hard">Hard</string>
+    <string name="wakeup_steps_target_label">Required Steps</string>
+    <string name="wakeup_complete_challenge_action">Complete Challenge</string>
+    <string name="wakeup_challenge_now_btn">Complete Challenge Now</string>
+    <string name="wakeup_challenge_required_badge">CHALLENGE REQUIRED</string>
+    <string name="wakeup_snoozes_left_badge">%d snooze(s) left</string>
+    <string name="wakeup_challenge_qr_title">SCAN REGISTERED QR</string>
+    <string name="wakeup_challenge_qr_desc">Get up and scan the QR code you registered away from your bed</string>
+    <string name="wakeup_challenge_math_progress">MATH %1$d / %2$d</string>
+    <string name="wakeup_challenge_steps_title">WALK TO WAKE UP</string>
+    <string name="wakeup_challenge_steps_desc">Walk %d steps with your phone to complete this alarm</string>
+    <string name="wakeup_steps_sensor_hw">Using hardware step detector</string>
+    <string name="wakeup_steps_sensor_accel">Using motion accelerometer fallback</string>
+    <string name="wakeup_steps_sensor_none">No motion sensor detected on this device</string>
+    <string name="wakeup_back_to_alarm">Back to Alarm</string>
 </resources>

@@ -48,7 +48,16 @@ data class Alarm(
     val reminderMinutes: Int = 30,
 
     // Skipped upcoming occurrences (v2.7) — comma-separated local date keys "yyyy-MM-dd"
-    val skippedDates: String = ""
+    val skippedDates: String = "",
+
+    // Wake-Up Assurance Mode (v2.9.2) — optional per-alarm, disabled by default
+    val wakeUpAssuranceEnabled: Boolean = false,
+    val wakeUpMaxSnoozes: Int = 3,              // 0..10 (after final snooze, challenge is required)
+    val wakeUpChallengeType: String = "QR",     // "QR" (recommended), "MATH", "STEPS"
+    val wakeUpMathDifficulty: String = "MEDIUM",// "EASY", "MEDIUM", "HARD"
+    val wakeUpMathCount: Int = 3,               // 1..5 problems
+    val wakeUpStepsTarget: Int = 25,            // 10..200 steps
+    val wakeUpQrCode: String = ""               // Registered QR payload for QR challenge
 ) {
     fun getWeeklyDaysSet(): Set<Int> {
         if (weeklyDays.isEmpty()) return emptySet()

@@ -8,10 +8,11 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [Alarm::class, AlarmLog::class, AlarmGroup::class], version = 7, exportSchema = false)
+@Database(entities = [Alarm::class, AlarmLog::class, AlarmGroup::class, WakeUpSession::class], version = 8, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun alarmDao(): AlarmDao
     abstract fun alarmGroupDao(): AlarmGroupDao
+    abstract fun wakeUpSessionDao(): WakeUpSessionDao
 
     companion object {
         @Volatile
@@ -67,6 +68,48 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE alarms ADD COLUMN wakeUpAssuranceEnabled INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE alarms ADD COLUMN wakeUpMaxSnoozes INTEGER NOT NULL DEFAULT 3")
+                db.execSQL("ALTER TABLE alarms ADD COLUMN wakeUpChallengeType TEXT NOT NULL DEFAULT 'QR'")
+                db.execSQL("ALTER TABLE alarms ADD COLUMN wakeUpMathDifficulty TEXT NOT NULL DEFAULT 'MEDIUM'")
+                db.execSQL("ALTER TABLE alarms ADD COLUMN wakeUpMathCount INTEGER NOT NULL DEFAULT 3")
+                db.execSQL("ALTER TABLE alarms ADD COLUMN wakeUpStepsTarget INTEGER NOT NULL DEFAULT 25")
+                db.execSQL("ALTER TABLE alarms ADD COLUMN wakeUpQrCode TEXT NOT NULL DEFAULT ''")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS wake_up_sessions (
+                        sessionId TEXT PRIMARY KEY NOT NULL,
+                        alarmId INTEGER NOT NULL,
+                        requestCode INTEGER NOT NULL,
+                        label TEXT NOT NULL,
+                        hour INTEGER NOT NULL,
+                        minute INTEGER NOT NULL,
+                        soundPreset TEXT NOT NULL,
+                        customTrackUri TEXT NOT NULL DEFAULT '',
+                        vibrate INTEGER NOT NULL DEFAULT 1,
+                        volume REAL NOT NULL DEFAULT 1.0,
+                        snoozeIntervalMinutes INTEGER NOT NULL DEFAULT 5,
+                        originalTriggerTime INTEGER NOT NULL,
+                        state TEXT NOT NULL DEFAULT 'RINGING',
+                        snoozeUsed INTEGER NOT NULL DEFAULT 0,
+                        snoozedAt INTEGER NOT NULL DEFAULT 0,
+                        nextRingAt INTEGER NOT NULL DEFAULT 0,
+                        wakeUpAssuranceEnabled INTEGER NOT NULL DEFAULT 0,
+                        wakeUpMaxSnoozes INTEGER NOT NULL DEFAULT 3,
+                        wakeUpChallengeType TEXT NOT NULL DEFAULT 'QR',
+                        wakeUpMathDifficulty TEXT NOT NULL DEFAULT 'MEDIUM',
+                        wakeUpMathCount INTEGER NOT NULL DEFAULT 3,
+                        wakeUpStepsTarget INTEGER NOT NULL DEFAULT 25,
+                        wakeUpQrCode TEXT NOT NULL DEFAULT '',
+                        updatedAt INTEGER NOT NULL DEFAULT 0
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -74,7 +117,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "cyclic_alarms_db"
                 )
-                .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+                .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
                 .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
                 INSTANCE = instance
