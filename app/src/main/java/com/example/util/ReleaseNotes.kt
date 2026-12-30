@@ -21,20 +21,30 @@ object ReleaseNotes {
         return try {
             val pkg = context.packageManager.getPackageInfo(context.packageName, 0)
             AppVersionInfo(
-                versionName = pkg.versionName ?: "2.9",
+                versionName = pkg.versionName ?: "2.9.1",
                 versionCode = PackageInfoCompat.getLongVersionCode(pkg)
             )
         } catch (_: Exception) {
-            AppVersionInfo(versionName = "2.9", versionCode = 2026123001L)
+            AppVersionInfo(versionName = "2.9.1", versionCode = 2026123002L)
         }
     }
 
     val all: List<ReleaseNoteEntry> = listOf(
         ReleaseNoteEntry(
+            versionName = "2.9.1",
+            versionCode = 2026123002L,
+            title = "v2.9.1",
+            badge = "Latest",
+            items = listOf(
+                "🎚️" to "World Clock Time Converter Slider — slide across -12h to +12h in 15-minute steps to compare shifted times, dates, and time differences across Home and all selected countries simultaneously (inspired by Samsung Clock)",
+                "🔄" to "Live Preview Mode & Quick Reset — displays a clear PREVIEW offset badge while scrubbing, hides seconds for clean readability, and resets to live ticking time with one tap"
+            )
+        ),
+        ReleaseNoteEntry(
             versionName = "2.9",
             versionCode = 2026123001L,
             title = "v2.9",
-            badge = "Latest",
+            badge = "v2.9",
             items = listOf(
                 "🌍" to "World Clock Tab — added a dedicated World Clock tab to the floating island to view your home country and selected countries' live times offline",
                 "⚙️" to "Streamlined Settings Placement — moved Settings out of the island into the top bar across every tab so navigation stays compact and spacious",

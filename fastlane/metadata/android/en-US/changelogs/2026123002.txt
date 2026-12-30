@@ -1,0 +1,4 @@
+v2.9.1 (2026123002)
+
+- World Clock Time Converter Slider: Added a Samsung Clock-style -12h to +12h slider (15-minute steps) to preview time changes, dates, relative days, and time differences across Home and all selected countries simultaneously.
+- Live Preview & Quick Reset: Shows a PREVIEW offset badge while scrubbing, pauses seconds for crisp reading, and offers one-tap Reset to Now.

@@ -252,6 +252,10 @@ Cyclic Alarms is built directly from source by the F-Droid build server using re
 
 ## 📝 Changelog
 
+### v2.9.1
+- 🎚️ **World Clock Time Converter Slider**: Added a Samsung Clock–style `-12h` to `+12h` slider (15-minute increments) to preview shifted times, dates, relative days, and time differences across Home and all selected countries simultaneously.
+- 🔄 **Preview Mode & Quick Reset**: Displays a clear `PREVIEW` offset badge while scrubbing and provides a one-tap **Reset to Now** button to return to live ticking time.
+
 ### v2.9
 - 🌍 **World Clock Tab in Island**: Added a dedicated **World Clock** tab to the floating island to view your home country and selected countries' live times offline, complete with a searchable city/country catalog, time differences, and day indicators.
 - ⚙️ **Streamlined Settings Placement**: Moved **Settings** out of the floating island to the top bar across every tab so navigation remains clean and spacious.

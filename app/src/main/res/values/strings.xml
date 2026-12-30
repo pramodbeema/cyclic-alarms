@@ -449,4 +449,11 @@
     <string name="widget_world_selected_desc">Shows your selected country live time</string>
     <string name="widget_world_dual_name">World Clock: Home &amp; Selected</string>
     <string name="widget_world_dual_desc">Shows both home and selected country live times</string>
+
+    <!-- World Clock Time Zone Converter Slider -->
+    <string name="world_clock_converter_title">TIME CONVERTER</string>
+    <string name="world_clock_converter_live">LIVE</string>
+    <string name="world_clock_converter_preview">PREVIEW</string>
+    <string name="world_clock_converter_reset">Reset to Now</string>
+    <string name="world_clock_converter_hint">Slide to compare times across countries</string>
 </resources>

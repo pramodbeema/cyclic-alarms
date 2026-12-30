@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
@@ -61,10 +62,15 @@ fun WorldClockScreen(
 ) {
     val c = LocalAppColors.current
     var nowMs by remember { mutableStateOf(System.currentTimeMillis()) }
+    var offsetMinutes by remember { mutableStateOf(0) } // -720..+720 (-12h..+12h in 15m steps)
     var showHomePicker by remember { mutableStateOf(false) }
     var showAddPicker by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) {
+    val isPreviewMode = offsetMinutes != 0
+    val displayMs = nowMs + offsetMinutes * 60_000L
+
+    LaunchedEffect(isPreviewMode) {
+        if (isPreviewMode) return@LaunchedEffect
         while (true) {
             nowMs = System.currentTimeMillis()
             val waitMs = 1000L - (nowMs % 1000L)
@@ -135,14 +141,17 @@ fun WorldClockScreen(
         ) {
             // Home Country Card
             item(key = "home_zone") {
-                val homeTime = WorldClockCatalog.formatTime(homeZone.zoneId, timeFormat, includeSeconds = true, nowMs = nowMs)
-                val homeDate = WorldClockCatalog.formatDate(homeZone.zoneId, nowMs = nowMs)
-                val homeOffset = WorldClockCatalog.formatOffsetLabel(homeZone.zoneId, nowMs = nowMs)
+                val homeTime = WorldClockCatalog.formatTime(homeZone.zoneId, timeFormat, includeSeconds = !isPreviewMode, nowMs = displayMs)
+                val homeDate = WorldClockCatalog.formatDate(homeZone.zoneId, nowMs = displayMs)
+                val homeOffset = WorldClockCatalog.formatOffsetLabel(homeZone.zoneId, nowMs = displayMs)
 
                 Surface(
                     shape = RoundedCornerShape(18.dp),
                     color = if (c.isDark) Color(0xFF14243D) else Color(0xFFEAF2FF),
-                    border = BorderStroke(1.dp, BrandBlue.copy(alpha = 0.45f)),
+                    border = BorderStroke(
+                        1.dp,
+                        if (isPreviewMode) CyclicAccent.copy(alpha = 0.75f) else BrandBlue.copy(alpha = 0.45f)
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -169,12 +178,29 @@ fun WorldClockScreen(
                                         letterSpacing = 0.8.sp
                                     )
                                 }
-                                Text(
-                                    text = homeOffset,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = c.textSecondary
-                                )
+                                if (isPreviewMode) {
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .background(CyclicAccent.copy(alpha = 0.22f))
+                                            .padding(horizontal = 7.dp, vertical = 3.dp)
+                                    ) {
+                                        Text(
+                                            text = "${stringResource(R.string.world_clock_converter_preview)} ${formatConverterOffset(offsetMinutes)}",
+                                            fontSize = 9.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = CyclicAccent,
+                                            letterSpacing = 0.6.sp
+                                        )
+                                    }
+                                } else {
+                                    Text(
+                                        text = homeOffset,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = c.textSecondary
+                                    )
+                                }
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 if (hasCustomHomeZone) {
@@ -234,7 +260,7 @@ fun WorldClockScreen(
                                 fontSize = if (timeFormat == "24H") 34.sp else 28.sp,
                                 fontWeight = FontWeight.Black,
                                 fontFamily = FontFamily.Monospace,
-                                color = if (c.isDark) BrandCyan else BrandBlue
+                                color = if (isPreviewMode) CyclicAccent else if (c.isDark) BrandCyan else BrandBlue
                             )
                             Text(
                                 text = homeDate,
@@ -242,6 +268,136 @@ fun WorldClockScreen(
                                 fontWeight = FontWeight.SemiBold,
                                 color = c.textSecondary,
                                 modifier = Modifier.padding(bottom = 4.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Samsung Clock–style Time Zone Converter Slider
+            item(key = "time_converter_slider") {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = c.surfaceColor,
+                    border = BorderStroke(
+                        1.dp,
+                        if (isPreviewMode) CyclicAccent.copy(alpha = 0.55f) else c.outlineColor
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    Icons.Default.Schedule,
+                                    contentDescription = null,
+                                    tint = if (isPreviewMode) CyclicAccent else BrandBlue,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = stringResource(R.string.world_clock_converter_title),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = c.textSecondary,
+                                    letterSpacing = 0.9.sp
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(5.dp))
+                                        .background(
+                                            if (isPreviewMode) CyclicAccent.copy(alpha = 0.2f)
+                                            else BrandBlue.copy(alpha = 0.14f)
+                                        )
+                                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                                ) {
+                                    Text(
+                                        text = if (isPreviewMode) formatConverterOffset(offsetMinutes)
+                                               else stringResource(R.string.world_clock_converter_live),
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = if (isPreviewMode) CyclicAccent else BrandBlue
+                                    )
+                                }
+                            }
+
+                            if (isPreviewMode) {
+                                TextButton(
+                                    onClick = { offsetMinutes = 0 },
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                                    modifier = Modifier.height(26.dp)
+                                ) {
+                                    Icon(Icons.Default.Refresh, contentDescription = null, tint = BrandBlue, modifier = Modifier.size(13.dp))
+                                    Spacer(Modifier.width(3.dp))
+                                    Text(
+                                        text = stringResource(R.string.world_clock_converter_reset),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = BrandBlue
+                                    )
+                                }
+                            }
+                        }
+
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = stringResource(R.string.world_clock_converter_hint),
+                            fontSize = 11.sp,
+                            color = c.textDisabled
+                        )
+
+                        Slider(
+                            value = offsetMinutes.toFloat(),
+                            onValueChange = { raw ->
+                                // Snap to 15-minute increments for accurate half/quarter-hour time zones
+                                val snapped = (Math.round(raw / 15f) * 15).coerceIn(-720, 720)
+                                offsetMinutes = snapped
+                            },
+                            valueRange = -720f..720f,
+                            steps = 95,
+                            colors = SliderDefaults.colors(
+                                thumbColor = if (isPreviewMode) CyclicAccent else BrandBlue,
+                                activeTrackColor = if (isPreviewMode) CyclicAccent else BrandBlue,
+                                inactiveTrackColor = c.outlineColor
+                            ),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "-12h",
+                                fontSize = 10.sp,
+                                color = c.textSecondary,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.clickable { offsetMinutes = (offsetMinutes - 60).coerceAtLeast(-720) }
+                            )
+                            Text(
+                                text = "NOW",
+                                fontSize = 10.sp,
+                                color = if (!isPreviewMode) BrandBlue else c.textSecondary,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier.clickable { offsetMinutes = 0 }
+                            )
+                            Text(
+                                text = "+12h",
+                                fontSize = 10.sp,
+                                color = c.textSecondary,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.clickable { offsetMinutes = (offsetMinutes + 60).coerceAtLeast(-720).coerceAtMost(720) }
                             )
                         }
                     }
@@ -323,11 +479,11 @@ fun WorldClockScreen(
             } else {
                 items(selectedZones, key = { it.zoneId }) { zone ->
                     val isPrimaryWidgetZone = selectedZones.firstOrNull()?.zoneId == zone.zoneId
-                    val zTime = WorldClockCatalog.formatTime(zone.zoneId, timeFormat, includeSeconds = true, nowMs = nowMs)
-                    val zDate = WorldClockCatalog.formatDate(zone.zoneId, nowMs = nowMs)
-                    val zDiff = WorldClockCatalog.formatDiffFromHome(zone.zoneId, homeZone.zoneId, nowMs = nowMs)
-                    val zRelDay = WorldClockCatalog.relativeDayLabel(zone.zoneId, homeZone.zoneId, nowMs = nowMs)
-                    val zOffset = WorldClockCatalog.formatOffsetLabel(zone.zoneId, nowMs = nowMs)
+                    val zTime = WorldClockCatalog.formatTime(zone.zoneId, timeFormat, includeSeconds = !isPreviewMode, nowMs = displayMs)
+                    val zDate = WorldClockCatalog.formatDate(zone.zoneId, nowMs = displayMs)
+                    val zDiff = WorldClockCatalog.formatDiffFromHome(zone.zoneId, homeZone.zoneId, nowMs = displayMs)
+                    val zRelDay = WorldClockCatalog.relativeDayLabel(zone.zoneId, homeZone.zoneId, nowMs = displayMs)
+                    val zOffset = WorldClockCatalog.formatOffsetLabel(zone.zoneId, nowMs = displayMs)
 
                     Surface(
                         shape = RoundedCornerShape(16.dp),
@@ -599,4 +755,17 @@ private fun WorldZonePickerDialog(
             }
         }
     )
+}
+
+private fun formatConverterOffset(minutes: Int): String {
+    if (minutes == 0) return "LIVE"
+    val sign = if (minutes > 0) "+" else "-"
+    val absMin = kotlin.math.abs(minutes)
+    val h = absMin / 60
+    val m = absMin % 60
+    return when {
+        h > 0 && m > 0 -> "$sign${h}h ${m}m"
+        h > 0 -> "$sign${h}h"
+        else -> "$sign${m}m"
+    }
 }
