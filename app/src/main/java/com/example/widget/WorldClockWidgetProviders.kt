@@ -37,6 +37,13 @@ private object WorldClockWidgetHelper {
         views.setCharSequence(viewId, "setFormat24Hour", pattern)
     }
 
+    fun applyTextClockDate(views: RemoteViews, viewId: Int, zoneId: String) {
+        val pattern = "EEE, d MMM"
+        views.setString(viewId, "setTimeZone", zoneId)
+        views.setCharSequence(viewId, "setFormat12Hour", pattern)
+        views.setCharSequence(viewId, "setFormat24Hour", pattern)
+    }
+
     fun getTimeFormat(context: Context): String {
         val prefs = context.getSharedPreferences("alarm_settings", Context.MODE_PRIVATE)
         return prefs.getString("time_format", "12H") ?: "12H"
@@ -69,7 +76,7 @@ class WorldClockHomeWidgetProvider : AppWidgetProvider() {
 
             views.setTextViewText(R.id.wc_home_city, home.displayTitle)
             views.setTextViewText(R.id.wc_home_offset, WorldClockCatalog.formatOffsetLabel(home.zoneId, nowMs))
-            views.setTextViewText(R.id.wc_home_date, WorldClockCatalog.formatDate(home.zoneId, nowMs))
+            WorldClockWidgetHelper.applyTextClockDate(views, R.id.wc_home_date, home.zoneId)
             WorldClockWidgetHelper.applyTextClockFormat(views, R.id.wc_home_clock, home.zoneId, timeFormat)
 
             views.setOnClickPendingIntent(
@@ -104,16 +111,17 @@ class WorldClockSelectedWidgetProvider : AppWidgetProvider() {
                 val diff = WorldClockCatalog.formatDiffFromHome(selected.zoneId, home.zoneId, nowMs)
                 val relDay = WorldClockCatalog.relativeDayLabel(selected.zoneId, home.zoneId, nowMs)
                 views.setTextViewText(R.id.wc_sel_city, selected.displayTitle)
-                views.setTextViewText(R.id.wc_sel_diff, diff)
-                views.setTextViewText(R.id.wc_sel_date, "${WorldClockCatalog.formatDate(selected.zoneId, nowMs)} • $relDay")
+                views.setTextViewText(R.id.wc_sel_diff, "$diff • $relDay")
                 views.setViewVisibility(R.id.wc_sel_clock, View.VISIBLE)
+                views.setViewVisibility(R.id.wc_sel_date, View.VISIBLE)
                 views.setViewVisibility(R.id.wc_sel_placeholder, View.GONE)
+                WorldClockWidgetHelper.applyTextClockDate(views, R.id.wc_sel_date, selected.zoneId)
                 WorldClockWidgetHelper.applyTextClockFormat(views, R.id.wc_sel_clock, selected.zoneId, timeFormat)
             } else {
                 views.setTextViewText(R.id.wc_sel_city, context.getString(R.string.world_clock_widget_no_selected))
                 views.setTextViewText(R.id.wc_sel_diff, "")
-                views.setTextViewText(R.id.wc_sel_date, "")
                 views.setViewVisibility(R.id.wc_sel_clock, View.GONE)
+                views.setViewVisibility(R.id.wc_sel_date, View.GONE)
                 views.setViewVisibility(R.id.wc_sel_placeholder, View.VISIBLE)
             }
 
@@ -147,7 +155,7 @@ class WorldClockDualWidgetProvider : AppWidgetProvider() {
 
             // Home side
             views.setTextViewText(R.id.wc_dual_home_city, home.displayTitle)
-            views.setTextViewText(R.id.wc_dual_home_date, WorldClockCatalog.formatDate(home.zoneId, nowMs))
+            WorldClockWidgetHelper.applyTextClockDate(views, R.id.wc_dual_home_date, home.zoneId)
             WorldClockWidgetHelper.applyTextClockFormat(views, R.id.wc_dual_home_clock, home.zoneId, timeFormat)
 
             // Selected side
@@ -155,15 +163,16 @@ class WorldClockDualWidgetProvider : AppWidgetProvider() {
                 val diff = WorldClockCatalog.formatDiffFromHome(selected.zoneId, home.zoneId, nowMs)
                 views.setTextViewText(R.id.wc_dual_sel_label, "${context.getString(R.string.world_clock_selected_badge)} • $diff")
                 views.setTextViewText(R.id.wc_dual_sel_city, selected.displayTitle)
-                views.setTextViewText(R.id.wc_dual_sel_date, WorldClockCatalog.formatDate(selected.zoneId, nowMs))
                 views.setViewVisibility(R.id.wc_dual_sel_clock, View.VISIBLE)
+                views.setViewVisibility(R.id.wc_dual_sel_date, View.VISIBLE)
                 views.setViewVisibility(R.id.wc_dual_sel_placeholder, View.GONE)
+                WorldClockWidgetHelper.applyTextClockDate(views, R.id.wc_dual_sel_date, selected.zoneId)
                 WorldClockWidgetHelper.applyTextClockFormat(views, R.id.wc_dual_sel_clock, selected.zoneId, timeFormat)
             } else {
                 views.setTextViewText(R.id.wc_dual_sel_label, context.getString(R.string.world_clock_selected_badge))
                 views.setTextViewText(R.id.wc_dual_sel_city, context.getString(R.string.world_clock_widget_no_selected))
-                views.setTextViewText(R.id.wc_dual_sel_date, "")
                 views.setViewVisibility(R.id.wc_dual_sel_clock, View.GONE)
+                views.setViewVisibility(R.id.wc_dual_sel_date, View.GONE)
                 views.setViewVisibility(R.id.wc_dual_sel_placeholder, View.VISIBLE)
             }
 

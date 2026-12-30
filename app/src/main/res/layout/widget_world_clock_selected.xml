@@ -76,11 +76,13 @@
         android:textStyle="bold"
         android:visibility="gone" />
 
-    <TextView
+    <TextClock
         android:id="@+id/wc_sel_date"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ellipsize="end"
+        android:format12Hour="EEE, d MMM"
+        android:format24Hour="EEE, d MMM"
         android:maxLines="1"
         android:textColor="#94A3B8"
         android:textSize="10sp"

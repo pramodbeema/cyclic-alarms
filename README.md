@@ -17,7 +17,7 @@
 ---
 
 <p align="center">
-  <img src="screenshots/cyclic_alarms_v2_3_mockup.png" alt="Cyclic Alarms v2.3 UI & Tabs Overview" width="92%" />
+  <img src="screenshots/cyclic_alarms_v2_9_mockup.png" alt="Cyclic Alarms v2.9.1 UI & Tabs Overview" width="92%" />
 </p>
 
 ---
