@@ -2,421 +2,421 @@
     <string name="app_name">Cyclic Alarms</string>
 
     <!-- Bottom Navigation -->
-    <string name="nav_alarms">アラーム</string>
-    <string name="nav_timer">タイマー</string>
-    <string name="nav_stopwatch">ストップウォッチ</string>
-    <string name="nav_settings">設定</string>
+    <string name="nav_alarms">ã‚¢ãƒ©ãƒ¼ãƒ </string>
+    <string name="nav_timer">ã‚¿ã‚¤ãƒžãƒ¼</string>
+    <string name="nav_stopwatch">ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒ</string>
+    <string name="nav_settings">è¨­å®š</string>
 
     <!-- First Run Setup -->
-    <string name="welcome_title">Cyclic Alarms へようこそ</string>
-    <string name="first_run_subtitle">開始するには言語とテーマを選択してください。これらは設定からいつでも変更できます。</string>
-    <string name="select_language">言語</string>
-    <string name="select_theme">テーマ</string>
-    <string name="save_and_continue">保存して続行</string>
+    <string name="welcome_title">Cyclic Alarms ã¸ã‚ˆã†ã“ã</string>
+    <string name="first_run_subtitle">é–‹å§‹ã™ã‚‹ã«ã¯è¨€èªžã¨ãƒ†ãƒ¼ãƒžã‚’é¸æŠžã—ã¦ãã ã•ã„ã€‚ã“ã‚Œã‚‰ã¯è¨­å®šã‹ã‚‰ã„ã¤ã§ã‚‚å¤‰æ›´ã§ãã¾ã™ã€‚</string>
+    <string name="select_language">è¨€èªž</string>
+    <string name="select_theme">ãƒ†ãƒ¼ãƒž</string>
+    <string name="save_and_continue">ä¿å­˜ã—ã¦ç¶šè¡Œ</string>
 
     <!-- Settings Page -->
-    <string name="settings_title">設定</string>
-    <string name="setting_language_title">アプリの言語</string>
-    <string name="setting_language_subtitle">完全オフラインでアプリの表示言語を変更</string>
-    <string name="setting_theme_title">テーマ</string>
-    <string name="setting_clock_format_title">時計表示フォーマット</string>
-    <string name="setting_clock_format_subtitle">ホーム画面の時計表示形式を選択します</string>
-    <string name="setting_show_home_clock_title">ホーム画面に時計を表示</string>
-    <string name="setting_show_home_clock_subtitle">アプリ名の下にリアルタイムの時計と日付を表示します</string>
-    <string name="setting_permissions_title">権限とシステムアクセス</string>
-    <string name="setting_permissions_subtitle">正確なアラーム鳴動とロック画面表示に必要な権限を管理</string>
-    <string name="about_cyclic_alarms">Cyclic Alarms について</string>
-    <string name="about_cyclic_alarms_subtitle">バージョン %1$s • リリースノート、サポート、開発者情報</string>
-    <string name="tinted">色付き</string>
-    <string name="pure_white">ピュアホワイト</string>
+    <string name="settings_title">è¨­å®š</string>
+    <string name="setting_language_title">ã‚¢ãƒ—ãƒªã®è¨€èªž</string>
+    <string name="setting_language_subtitle">å®Œå…¨ã‚ªãƒ•ãƒ©ã‚¤ãƒ³ã§ã‚¢ãƒ—ãƒªã®è¡¨ç¤ºè¨€èªžã‚’å¤‰æ›´</string>
+    <string name="setting_theme_title">ãƒ†ãƒ¼ãƒž</string>
+    <string name="setting_clock_format_title">æ™‚è¨ˆè¡¨ç¤ºãƒ•ã‚©ãƒ¼ãƒžãƒƒãƒˆ</string>
+    <string name="setting_clock_format_subtitle">ãƒ›ãƒ¼ãƒ ç”»é¢ã®æ™‚è¨ˆè¡¨ç¤ºå½¢å¼ã‚’é¸æŠžã—ã¾ã™</string>
+    <string name="setting_show_home_clock_title">ãƒ›ãƒ¼ãƒ ç”»é¢ã«æ™‚è¨ˆã‚’è¡¨ç¤º</string>
+    <string name="setting_show_home_clock_subtitle">ã‚¢ãƒ—ãƒªåã®ä¸‹ã«ãƒªã‚¢ãƒ«ã‚¿ã‚¤ãƒ ã®æ™‚è¨ˆã¨æ—¥ä»˜ã‚’è¡¨ç¤ºã—ã¾ã™</string>
+    <string name="setting_permissions_title">æ¨©é™ã¨ã‚·ã‚¹ãƒ†ãƒ ã‚¢ã‚¯ã‚»ã‚¹</string>
+    <string name="setting_permissions_subtitle">æ­£ç¢ºãªã‚¢ãƒ©ãƒ¼ãƒ é³´å‹•ã¨ãƒ­ãƒƒã‚¯ç”»é¢è¡¨ç¤ºã«å¿…è¦ãªæ¨©é™ã‚’ç®¡ç†</string>
+    <string name="about_cyclic_alarms">Cyclic Alarms ã«ã¤ã„ã¦</string>
+    <string name="about_cyclic_alarms_subtitle">ãƒãƒ¼ã‚¸ãƒ§ãƒ³ %1$s â€¢ ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆã€ã‚µãƒãƒ¼ãƒˆã€é–‹ç™ºè€…æƒ…å ±</string>
+    <string name="tinted">è‰²ä»˜ã</string>
+    <string name="pure_white">ãƒ”ãƒ¥ã‚¢ãƒ›ãƒ¯ã‚¤ãƒˆ</string>
 
     <!-- Theme options -->
-    <string name="theme_pure_dark">ピュアダーク</string>
-    <string name="theme_dark">ダーク</string>
-    <string name="theme_system">システム</string>
-    <string name="theme_light">ライト</string>
-    <string name="background_brightness">背景の明るさ</string>
+    <string name="theme_pure_dark">ãƒ”ãƒ¥ã‚¢ãƒ€ãƒ¼ã‚¯</string>
+    <string name="theme_dark">ãƒ€ãƒ¼ã‚¯</string>
+    <string name="theme_system">ã‚·ã‚¹ãƒ†ãƒ </string>
+    <string name="theme_light">ãƒ©ã‚¤ãƒˆ</string>
+    <string name="background_brightness">èƒŒæ™¯ã®æ˜Žã‚‹ã•</string>
 
-    <string name="time_format_12h">12時間制 (AM/PM)</string>
-    <string name="time_format_24h">24時間制</string>
+    <string name="time_format_12h">12æ™‚é–“åˆ¶ (AM/PM)</string>
+    <string name="time_format_24h">24æ™‚é–“åˆ¶</string>
 
     <!-- Permissions -->
-    <string name="perm_notifications">通知</string>
-    <string name="perm_notifications_sub">大音量のアラーム音とバナーの表示に必要です</string>
-    <string name="perm_exact_alarm">正確なアラームのスケジュール</string>
-    <string name="perm_exact_alarm_sub">設定された正確な時刻にアラームを作動させます</string>
-    <string name="perm_fullscreen">全画面アラーム通知</string>
-    <string name="perm_fullscreen_sub">端末ロック時にロック画面上に鳴動画面を表示します</string>
-    <string name="perm_overlay">他のアプリの上に重ねて表示</string>
-    <string name="perm_overlay_sub">ロック画面でのアラームポップアップ表示に必要です</string>
-    <string name="badge_granted">✓ 許可済み</string>
-    <string name="badge_disabled">⚠ 無効</string>
-    <string name="btn_fix">修正</string>
-    <string name="btn_fix_now">今すぐ修正</string>
-    <string name="btn_manage">管理</string>
-    <string name="btn_grant">許可する</string>
+    <string name="perm_notifications">é€šçŸ¥</string>
+    <string name="perm_notifications_sub">å¤§éŸ³é‡ã®ã‚¢ãƒ©ãƒ¼ãƒ éŸ³ã¨ãƒãƒŠãƒ¼ã®è¡¨ç¤ºã«å¿…è¦ã§ã™</string>
+    <string name="perm_exact_alarm">æ­£ç¢ºãªã‚¢ãƒ©ãƒ¼ãƒ ã®ã‚¹ã‚±ã‚¸ãƒ¥ãƒ¼ãƒ«</string>
+    <string name="perm_exact_alarm_sub">è¨­å®šã•ã‚ŒãŸæ­£ç¢ºãªæ™‚åˆ»ã«ã‚¢ãƒ©ãƒ¼ãƒ ã‚’ä½œå‹•ã•ã›ã¾ã™</string>
+    <string name="perm_fullscreen">å…¨ç”»é¢ã‚¢ãƒ©ãƒ¼ãƒ é€šçŸ¥</string>
+    <string name="perm_fullscreen_sub">ç«¯æœ«ãƒ­ãƒƒã‚¯æ™‚ã«ãƒ­ãƒƒã‚¯ç”»é¢ä¸Šã«é³´å‹•ç”»é¢ã‚’è¡¨ç¤ºã—ã¾ã™</string>
+    <string name="perm_overlay">ä»–ã®ã‚¢ãƒ—ãƒªã®ä¸Šã«é‡ã­ã¦è¡¨ç¤º</string>
+    <string name="perm_overlay_sub">ãƒ­ãƒƒã‚¯ç”»é¢ã§ã®ã‚¢ãƒ©ãƒ¼ãƒ ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—è¡¨ç¤ºã«å¿…è¦ã§ã™</string>
+    <string name="badge_granted">âœ“ è¨±å¯æ¸ˆã¿</string>
+    <string name="badge_disabled">âš  ç„¡åŠ¹</string>
+    <string name="btn_fix">ä¿®æ­£</string>
+    <string name="btn_fix_now">ä»Šã™ãä¿®æ­£</string>
+    <string name="btn_manage">ç®¡ç†</string>
+    <string name="btn_grant">è¨±å¯ã™ã‚‹</string>
 
     <!-- Permission Gate Screen -->
-    <string name="perm_gate_title">必要な権限</string>
-    <string name="perm_gate_desc">確実にアラームを鳴らすにはこれらのシステム権限が必要です。続行するにはすべて許可してください。</string>
+    <string name="perm_gate_title">å¿…è¦ãªæ¨©é™</string>
+    <string name="perm_gate_desc">ç¢ºå®Ÿã«ã‚¢ãƒ©ãƒ¼ãƒ ã‚’é³´ã‚‰ã™ã«ã¯ã“ã‚Œã‚‰ã®ã‚·ã‚¹ãƒ†ãƒ æ¨©é™ãŒå¿…è¦ã§ã™ã€‚ç¶šè¡Œã™ã‚‹ã«ã¯ã™ã¹ã¦è¨±å¯ã—ã¦ãã ã•ã„ã€‚</string>
 
     <!-- Common Actions & Alerts -->
-    <string name="next_alarm_prefix">次回：</string>
-    <string name="no_active_alarms">アクティブなアラームなし</string>
-    <string name="calculating">計算中…</string>
-    <string name="no_alarms_yet">アラームはまだありません</string>
-    <string name="no_alarms_hint">+ をタップして最初の周期アラームまたは週間アラームを作成してください。</string>
-    <string name="notif_off_warning">⚠ 通知が無効です — アラームが鳴りません</string>
-    <string name="silent_banner_text">⚡ サイレントモードやマナーモードでもアラームは鳴ります。注：端末の電源が切れている場合は鳴りません。</string>
-    <string name="delete">削除</string>
-    <string name="duplicate">複製</string>
-    <string name="edit">編集</string>
-    <string name="cancel">キャンセル</string>
-    <string name="save">保存</string>
-    <string name="clear">クリア</string>
+    <string name="next_alarm_prefix">æ¬¡å›žï¼š</string>
+    <string name="no_active_alarms">ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚¢ãƒ©ãƒ¼ãƒ ãªã—</string>
+    <string name="calculating">è¨ˆç®—ä¸­â€¦</string>
+    <string name="no_alarms_yet">ã‚¢ãƒ©ãƒ¼ãƒ ã¯ã¾ã ã‚ã‚Šã¾ã›ã‚“</string>
+    <string name="no_alarms_hint">+ ã‚’ã‚¿ãƒƒãƒ—ã—ã¦æœ€åˆã®å‘¨æœŸã‚¢ãƒ©ãƒ¼ãƒ ã¾ãŸã¯é€±é–“ã‚¢ãƒ©ãƒ¼ãƒ ã‚’ä½œæˆã—ã¦ãã ã•ã„ã€‚</string>
+    <string name="notif_off_warning">âš  é€šçŸ¥ãŒç„¡åŠ¹ã§ã™ â€” ã‚¢ãƒ©ãƒ¼ãƒ ãŒé³´ã‚Šã¾ã›ã‚“</string>
+    <string name="silent_banner_text">âš¡ ã‚µã‚¤ãƒ¬ãƒ³ãƒˆãƒ¢ãƒ¼ãƒ‰ã‚„ãƒžãƒŠãƒ¼ãƒ¢ãƒ¼ãƒ‰ã§ã‚‚ã‚¢ãƒ©ãƒ¼ãƒ ã¯é³´ã‚Šã¾ã™ã€‚æ³¨ï¼šç«¯æœ«ã®é›»æºãŒåˆ‡ã‚Œã¦ã„ã‚‹å ´åˆã¯é³´ã‚Šã¾ã›ã‚“ã€‚</string>
+    <string name="delete">å‰Šé™¤</string>
+    <string name="duplicate">è¤‡è£½</string>
+    <string name="edit">ç·¨é›†</string>
+    <string name="cancel">ã‚­ãƒ£ãƒ³ã‚»ãƒ«</string>
+    <string name="save">ä¿å­˜</string>
+    <string name="clear">ã‚¯ãƒªã‚¢</string>
     <string name="ok">OK</string>
-    <string name="close">閉じる</string>
-    <string name="select_all">すべて選択</string>
-    <string name="select_none">選択解除</string>
-    <string name="selected_count">%d件選択中</string>
-    <string name="back_to_settings">設定に戻る</string>
+    <string name="close">é–‰ã˜ã‚‹</string>
+    <string name="select_all">ã™ã¹ã¦é¸æŠž</string>
+    <string name="select_none">é¸æŠžè§£é™¤</string>
+    <string name="selected_count">%dä»¶é¸æŠžä¸­</string>
+    <string name="back_to_settings">è¨­å®šã«æˆ»ã‚‹</string>
 
     <!-- Timer tab -->
-    <string name="timers_header">タイマー (%d/5)</string>
-    <string name="add_timer">タイマーを追加</string>
-    <string name="timer_default_name">タイマー %d</string>
-    <string name="unit_hh">時間</string>
-    <string name="unit_mm">分</string>
-    <string name="unit_ss">秒</string>
-    <string name="times_up">時間になりました！</string>
-    <string name="reset">リセット</string>
-    <string name="start">スタート</string>
-    <string name="pause">一時停止</string>
+    <string name="timers_header">ã‚¿ã‚¤ãƒžãƒ¼ (%d)</string>
+    <string name="add_timer">ã‚¿ã‚¤ãƒžãƒ¼ã‚’è¿½åŠ </string>
+    <string name="timer_default_name">ã‚¿ã‚¤ãƒžãƒ¼ %d</string>
+    <string name="unit_hh">æ™‚é–“</string>
+    <string name="unit_mm">åˆ†</string>
+    <string name="unit_ss">ç§’</string>
+    <string name="times_up">æ™‚é–“ã«ãªã‚Šã¾ã—ãŸï¼</string>
+    <string name="reset">ãƒªã‚»ãƒƒãƒˆ</string>
+    <string name="start">ã‚¹ã‚¿ãƒ¼ãƒˆ</string>
+    <string name="pause">ä¸€æ™‚åœæ­¢</string>
 
     <!-- Stopwatch tab -->
-    <string name="stopwatch_title">ストップウォッチ</string>
-    <string name="lap">ラップ</string>
-    <string name="stop">ストップ</string>
-    <string name="lap_prefix">ラップ %d：</string>
-    <string name="table_lap">ラップ</string>
-    <string name="table_lap_time">ラップタイム</string>
-    <string name="table_overall">合計</string>
+    <string name="stopwatch_title">ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒ</string>
+    <string name="lap">ãƒ©ãƒƒãƒ—</string>
+    <string name="stop">ã‚¹ãƒˆãƒƒãƒ—</string>
+    <string name="lap_prefix">ãƒ©ãƒƒãƒ— %dï¼š</string>
+    <string name="table_lap">ãƒ©ãƒƒãƒ—</string>
+    <string name="table_lap_time">ãƒ©ãƒƒãƒ—ã‚¿ã‚¤ãƒ </string>
+    <string name="table_overall">åˆè¨ˆ</string>
 
     <!-- Add/Edit Alarm Dialog -->
-    <string name="dialog_new_alarm">新規アラーム</string>
-    <string name="dialog_edit_alarm">アラーム編集</string>
-    <string name="alarm_time_section">アラーム時刻</string>
-    <string name="alarm_label_optional">ラベル（任意）</string>
-    <string name="alarm_label_placeholder">例：早番シフト</string>
-    <string name="tab_once">1回のみ</string>
-    <string name="alarm_once_desc">設定時刻に1回だけ鳴り、その後自動的にオフになります</string>
-    <string name="tab_daily">毎日</string>
-    <string name="tab_weekly">毎週</string>
-    <string name="tab_monthly">毎月</string>
-    <string name="tab_yearly">毎年</string>
-    <string name="tab_cyclic_days">周期日数</string>
-    <string name="tab_weekly_days">曜日指定</string>
-    <string name="repeat_daily_everyday">毎日</string>
-    <string name="repeat_daily_interval">間隔（N日ごと）</string>
-    <string name="repeat_monthly_date">毎月 %s 日</string>
-    <string name="repeat_monthly_day_of_week">毎月 %1$s %2$s</string>
-    <string name="repeat_monthly_selected_dates">指定した日付</string>
-    <string name="repeat_yearly_date">毎年 %2$s %1$s 日</string>
-    <string name="repeat_yearly_day_of_week">毎年 %3$s の %1$s %2$s</string>
-    <string name="repeat_yearly_selected_months">指定月の %s 日</string>
-    <string name="base_date_label">基準日</string>
-    <string name="select_dates_hint">繰り返す日を選択：</string>
-    <string name="select_months_hint">%s 日に繰り返す月を選択：</string>
-    <string name="sched_monthly_prefix">毎月</string>
-    <string name="sched_yearly_prefix">毎年</string>
-    <string name="cyclic_config_section">周期設定</string>
-    <string name="repeat_on_days_section">繰り返す曜日</string>
-    <string name="every_word">毎</string>
-    <string name="days_word">日ごと</string>
-    <string name="start_date">開始日</string>
-    <string name="snooze_duration_section">スヌーズ時間</string>
-    <string name="snooze_duration_hint">スヌーズ時間を分単位で選択または入力</string>
-    <string name="custom_colon">カスタム：</string>
-    <string name="minutes_word">分</string>
-    <string name="alarm_sound_section">アラーム音</string>
-    <string name="custom_track">カスタムトラック</string>
-    <string name="custom_track_sub">端末内の音声ファイル</string>
-    <string name="pick_from_device">端末から選択</string>
-    <string name="change_track">トラック変更</string>
-    <string name="volume_vibration_section">音量とバイブレーション</string>
-    <string name="vibrate">バイブレーション</string>
-    <string name="save_alarm">アラームを保存</string>
+    <string name="dialog_new_alarm">æ–°è¦ã‚¢ãƒ©ãƒ¼ãƒ </string>
+    <string name="dialog_edit_alarm">ã‚¢ãƒ©ãƒ¼ãƒ ç·¨é›†</string>
+    <string name="alarm_time_section">ã‚¢ãƒ©ãƒ¼ãƒ æ™‚åˆ»</string>
+    <string name="alarm_label_optional">ãƒ©ãƒ™ãƒ«ï¼ˆä»»æ„ï¼‰</string>
+    <string name="alarm_label_placeholder">ä¾‹ï¼šæ—©ç•ªã‚·ãƒ•ãƒˆ</string>
+    <string name="tab_once">1å›žã®ã¿</string>
+    <string name="alarm_once_desc">è¨­å®šæ™‚åˆ»ã«1å›žã ã‘é³´ã‚Šã€ãã®å¾Œè‡ªå‹•çš„ã«ã‚ªãƒ•ã«ãªã‚Šã¾ã™</string>
+    <string name="tab_daily">æ¯Žæ—¥</string>
+    <string name="tab_weekly">æ¯Žé€±</string>
+    <string name="tab_monthly">æ¯Žæœˆ</string>
+    <string name="tab_yearly">æ¯Žå¹´</string>
+    <string name="tab_cyclic_days">å‘¨æœŸæ—¥æ•°</string>
+    <string name="tab_weekly_days">æ›œæ—¥æŒ‡å®š</string>
+    <string name="repeat_daily_everyday">æ¯Žæ—¥</string>
+    <string name="repeat_daily_interval">é–“éš”ï¼ˆNæ—¥ã”ã¨ï¼‰</string>
+    <string name="repeat_monthly_date">æ¯Žæœˆ %s æ—¥</string>
+    <string name="repeat_monthly_day_of_week">æ¯Žæœˆ %1$s %2$s</string>
+    <string name="repeat_monthly_selected_dates">æŒ‡å®šã—ãŸæ—¥ä»˜</string>
+    <string name="repeat_yearly_date">æ¯Žå¹´ %2$s %1$s æ—¥</string>
+    <string name="repeat_yearly_day_of_week">æ¯Žå¹´ %3$s ã® %1$s %2$s</string>
+    <string name="repeat_yearly_selected_months">æŒ‡å®šæœˆã® %s æ—¥</string>
+    <string name="base_date_label">åŸºæº–æ—¥</string>
+    <string name="select_dates_hint">ç¹°ã‚Šè¿”ã™æ—¥ã‚’é¸æŠžï¼š</string>
+    <string name="select_months_hint">%s æ—¥ã«ç¹°ã‚Šè¿”ã™æœˆã‚’é¸æŠžï¼š</string>
+    <string name="sched_monthly_prefix">æ¯Žæœˆ</string>
+    <string name="sched_yearly_prefix">æ¯Žå¹´</string>
+    <string name="cyclic_config_section">å‘¨æœŸè¨­å®š</string>
+    <string name="repeat_on_days_section">ç¹°ã‚Šè¿”ã™æ›œæ—¥</string>
+    <string name="every_word">æ¯Ž</string>
+    <string name="days_word">æ—¥ã”ã¨</string>
+    <string name="start_date">é–‹å§‹æ—¥</string>
+    <string name="snooze_duration_section">ã‚¹ãƒŒãƒ¼ã‚ºæ™‚é–“</string>
+    <string name="snooze_duration_hint">ã‚¹ãƒŒãƒ¼ã‚ºæ™‚é–“ã‚’åˆ†å˜ä½ã§é¸æŠžã¾ãŸã¯å…¥åŠ›</string>
+    <string name="custom_colon">ã‚«ã‚¹ã‚¿ãƒ ï¼š</string>
+    <string name="minutes_word">åˆ†</string>
+    <string name="alarm_sound_section">ã‚¢ãƒ©ãƒ¼ãƒ éŸ³</string>
+    <string name="custom_track">ã‚«ã‚¹ã‚¿ãƒ ãƒˆãƒ©ãƒƒã‚¯</string>
+    <string name="custom_track_sub">ç«¯æœ«å†…ã®éŸ³å£°ãƒ•ã‚¡ã‚¤ãƒ«</string>
+    <string name="pick_from_device">ç«¯æœ«ã‹ã‚‰é¸æŠž</string>
+    <string name="change_track">ãƒˆãƒ©ãƒƒã‚¯å¤‰æ›´</string>
+    <string name="volume_vibration_section">éŸ³é‡ã¨ãƒã‚¤ãƒ–ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³</string>
+    <string name="vibrate">ãƒã‚¤ãƒ–ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³</string>
+    <string name="save_alarm">ã‚¢ãƒ©ãƒ¼ãƒ ã‚’ä¿å­˜</string>
 
     <!-- Weekday abbreviations -->
-    <string name="day_mo">月</string>
-    <string name="day_tu">火</string>
-    <string name="day_we">水</string>
-    <string name="day_th">木</string>
-    <string name="day_fr">金</string>
-    <string name="day_sa">土</string>
-    <string name="day_su">日</string>
+    <string name="day_mo">æœˆ</string>
+    <string name="day_tu">ç«</string>
+    <string name="day_we">æ°´</string>
+    <string name="day_th">æœ¨</string>
+    <string name="day_fr">é‡‘</string>
+    <string name="day_sa">åœŸ</string>
+    <string name="day_su">æ—¥</string>
 
-    <string name="sched_one_off">1回のみ</string>
-    <string name="sched_daily">毎日</string>
-    <string name="sched_mon_fri">月 – 金</string>
-    <string name="sched_weekends">土日</string>
-    <string name="sched_cyclic_prefix">%d日ごと</string>
+    <string name="sched_one_off">1å›žã®ã¿</string>
+    <string name="sched_daily">æ¯Žæ—¥</string>
+    <string name="sched_mon_fri">æœˆ â€“ é‡‘</string>
+    <string name="sched_weekends">åœŸæ—¥</string>
+    <string name="sched_cyclic_prefix">%dæ—¥ã”ã¨</string>
 
     <!-- Alarm History -->
-    <string name="alarm_history_title">アラーム履歴</string>
-    <string name="no_history_title">履歴なし</string>
-    <string name="no_history_desc">停止またはスヌーズしたアラームがここに表示されます。</string>
+    <string name="alarm_history_title">ã‚¢ãƒ©ãƒ¼ãƒ å±¥æ­´</string>
+    <string name="no_history_title">å±¥æ­´ãªã—</string>
+    <string name="no_history_desc">åœæ­¢ã¾ãŸã¯ã‚¹ãƒŒãƒ¼ã‚ºã—ãŸã‚¢ãƒ©ãƒ¼ãƒ ãŒã“ã“ã«è¡¨ç¤ºã•ã‚Œã¾ã™ã€‚</string>
 
     <!-- About Subpage -->
-    <string name="about_release_notes_header">アプリについてとリリースノート</string>
-    <string name="hero_tagline">シフト勤務・当直・交代勤務のためのスマートな周期アラーム</string>
-    <string name="support_community_header">サポート &amp; コミュニティ</string>
-    <string name="support_email_title">ご意見・ご要望・バグ報告</string>
-    <string name="release_history_title">リリース履歴 &amp; ノート</string>
-    <string name="release_history_subtitle">バージョンをタップするとノートが開閉します</string>
-    <string name="badge_latest">最新</string>
-    <string name="badge_current">現在のバージョン</string>
-    <string name="creator_ack_header">開発者 &amp; 謝辞</string>
-    <string name="creator_ack_body1">シフト勤務者や、通常の週単位では対応できない変則周期アラームを必要とするすべての人のために作られました。</string>
-    <string name="creator_ack_body2" formatted="false">100% AI支援開発。追跡なし。広告なし。完全無料。</string>
+    <string name="about_release_notes_header">ã‚¢ãƒ—ãƒªã«ã¤ã„ã¦ã¨ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="hero_tagline">ã‚·ãƒ•ãƒˆå‹¤å‹™ãƒ»å½“ç›´ãƒ»äº¤ä»£å‹¤å‹™ã®ãŸã‚ã®ã‚¹ãƒžãƒ¼ãƒˆãªå‘¨æœŸã‚¢ãƒ©ãƒ¼ãƒ </string>
+    <string name="support_community_header">ã‚µãƒãƒ¼ãƒˆ &amp; ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£</string>
+    <string name="support_email_title">ã”æ„è¦‹ãƒ»ã”è¦æœ›ãƒ»ãƒã‚°å ±å‘Š</string>
+    <string name="release_history_title">ãƒªãƒªãƒ¼ã‚¹å±¥æ­´ &amp; ãƒŽãƒ¼ãƒˆ</string>
+    <string name="release_history_subtitle">ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã‚’ã‚¿ãƒƒãƒ—ã™ã‚‹ã¨ãƒŽãƒ¼ãƒˆãŒé–‹é–‰ã—ã¾ã™</string>
+    <string name="badge_latest">æœ€æ–°</string>
+    <string name="badge_current">ç¾åœ¨ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³</string>
+    <string name="creator_ack_header">é–‹ç™ºè€… &amp; è¬è¾ž</string>
+    <string name="creator_ack_body1">ã‚·ãƒ•ãƒˆå‹¤å‹™è€…ã‚„ã€é€šå¸¸ã®é€±å˜ä½ã§ã¯å¯¾å¿œã§ããªã„å¤‰å‰‡å‘¨æœŸã‚¢ãƒ©ãƒ¼ãƒ ã‚’å¿…è¦ã¨ã™ã‚‹ã™ã¹ã¦ã®äººã®ãŸã‚ã«ä½œã‚‰ã‚Œã¾ã—ãŸã€‚</string>
+    <string name="creator_ack_body2" formatted="false">100% AIæ”¯æ´é–‹ç™ºã€‚è¿½è·¡ãªã—ã€‚åºƒå‘Šãªã—ã€‚å®Œå…¨ç„¡æ–™ã€‚</string>
 
     <!-- Ringing Screen & Snooze Details -->
-    <string name="alarm_ringing_title">アラーム鳴動中</string>
-    <string name="snoozed_alarm_ringing_title">スヌーズされたアラームが鳴動中</string>
-    <string name="current_time_label">現在時刻</string>
-    <string name="ringing_default_label">周期アラーム</string>
-    <string name="ringing_snooze_duration">スヌーズ時間</string>
-    <string name="ringing_btn_snooze">スヌーズ</string>
-    <string name="ringing_btn_dismiss">停止</string>
-    <string name="ringing_snoozed_info">%s にスヌーズ</string>
-    <string name="ringing_snoozed_subinfo">%1$d分間スヌーズ • 予定時刻: %2$s</string>
-    <string name="ringing_original_time">予定時刻: %s</string>
-    <string name="ringing_snoozed_notif_title">アラーム (スヌーズ): %s</string>
-    <string name="ringing_snoozed_notif_text">鳴動中 • %1$s に %2$d分間スヌーズ</string>
+    <string name="alarm_ringing_title">ã‚¢ãƒ©ãƒ¼ãƒ é³´å‹•ä¸­</string>
+    <string name="snoozed_alarm_ringing_title">ã‚¹ãƒŒãƒ¼ã‚ºã•ã‚ŒãŸã‚¢ãƒ©ãƒ¼ãƒ ãŒé³´å‹•ä¸­</string>
+    <string name="current_time_label">ç¾åœ¨æ™‚åˆ»</string>
+    <string name="ringing_default_label">å‘¨æœŸã‚¢ãƒ©ãƒ¼ãƒ </string>
+    <string name="ringing_snooze_duration">ã‚¹ãƒŒãƒ¼ã‚ºæ™‚é–“</string>
+    <string name="ringing_btn_snooze">ã‚¹ãƒŒãƒ¼ã‚º</string>
+    <string name="ringing_btn_dismiss">åœæ­¢</string>
+    <string name="ringing_snoozed_info">%s ã«ã‚¹ãƒŒãƒ¼ã‚º</string>
+    <string name="ringing_snoozed_subinfo">%1$dåˆ†é–“ã‚¹ãƒŒãƒ¼ã‚º â€¢ äºˆå®šæ™‚åˆ»: %2$s</string>
+    <string name="ringing_original_time">äºˆå®šæ™‚åˆ»: %s</string>
+    <string name="ringing_snoozed_notif_title">ã‚¢ãƒ©ãƒ¼ãƒ  (ã‚¹ãƒŒãƒ¼ã‚º): %s</string>
+    <string name="ringing_snoozed_notif_text">é³´å‹•ä¸­ â€¢ %1$s ã« %2$dåˆ†é–“ã‚¹ãƒŒãƒ¼ã‚º</string>
 
     <!-- Snooze Active Notification -->
-    <string name="snooze_notif_title">アラームをスヌーズ中: %s</string>
-    <string name="snooze_notif_content">%1$s に %2$d 分スヌーズ • %3$s に鳴動</string>
-    <string name="snooze_notif_subtext">スヌーズ中 (%d分)</string>
-    <string name="snooze_notif_big_text">%1$s に %2$d 分間スヌーズ\n%3$s に鳴動</string>
+    <string name="snooze_notif_title">ã‚¢ãƒ©ãƒ¼ãƒ ã‚’ã‚¹ãƒŒãƒ¼ã‚ºä¸­: %s</string>
+    <string name="snooze_notif_content">%1$s ã« %2$d åˆ†ã‚¹ãƒŒãƒ¼ã‚º â€¢ %3$s ã«é³´å‹•</string>
+    <string name="snooze_notif_subtext">ã‚¹ãƒŒãƒ¼ã‚ºä¸­ (%dåˆ†)</string>
+    <string name="snooze_notif_big_text">%1$s ã« %2$d åˆ†é–“ã‚¹ãƒŒãƒ¼ã‚º\n%3$s ã«é³´å‹•</string>
 
     <!-- Conflict Detection Strings -->
-    <string name="conflict_dialog_title">同一時刻のアラーム</string>
-    <string name="conflict_dialog_msg">%2$sの%1$s%3$sに既に設定されたアラームがあります。このまま保存しますか？</string>
-    <string name="conflict_warning_banner">注意: %2$sの%1$sに既にアラームがあります</string>
-    <string name="btn_save_anyway">そのまま保存</string>
-    <string name="btn_change_time">時間を変更</string>
+    <string name="conflict_dialog_title">åŒä¸€æ™‚åˆ»ã®ã‚¢ãƒ©ãƒ¼ãƒ </string>
+    <string name="conflict_dialog_msg">%2$sã®%1$s%3$sã«æ—¢ã«è¨­å®šã•ã‚ŒãŸã‚¢ãƒ©ãƒ¼ãƒ ãŒã‚ã‚Šã¾ã™ã€‚ã“ã®ã¾ã¾ä¿å­˜ã—ã¾ã™ã‹ï¼Ÿ</string>
+    <string name="conflict_warning_banner">æ³¨æ„: %2$sã®%1$sã«æ—¢ã«ã‚¢ãƒ©ãƒ¼ãƒ ãŒã‚ã‚Šã¾ã™</string>
+    <string name="btn_save_anyway">ãã®ã¾ã¾ä¿å­˜</string>
+    <string name="btn_change_time">æ™‚é–“ã‚’å¤‰æ›´</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">v1.8.3 リリースノート</string>
-    <string name="rel_v1_8_2_title">v1.8.2 更新情報</string>
-    <string name="rel_v1_8_1_title">v1.8.1 更新情報</string>
-    <string name="rel_v1_8_title">v1.8 更新情報</string>
-    <string name="rel_v1_7_3_title">v1.7.3 更新情報</string>
-    <string name="rel_v1_7_2_title">v1.7.2 更新情報</string>
-    <string name="rel_v1_7_1_title">v1.7.1 更新情報</string>
-    <string name="rel_v1_7_title">v1.7 更新情報</string>
-    <string name="rel_v1_6_5_title">v1.6.5 リリースノート</string>
+    <string name="rel_v1_8_3_title">v1.8.3 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_8_2_title">v1.8.2 æ›´æ–°æƒ…å ±</string>
+    <string name="rel_v1_8_1_title">v1.8.1 æ›´æ–°æƒ…å ±</string>
+    <string name="rel_v1_8_title">v1.8 æ›´æ–°æƒ…å ±</string>
+    <string name="rel_v1_7_3_title">v1.7.3 æ›´æ–°æƒ…å ±</string>
+    <string name="rel_v1_7_2_title">v1.7.2 æ›´æ–°æƒ…å ±</string>
+    <string name="rel_v1_7_1_title">v1.7.1 æ›´æ–°æƒ…å ±</string>
+    <string name="rel_v1_7_title">v1.7 æ›´æ–°æƒ…å ±</string>
+    <string name="rel_v1_6_5_title">v1.6.5 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
 
         <!-- Release Notes Items v1.8.3 -->
-    <string name="rel_v1_8_3_item1">同一時刻重複チェック — 同じ日の同じ時刻にアラームが設定されている場合に自動警告と確認画面を表示</string>
-    <string name="rel_v1_8_3_item2">画面スペースの最大化 — アプリ名ヘッダーを削除し、次回アラーム表示を超小型チップ化</string>
-    <string name="rel_v1_8_3_item3">カード表示・リスト表示モード — コンパクトなカードと高密度リスト表示を瞬時に切り替え可能</string>
-    <string name="rel_v1_8_3_item4">プロ仕様の透過アイコン — 暗い正方形の背景を削除し、ファイルマネージャーやランチャーでの縮尺を統一</string>
+    <string name="rel_v1_8_3_item1">åŒä¸€æ™‚åˆ»é‡è¤‡ãƒã‚§ãƒƒã‚¯ â€” åŒã˜æ—¥ã®åŒã˜æ™‚åˆ»ã«ã‚¢ãƒ©ãƒ¼ãƒ ãŒè¨­å®šã•ã‚Œã¦ã„ã‚‹å ´åˆã«è‡ªå‹•è­¦å‘Šã¨ç¢ºèªç”»é¢ã‚’è¡¨ç¤º</string>
+    <string name="rel_v1_8_3_item2">ç”»é¢ã‚¹ãƒšãƒ¼ã‚¹ã®æœ€å¤§åŒ– â€” ã‚¢ãƒ—ãƒªåãƒ˜ãƒƒãƒ€ãƒ¼ã‚’å‰Šé™¤ã—ã€æ¬¡å›žã‚¢ãƒ©ãƒ¼ãƒ è¡¨ç¤ºã‚’è¶…å°åž‹ãƒãƒƒãƒ—åŒ–</string>
+    <string name="rel_v1_8_3_item3">ã‚«ãƒ¼ãƒ‰è¡¨ç¤ºãƒ»ãƒªã‚¹ãƒˆè¡¨ç¤ºãƒ¢ãƒ¼ãƒ‰ â€” ã‚³ãƒ³ãƒ‘ã‚¯ãƒˆãªã‚«ãƒ¼ãƒ‰ã¨é«˜å¯†åº¦ãƒªã‚¹ãƒˆè¡¨ç¤ºã‚’çž¬æ™‚ã«åˆ‡ã‚Šæ›¿ãˆå¯èƒ½</string>
+    <string name="rel_v1_8_3_item4">ãƒ—ãƒ­ä»•æ§˜ã®é€éŽã‚¢ã‚¤ã‚³ãƒ³ â€” æš—ã„æ­£æ–¹å½¢ã®èƒŒæ™¯ã‚’å‰Šé™¤ã—ã€ãƒ•ã‚¡ã‚¤ãƒ«ãƒžãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚„ãƒ©ãƒ³ãƒãƒ£ãƒ¼ã§ã®ç¸®å°ºã‚’çµ±ä¸€</string>
 
     <!-- Release Notes Items v1.8.2 -->
-    <string name="rel_v1_8_2_item1">F-Droid自動更新の互換性向上 — F-Droid Botによる円滑な自動更新のためバージョンコードを10桁形式に更新</string>
-    <string name="rel_v1_8_2_item2">安定性とメンテナンス — 内部安定性の向上およびリリース情報の同期</string>
+    <string name="rel_v1_8_2_item1">F-Droidè‡ªå‹•æ›´æ–°ã®äº’æ›æ€§å‘ä¸Š â€” F-Droid Botã«ã‚ˆã‚‹å††æ»‘ãªè‡ªå‹•æ›´æ–°ã®ãŸã‚ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã‚³ãƒ¼ãƒ‰ã‚’10æ¡å½¢å¼ã«æ›´æ–°</string>
+    <string name="rel_v1_8_2_item2">å®‰å®šæ€§ã¨ãƒ¡ãƒ³ãƒ†ãƒŠãƒ³ã‚¹ â€” å†…éƒ¨å®‰å®šæ€§ã®å‘ä¸ŠãŠã‚ˆã³ãƒªãƒªãƒ¼ã‚¹æƒ…å ±ã®åŒæœŸ</string>
 
     <!-- Release Notes Items v1.8.1 -->
-    <string name="rel_v1_8_1_item1">ホーム画面ヘッダーの刷新 — ブランド名・時計・日付をすっきりとしたアプリ名「Cyclic Alarms」に変更</string>
-    <string name="rel_v1_8_1_item2">パフォーマンス最適化 — バッテリーとCPU負荷を抑えるため継続的な時計更新ループを削除</string>
+    <string name="rel_v1_8_1_item1">ãƒ›ãƒ¼ãƒ ç”»é¢ãƒ˜ãƒƒãƒ€ãƒ¼ã®åˆ·æ–° â€” ãƒ–ãƒ©ãƒ³ãƒ‰åãƒ»æ™‚è¨ˆãƒ»æ—¥ä»˜ã‚’ã™ã£ãã‚Šã¨ã—ãŸã‚¢ãƒ—ãƒªåã€ŒCyclic Alarmsã€ã«å¤‰æ›´</string>
+    <string name="rel_v1_8_1_item2">ãƒ‘ãƒ•ã‚©ãƒ¼ãƒžãƒ³ã‚¹æœ€é©åŒ– â€” ãƒãƒƒãƒ†ãƒªãƒ¼ã¨CPUè² è·ã‚’æŠ‘ãˆã‚‹ãŸã‚ç¶™ç¶šçš„ãªæ™‚è¨ˆæ›´æ–°ãƒ«ãƒ¼ãƒ—ã‚’å‰Šé™¤</string>
 
         <!-- Release Notes Items v1.8 -->
-    <string name="rel_v1_8_item1">アラーム複製機能 — 既存のアラームをワンタップで複製し、保存前に各設定を素早く編集可能</string>
-    <string name="rel_v1_8_item2">洗練された全画面レイアウト — ナビゲーションバー上の不要な空白リボンを解消し、より見やすいリスト画面を実現</string>
+    <string name="rel_v1_8_item1">ã‚¢ãƒ©ãƒ¼ãƒ è¤‡è£½æ©Ÿèƒ½ â€” æ—¢å­˜ã®ã‚¢ãƒ©ãƒ¼ãƒ ã‚’ãƒ¯ãƒ³ã‚¿ãƒƒãƒ—ã§è¤‡è£½ã—ã€ä¿å­˜å‰ã«å„è¨­å®šã‚’ç´ æ—©ãç·¨é›†å¯èƒ½</string>
+    <string name="rel_v1_8_item2">æ´—ç·´ã•ã‚ŒãŸå…¨ç”»é¢ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ â€” ãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ãƒãƒ¼ä¸Šã®ä¸è¦ãªç©ºç™½ãƒªãƒœãƒ³ã‚’è§£æ¶ˆã—ã€ã‚ˆã‚Šè¦‹ã‚„ã™ã„ãƒªã‚¹ãƒˆç”»é¢ã‚’å®Ÿç¾</string>
 
     <!-- Release Notes Items v1.7.3 -->
-    <string name="rel_v1_7_3_item1">1回のみのアラーム設定 — 1回だけ鳴って自動的に無効化されるアラームを簡単に設定可能</string>
-    <string name="rel_v1_7_3_item2">タイマー番号の修正 — %d 表示不具合を解消し、削除時に残りのタイマーを自動的に連番に再整理</string>
+    <string name="rel_v1_7_3_item1">1å›žã®ã¿ã®ã‚¢ãƒ©ãƒ¼ãƒ è¨­å®š â€” 1å›žã ã‘é³´ã£ã¦è‡ªå‹•çš„ã«ç„¡åŠ¹åŒ–ã•ã‚Œã‚‹ã‚¢ãƒ©ãƒ¼ãƒ ã‚’ç°¡å˜ã«è¨­å®šå¯èƒ½</string>
+    <string name="rel_v1_7_3_item2">ã‚¿ã‚¤ãƒžãƒ¼ç•ªå·ã®ä¿®æ­£ â€” %d è¡¨ç¤ºä¸å…·åˆã‚’è§£æ¶ˆã—ã€å‰Šé™¤æ™‚ã«æ®‹ã‚Šã®ã‚¿ã‚¤ãƒžãƒ¼ã‚’è‡ªå‹•çš„ã«é€£ç•ªã«å†æ•´ç†</string>
 
         <!-- Release Notes Items v1.7.2 -->
-    <string name="rel_v1_7_2_item1">タイマーのロック画面修正 — タイマーを停止またはリセットした際、追加のロック解除なしで即座にロック画面へ復帰</string>
-    <string name="rel_v1_7_2_item2">重複通知の抑制 — タイマーの全画面アラート表示中に不要なヘッドアップ通知バナーを非表示化</string>
+    <string name="rel_v1_7_2_item1">ã‚¿ã‚¤ãƒžãƒ¼ã®ãƒ­ãƒƒã‚¯ç”»é¢ä¿®æ­£ â€” ã‚¿ã‚¤ãƒžãƒ¼ã‚’åœæ­¢ã¾ãŸã¯ãƒªã‚»ãƒƒãƒˆã—ãŸéš›ã€è¿½åŠ ã®ãƒ­ãƒƒã‚¯è§£é™¤ãªã—ã§å³åº§ã«ãƒ­ãƒƒã‚¯ç”»é¢ã¸å¾©å¸°</string>
+    <string name="rel_v1_7_2_item2">é‡è¤‡é€šçŸ¥ã®æŠ‘åˆ¶ â€” ã‚¿ã‚¤ãƒžãƒ¼ã®å…¨ç”»é¢ã‚¢ãƒ©ãƒ¼ãƒˆè¡¨ç¤ºä¸­ã«ä¸è¦ãªãƒ˜ãƒƒãƒ‰ã‚¢ãƒƒãƒ—é€šçŸ¥ãƒãƒŠãƒ¼ã‚’éžè¡¨ç¤ºåŒ–</string>
 
     <!-- Release Notes Items v1.7.1 -->
-    <string name="rel_v1_7_1_item1">12時間／24時間表示の完全統一 — アラーム一覧、設定ダイアログ、試聴プレビュー、通知のすべてが選択した時間形式に厳格に従います</string>
-    <string name="rel_v1_7_1_item2">柔軟な繰り返し周期エンジン — 毎日、毎週、毎月（例：20日、第3火曜日、指定日）、毎年（例：10月20日、10月第3火曜日、指定月）のアラーム設定に対応</string>
-    <string name="rel_v1_6_4_title">v1.6.4 リリースノート</string>
-    <string name="rel_v1_6_3_title">v1.6.3 リリースノート</string>
-    <string name="rel_v1_6_2_title">v1.6.2 リリースノート</string>
-    <string name="rel_v1_6_1_title">v1.6.1 リリースノート</string>
-    <string name="rel_v1_6_title">v1.6 リリースノート</string>
-    <string name="rel_v1_5_title">v1.5 リリースノート</string>
-    <string name="rel_v1_4_title">v1.4 リリースノート</string>
-    <string name="rel_v1_3_title">v1.3 リリースノート</string>
-    <string name="rel_v1_2_title">v1.2 リリースノート</string>
-    <string name="rel_v1_1_title">v1.1 リリースノート</string>
-    <string name="rel_v1_0_title">v1.0 初回リリース</string>
+    <string name="rel_v1_7_1_item1">12æ™‚é–“ï¼24æ™‚é–“è¡¨ç¤ºã®å®Œå…¨çµ±ä¸€ â€” ã‚¢ãƒ©ãƒ¼ãƒ ä¸€è¦§ã€è¨­å®šãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã€è©¦è´ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ã€é€šçŸ¥ã®ã™ã¹ã¦ãŒé¸æŠžã—ãŸæ™‚é–“å½¢å¼ã«åŽ³æ ¼ã«å¾“ã„ã¾ã™</string>
+    <string name="rel_v1_7_1_item2">æŸ”è»Ÿãªç¹°ã‚Šè¿”ã—å‘¨æœŸã‚¨ãƒ³ã‚¸ãƒ³ â€” æ¯Žæ—¥ã€æ¯Žé€±ã€æ¯Žæœˆï¼ˆä¾‹ï¼š20æ—¥ã€ç¬¬3ç«æ›œæ—¥ã€æŒ‡å®šæ—¥ï¼‰ã€æ¯Žå¹´ï¼ˆä¾‹ï¼š10æœˆ20æ—¥ã€10æœˆç¬¬3ç«æ›œæ—¥ã€æŒ‡å®šæœˆï¼‰ã®ã‚¢ãƒ©ãƒ¼ãƒ è¨­å®šã«å¯¾å¿œ</string>
+    <string name="rel_v1_6_4_title">v1.6.4 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_6_3_title">v1.6.3 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_6_2_title">v1.6.2 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_6_1_title">v1.6.1 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_6_title">v1.6 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_5_title">v1.5 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_4_title">v1.4 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_3_title">v1.3 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_2_title">v1.2 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_1_title">v1.1 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_0_title">v1.0 åˆå›žãƒªãƒªãƒ¼ã‚¹</string>
 
     <!-- Release Notes Items v1.7 -->
-    <string name="rel_v1_7_item1">ライブスヌーズ通知 — 残り時間のライブカウントダウン、スヌーズ時刻と期間の表示、ワンタップ解除対応</string>
-    <string name="rel_v1_7_item2">強化された鳴動画面 — 全画面鳴動時に現在時刻およびスヌーズ時刻の詳細を表示</string>
+    <string name="rel_v1_7_item1">ãƒ©ã‚¤ãƒ–ã‚¹ãƒŒãƒ¼ã‚ºé€šçŸ¥ â€” æ®‹ã‚Šæ™‚é–“ã®ãƒ©ã‚¤ãƒ–ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã€ã‚¹ãƒŒãƒ¼ã‚ºæ™‚åˆ»ã¨æœŸé–“ã®è¡¨ç¤ºã€ãƒ¯ãƒ³ã‚¿ãƒƒãƒ—è§£é™¤å¯¾å¿œ</string>
+    <string name="rel_v1_7_item2">å¼·åŒ–ã•ã‚ŒãŸé³´å‹•ç”»é¢ â€” å…¨ç”»é¢é³´å‹•æ™‚ã«ç¾åœ¨æ™‚åˆ»ãŠã‚ˆã³ã‚¹ãƒŒãƒ¼ã‚ºæ™‚åˆ»ã®è©³ç´°ã‚’è¡¨ç¤º</string>
 
     <!-- Release Notes Items v1.6.5 -->
-    <string name="rel_v1_6_5_item1">1回のみのアラームの不具合修正 — 1回限りのアラームが鳴動および停止後に自動的にオフになり、意図しない毎日の繰り返し鳴動を防ぐよう修正しました</string>
+    <string name="rel_v1_6_5_item1">1å›žã®ã¿ã®ã‚¢ãƒ©ãƒ¼ãƒ ã®ä¸å…·åˆä¿®æ­£ â€” 1å›žé™ã‚Šã®ã‚¢ãƒ©ãƒ¼ãƒ ãŒé³´å‹•ãŠã‚ˆã³åœæ­¢å¾Œã«è‡ªå‹•çš„ã«ã‚ªãƒ•ã«ãªã‚Šã€æ„å›³ã—ãªã„æ¯Žæ—¥ã®ç¹°ã‚Šè¿”ã—é³´å‹•ã‚’é˜²ãã‚ˆã†ä¿®æ­£ã—ã¾ã—ãŸ</string>
 
     <!-- Release Notes Items v1.6.4 -->
-    <string name="rel_v1_6_4_item1">完全オフライン多言語対応 — 全画面、タブ、ダイアログ、タイマー、ストップウォッチ、設定、更新ノート、アラーム鳴動画面を11言語で完全に翻訳</string>
-    <string name="rel_v1_6_4_item2">初回起動時の優先言語選択 — システム権限要求の前に言語およびテーマ選択ダイアログを即時表示</string>
-    <string name="rel_v1_6_4_item3">統一された標準数字表記 — 全言語において数字は厳格に 1, 2, 3 表記を維持し、明瞭な視認性を確保</string>
+    <string name="rel_v1_6_4_item1">å®Œå…¨ã‚ªãƒ•ãƒ©ã‚¤ãƒ³å¤šè¨€èªžå¯¾å¿œ â€” å…¨ç”»é¢ã€ã‚¿ãƒ–ã€ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã€ã‚¿ã‚¤ãƒžãƒ¼ã€ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒã€è¨­å®šã€æ›´æ–°ãƒŽãƒ¼ãƒˆã€ã‚¢ãƒ©ãƒ¼ãƒ é³´å‹•ç”»é¢ã‚’11è¨€èªžã§å®Œå…¨ã«ç¿»è¨³</string>
+    <string name="rel_v1_6_4_item2">åˆå›žèµ·å‹•æ™‚ã®å„ªå…ˆè¨€èªžé¸æŠž â€” ã‚·ã‚¹ãƒ†ãƒ æ¨©é™è¦æ±‚ã®å‰ã«è¨€èªžãŠã‚ˆã³ãƒ†ãƒ¼ãƒžé¸æŠžãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’å³æ™‚è¡¨ç¤º</string>
+    <string name="rel_v1_6_4_item3">çµ±ä¸€ã•ã‚ŒãŸæ¨™æº–æ•°å­—è¡¨è¨˜ â€” å…¨è¨€èªžã«ãŠã„ã¦æ•°å­—ã¯åŽ³æ ¼ã« 1, 2, 3 è¡¨è¨˜ã‚’ç¶­æŒã—ã€æ˜Žçž­ãªè¦–èªæ€§ã‚’ç¢ºä¿</string>
 
     <!-- Release Notes Items v1.6.3 -->
-    <string name="rel_v1_6_3_item1">多言語対応の基盤 — アプリ内言語ピッカーおよび11のオフライン言語リソースを追加</string>
-    <string name="rel_v1_6_3_item2">初回セットアップダイアログ — インストール時にお好みの言語とテーマを簡単選択</string>
-    <string name="rel_v1_6_3_item3">アプリ内言語設定 — 「設定」からいつでも表示言語をスムーズに変更可能</string>
+    <string name="rel_v1_6_3_item1">å¤šè¨€èªžå¯¾å¿œã®åŸºç›¤ â€” ã‚¢ãƒ—ãƒªå†…è¨€èªžãƒ”ãƒƒã‚«ãƒ¼ãŠã‚ˆã³11ã®ã‚ªãƒ•ãƒ©ã‚¤ãƒ³è¨€èªžãƒªã‚½ãƒ¼ã‚¹ã‚’è¿½åŠ </string>
+    <string name="rel_v1_6_3_item2">åˆå›žã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ãƒ€ã‚¤ã‚¢ãƒ­ã‚° â€” ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«æ™‚ã«ãŠå¥½ã¿ã®è¨€èªžã¨ãƒ†ãƒ¼ãƒžã‚’ç°¡å˜é¸æŠž</string>
+    <string name="rel_v1_6_3_item3">ã‚¢ãƒ—ãƒªå†…è¨€èªžè¨­å®š â€” ã€Œè¨­å®šã€ã‹ã‚‰ã„ã¤ã§ã‚‚è¡¨ç¤ºè¨€èªžã‚’ã‚¹ãƒ ãƒ¼ã‚ºã«å¤‰æ›´å¯èƒ½</string>
 
     <!-- Release Notes Items v1.6.2 -->
-    <string name="rel_v1_6_2_item1">Android 9 互換性修正 — Android 9 および以前のバージョンでの強制終了を解消</string>
-    <string name="rel_v1_6_2_item2">バックグラウンドサービス保護 — フォアグラウンド通知ガードにより安定したタイマー計測を保証</string>
-    <string name="rel_v1_6_2_item3">タイマー音の即時停止 — 「クリア」または「リセット」タップでアラーム音が瞬時に停止</string>
-    <string name="rel_v1_6_2_item4">スマート通知ナビゲーション — 通知タイトルが状態を示し、タップで該当タブを的確に開く</string>
-    <string name="rel_v1_6_2_item5">クリーンなアラームライフサイクル — 即座の停止とバックグラウンド漏れのない確実なロック画面復帰</string>
+    <string name="rel_v1_6_2_item1">Android 9 äº’æ›æ€§ä¿®æ­£ â€” Android 9 ãŠã‚ˆã³ä»¥å‰ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã§ã®å¼·åˆ¶çµ‚äº†ã‚’è§£æ¶ˆ</string>
+    <string name="rel_v1_6_2_item2">ãƒãƒƒã‚¯ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ã‚µãƒ¼ãƒ“ã‚¹ä¿è­· â€” ãƒ•ã‚©ã‚¢ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰é€šçŸ¥ã‚¬ãƒ¼ãƒ‰ã«ã‚ˆã‚Šå®‰å®šã—ãŸã‚¿ã‚¤ãƒžãƒ¼è¨ˆæ¸¬ã‚’ä¿è¨¼</string>
+    <string name="rel_v1_6_2_item3">ã‚¿ã‚¤ãƒžãƒ¼éŸ³ã®å³æ™‚åœæ­¢ â€” ã€Œã‚¯ãƒªã‚¢ã€ã¾ãŸã¯ã€Œãƒªã‚»ãƒƒãƒˆã€ã‚¿ãƒƒãƒ—ã§ã‚¢ãƒ©ãƒ¼ãƒ éŸ³ãŒçž¬æ™‚ã«åœæ­¢</string>
+    <string name="rel_v1_6_2_item4">ã‚¹ãƒžãƒ¼ãƒˆé€šçŸ¥ãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ â€” é€šçŸ¥ã‚¿ã‚¤ãƒˆãƒ«ãŒçŠ¶æ…‹ã‚’ç¤ºã—ã€ã‚¿ãƒƒãƒ—ã§è©²å½“ã‚¿ãƒ–ã‚’çš„ç¢ºã«é–‹ã</string>
+    <string name="rel_v1_6_2_item5">ã‚¯ãƒªãƒ¼ãƒ³ãªã‚¢ãƒ©ãƒ¼ãƒ ãƒ©ã‚¤ãƒ•ã‚µã‚¤ã‚¯ãƒ« â€” å³åº§ã®åœæ­¢ã¨ãƒãƒƒã‚¯ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰æ¼ã‚Œã®ãªã„ç¢ºå®Ÿãªãƒ­ãƒƒã‚¯ç”»é¢å¾©å¸°</string>
 
     <!-- Release Notes Items v1.6.1 -->
-    <string name="rel_v1_6_1_item1">F-Droid 基準準拠 — クリーンなオープンソースメタデータ、Apache-2.0 ライセンス、ネットワーク更新チェックの排除</string>
-    <string name="rel_v1_6_1_item2">権限フローの簡素化 — 新旧 Android の両方に対応した明快な権限管理画面</string>
+    <string name="rel_v1_6_1_item1">F-Droid åŸºæº–æº–æ‹  â€” ã‚¯ãƒªãƒ¼ãƒ³ãªã‚ªãƒ¼ãƒ—ãƒ³ã‚½ãƒ¼ã‚¹ãƒ¡ã‚¿ãƒ‡ãƒ¼ã‚¿ã€Apache-2.0 ãƒ©ã‚¤ã‚»ãƒ³ã‚¹ã€ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯æ›´æ–°ãƒã‚§ãƒƒã‚¯ã®æŽ’é™¤</string>
+    <string name="rel_v1_6_1_item2">æ¨©é™ãƒ•ãƒ­ãƒ¼ã®ç°¡ç´ åŒ– â€” æ–°æ—§ Android ã®ä¸¡æ–¹ã«å¯¾å¿œã—ãŸæ˜Žå¿«ãªæ¨©é™ç®¡ç†ç”»é¢</string>
 
     <!-- Release Notes Items v1.6 -->
-    <string name="rel_v1_6_item1">常駐バックグラウンド通知 — 動作中の通知はスワイプ削除不可、「すべて停止」ボタン付き</string>
-    <string name="rel_v1_6_item2">ライトモードの時刻コントラスト改善 — 見やすく明瞭な高コントラストカラーを採用</string>
-    <string name="rel_v1_6_item3">ライトモード背景色の最適化 — 明度スライダーの効果が際立つバランスの良いグレーブルー背景</string>
+    <string name="rel_v1_6_item1">å¸¸é§ãƒãƒƒã‚¯ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰é€šçŸ¥ â€” å‹•ä½œä¸­ã®é€šçŸ¥ã¯ã‚¹ãƒ¯ã‚¤ãƒ—å‰Šé™¤ä¸å¯ã€ã€Œã™ã¹ã¦åœæ­¢ã€ãƒœã‚¿ãƒ³ä»˜ã</string>
+    <string name="rel_v1_6_item2">ãƒ©ã‚¤ãƒˆãƒ¢ãƒ¼ãƒ‰ã®æ™‚åˆ»ã‚³ãƒ³ãƒˆãƒ©ã‚¹ãƒˆæ”¹å–„ â€” è¦‹ã‚„ã™ãæ˜Žçž­ãªé«˜ã‚³ãƒ³ãƒˆãƒ©ã‚¹ãƒˆã‚«ãƒ©ãƒ¼ã‚’æŽ¡ç”¨</string>
+    <string name="rel_v1_6_item3">ãƒ©ã‚¤ãƒˆãƒ¢ãƒ¼ãƒ‰èƒŒæ™¯è‰²ã®æœ€é©åŒ– â€” æ˜Žåº¦ã‚¹ãƒ©ã‚¤ãƒ€ãƒ¼ã®åŠ¹æžœãŒéš›ç«‹ã¤ãƒãƒ©ãƒ³ã‚¹ã®è‰¯ã„ã‚°ãƒ¬ãƒ¼ãƒ–ãƒ«ãƒ¼èƒŒæ™¯</string>
 
     <!-- Release Notes Items v1.5 -->
-    <string name="rel_v1_5_item1">カスタム曲の自動保持 — 最後に使用した音楽ファイルを新規アラームに自動適用</string>
-    <string name="rel_v1_5_item2">マルチタイマー — 最大5つの個別カウントダウンタイマーを同時に実行可能</string>
-    <string name="rel_v1_5_item3">Pure Dark モード — 有機ELディスプレイのバッテリーを節約する完全な黒 (AMOLED)</string>
-    <string name="rel_v1_5_item4">ライトモード明度スライダー — 背景をグレーがかった色から純白まで自由に調整</string>
-    <string name="rel_v1_5_item5">バックグラウンドタイマー &amp; ストップウォッチ — アプリを閉じてもフォアグラウンドサービスで継続動作</string>
-    <string name="rel_v1_5_item6">サイレント・マナーモードでの鳴動 — 着信音量をバイパスして確実にアラーム鳴動</string>
+    <string name="rel_v1_5_item1">ã‚«ã‚¹ã‚¿ãƒ æ›²ã®è‡ªå‹•ä¿æŒ â€” æœ€å¾Œã«ä½¿ç”¨ã—ãŸéŸ³æ¥½ãƒ•ã‚¡ã‚¤ãƒ«ã‚’æ–°è¦ã‚¢ãƒ©ãƒ¼ãƒ ã«è‡ªå‹•é©ç”¨</string>
+    <string name="rel_v1_5_item2">ãƒžãƒ«ãƒã‚¿ã‚¤ãƒžãƒ¼ â€” æœ€å¤§5ã¤ã®å€‹åˆ¥ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã‚¿ã‚¤ãƒžãƒ¼ã‚’åŒæ™‚ã«å®Ÿè¡Œå¯èƒ½</string>
+    <string name="rel_v1_5_item3">Pure Dark ãƒ¢ãƒ¼ãƒ‰ â€” æœ‰æ©ŸELãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ã®ãƒãƒƒãƒ†ãƒªãƒ¼ã‚’ç¯€ç´„ã™ã‚‹å®Œå…¨ãªé»’ (AMOLED)</string>
+    <string name="rel_v1_5_item4">ãƒ©ã‚¤ãƒˆãƒ¢ãƒ¼ãƒ‰æ˜Žåº¦ã‚¹ãƒ©ã‚¤ãƒ€ãƒ¼ â€” èƒŒæ™¯ã‚’ã‚°ãƒ¬ãƒ¼ãŒã‹ã£ãŸè‰²ã‹ã‚‰ç´”ç™½ã¾ã§è‡ªç”±ã«èª¿æ•´</string>
+    <string name="rel_v1_5_item5">ãƒãƒƒã‚¯ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ã‚¿ã‚¤ãƒžãƒ¼ &amp; ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒ â€” ã‚¢ãƒ—ãƒªã‚’é–‰ã˜ã¦ã‚‚ãƒ•ã‚©ã‚¢ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ã‚µãƒ¼ãƒ“ã‚¹ã§ç¶™ç¶šå‹•ä½œ</string>
+    <string name="rel_v1_5_item6">ã‚µã‚¤ãƒ¬ãƒ³ãƒˆãƒ»ãƒžãƒŠãƒ¼ãƒ¢ãƒ¼ãƒ‰ã§ã®é³´å‹• â€” ç€ä¿¡éŸ³é‡ã‚’ãƒã‚¤ãƒ‘ã‚¹ã—ã¦ç¢ºå®Ÿã«ã‚¢ãƒ©ãƒ¼ãƒ é³´å‹•</string>
 
     <!-- Release Notes Items v1.4 -->
-    <string name="rel_v1_4_item1">公式パッケージ名の刷新 — com.beemasfincon.cyclicalarms に更新</string>
-    <string name="rel_v1_4_item2">信頼性の向上 — アラームスケジュールとサービスライフサイクルの大幅な堅牢化</string>
+    <string name="rel_v1_4_item1">å…¬å¼ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸åã®åˆ·æ–° â€” com.beemasfincon.cyclicalarms ã«æ›´æ–°</string>
+    <string name="rel_v1_4_item2">ä¿¡é ¼æ€§ã®å‘ä¸Š â€” ã‚¢ãƒ©ãƒ¼ãƒ ã‚¹ã‚±ã‚¸ãƒ¥ãƒ¼ãƒ«ã¨ã‚µãƒ¼ãƒ“ã‚¹ãƒ©ã‚¤ãƒ•ã‚µã‚¤ã‚¯ãƒ«ã®å¤§å¹…ãªå …ç‰¢åŒ–</string>
 
     <!-- Release Notes Items v1.3 -->
-    <string name="rel_v1_3_item1">タイマー — プログレスリング、クイックプリセット (1分〜30分)、音とバイブレーションによるカウントダウン</string>
-    <string name="rel_v1_3_item2">ストップウォッチ — ラップ記録、最速/最遅ラップの強調表示、タッチ効果音付きの経過時間計測</string>
-    <string name="rel_v1_3_item3">厳格なロック画面プライバシー — アラーム鳴動時のみロック画面上に表示し、停止後は即座にロック</string>
-    <string name="rel_v1_3_item4">4タブ構成ナビゲーション — アラーム、タイマー、ストップウォッチ、情報ページを含む設定</string>
-    <string name="rel_v1_3_item5">周期タブを初期表示 — 新規アラーム作成時に「周期日数」タブがデフォルトで開く</string>
-    <string name="rel_v1_3_item6">アプリアイコンの最適化 — ランチャーでアイコンが切り取られないよう表示を修正</string>
+    <string name="rel_v1_3_item1">ã‚¿ã‚¤ãƒžãƒ¼ â€” ãƒ—ãƒ­ã‚°ãƒ¬ã‚¹ãƒªãƒ³ã‚°ã€ã‚¯ã‚¤ãƒƒã‚¯ãƒ—ãƒªã‚»ãƒƒãƒˆ (1åˆ†ã€œ30åˆ†)ã€éŸ³ã¨ãƒã‚¤ãƒ–ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã«ã‚ˆã‚‹ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³</string>
+    <string name="rel_v1_3_item2">ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒ â€” ãƒ©ãƒƒãƒ—è¨˜éŒ²ã€æœ€é€Ÿ/æœ€é…ãƒ©ãƒƒãƒ—ã®å¼·èª¿è¡¨ç¤ºã€ã‚¿ãƒƒãƒåŠ¹æžœéŸ³ä»˜ãã®çµŒéŽæ™‚é–“è¨ˆæ¸¬</string>
+    <string name="rel_v1_3_item3">åŽ³æ ¼ãªãƒ­ãƒƒã‚¯ç”»é¢ãƒ—ãƒ©ã‚¤ãƒã‚·ãƒ¼ â€” ã‚¢ãƒ©ãƒ¼ãƒ é³´å‹•æ™‚ã®ã¿ãƒ­ãƒƒã‚¯ç”»é¢ä¸Šã«è¡¨ç¤ºã—ã€åœæ­¢å¾Œã¯å³åº§ã«ãƒ­ãƒƒã‚¯</string>
+    <string name="rel_v1_3_item4">4ã‚¿ãƒ–æ§‹æˆãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ â€” ã‚¢ãƒ©ãƒ¼ãƒ ã€ã‚¿ã‚¤ãƒžãƒ¼ã€ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒã€æƒ…å ±ãƒšãƒ¼ã‚¸ã‚’å«ã‚€è¨­å®š</string>
+    <string name="rel_v1_3_item5">å‘¨æœŸã‚¿ãƒ–ã‚’åˆæœŸè¡¨ç¤º â€” æ–°è¦ã‚¢ãƒ©ãƒ¼ãƒ ä½œæˆæ™‚ã«ã€Œå‘¨æœŸæ—¥æ•°ã€ã‚¿ãƒ–ãŒãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã§é–‹ã</string>
+    <string name="rel_v1_3_item6">ã‚¢ãƒ—ãƒªã‚¢ã‚¤ã‚³ãƒ³ã®æœ€é©åŒ– â€” ãƒ©ãƒ³ãƒãƒ£ãƒ¼ã§ã‚¢ã‚¤ã‚³ãƒ³ãŒåˆ‡ã‚Šå–ã‚‰ã‚Œãªã„ã‚ˆã†è¡¨ç¤ºã‚’ä¿®æ­£</string>
 
     <!-- Release Notes Items v1.2 -->
-    <string name="rel_v1_2_item1">スパイラルスケッチアイコン — 鉛筆スケッチ風の美しい目覚まし時計アイコン</string>
-    <string name="rel_v1_2_item2">個別スヌーズ設定 — アラームごとに異なるスヌーズ時間を自由に設定可能</string>
-    <string name="rel_v1_2_item3">ロック画面での確実なネイティブ鳴動 — PIN入力を求めずにロック画面上へ滑らかに鳴動</string>
-    <string name="rel_v1_2_item4">整理されたページナビゲーション — 4つの専用タブによる明快なレイアウト</string>
-    <string name="rel_v1_2_item5">12時間/24時間表示切替 — 大文字の AM/PM または24時間表示を選択可能</string>
-    <string name="rel_v1_2_item6">日付の年号表示 — ホーム画面の時計に西暦年をフル表示 (例: 2026年9月5日(土))</string>
-    <string name="rel_v1_2_item7">初回テーマ選択案内 — ステータスバーアイコンが背景色に関わらず常に鮮明に表示</string>
-    <string name="rel_v1_2_item8">アプリ内権限マネージャー — 通知、正確なアラーム、オーバーレイ権限を一括管理</string>
-    <string name="rel_v1_2_item9">サポート &amp; コミュニティカード — ご意見やバグ報告を素早く送信可能</string>
+    <string name="rel_v1_2_item1">ã‚¹ãƒ‘ã‚¤ãƒ©ãƒ«ã‚¹ã‚±ãƒƒãƒã‚¢ã‚¤ã‚³ãƒ³ â€” é‰›ç­†ã‚¹ã‚±ãƒƒãƒé¢¨ã®ç¾Žã—ã„ç›®è¦šã¾ã—æ™‚è¨ˆã‚¢ã‚¤ã‚³ãƒ³</string>
+    <string name="rel_v1_2_item2">å€‹åˆ¥ã‚¹ãƒŒãƒ¼ã‚ºè¨­å®š â€” ã‚¢ãƒ©ãƒ¼ãƒ ã”ã¨ã«ç•°ãªã‚‹ã‚¹ãƒŒãƒ¼ã‚ºæ™‚é–“ã‚’è‡ªç”±ã«è¨­å®šå¯èƒ½</string>
+    <string name="rel_v1_2_item3">ãƒ­ãƒƒã‚¯ç”»é¢ã§ã®ç¢ºå®Ÿãªãƒã‚¤ãƒ†ã‚£ãƒ–é³´å‹• â€” PINå…¥åŠ›ã‚’æ±‚ã‚ãšã«ãƒ­ãƒƒã‚¯ç”»é¢ä¸Šã¸æ»‘ã‚‰ã‹ã«é³´å‹•</string>
+    <string name="rel_v1_2_item4">æ•´ç†ã•ã‚ŒãŸãƒšãƒ¼ã‚¸ãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ â€” 4ã¤ã®å°‚ç”¨ã‚¿ãƒ–ã«ã‚ˆã‚‹æ˜Žå¿«ãªãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ</string>
+    <string name="rel_v1_2_item5">12æ™‚é–“/24æ™‚é–“è¡¨ç¤ºåˆ‡æ›¿ â€” å¤§æ–‡å­—ã® AM/PM ã¾ãŸã¯24æ™‚é–“è¡¨ç¤ºã‚’é¸æŠžå¯èƒ½</string>
+    <string name="rel_v1_2_item6">æ—¥ä»˜ã®å¹´å·è¡¨ç¤º â€” ãƒ›ãƒ¼ãƒ ç”»é¢ã®æ™‚è¨ˆã«è¥¿æš¦å¹´ã‚’ãƒ•ãƒ«è¡¨ç¤º (ä¾‹: 2026å¹´9æœˆ5æ—¥(åœŸ))</string>
+    <string name="rel_v1_2_item7">åˆå›žãƒ†ãƒ¼ãƒžé¸æŠžæ¡ˆå†… â€” ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ãƒãƒ¼ã‚¢ã‚¤ã‚³ãƒ³ãŒèƒŒæ™¯è‰²ã«é–¢ã‚ã‚‰ãšå¸¸ã«é®®æ˜Žã«è¡¨ç¤º</string>
+    <string name="rel_v1_2_item8">ã‚¢ãƒ—ãƒªå†…æ¨©é™ãƒžãƒãƒ¼ã‚¸ãƒ£ãƒ¼ â€” é€šçŸ¥ã€æ­£ç¢ºãªã‚¢ãƒ©ãƒ¼ãƒ ã€ã‚ªãƒ¼ãƒãƒ¼ãƒ¬ã‚¤æ¨©é™ã‚’ä¸€æ‹¬ç®¡ç†</string>
+    <string name="rel_v1_2_item9">ã‚µãƒãƒ¼ãƒˆ &amp; ã‚³ãƒŸãƒ¥ãƒ‹ãƒ†ã‚£ã‚«ãƒ¼ãƒ‰ â€” ã”æ„è¦‹ã‚„ãƒã‚°å ±å‘Šã‚’ç´ æ—©ãé€ä¿¡å¯èƒ½</string>
 
     <!-- Release Notes Items v1.1 -->
-    <string name="rel_v1_1_item1">設定にダーク / ライト / システム追従テーマセレクターを追加</string>
-    <string name="rel_v1_1_item2">アラーム編集画面の初期値を現在時刻に設定</string>
-    <string name="rel_v1_1_item3">分選択スピナーを常に表示</string>
-    <string name="rel_v1_1_item4">新しい高音アラーム音 — 明瞭で聞き取りやすい2トーン音</string>
-    <string name="rel_v1_1_item5">新規アラームの初期音量を最大に設定</string>
-    <string name="rel_v1_1_item6">ホーム画面に Beema\'s FINCON ブランドを表示</string>
+    <string name="rel_v1_1_item1">è¨­å®šã«ãƒ€ãƒ¼ã‚¯ / ãƒ©ã‚¤ãƒˆ / ã‚·ã‚¹ãƒ†ãƒ è¿½å¾“ãƒ†ãƒ¼ãƒžã‚»ãƒ¬ã‚¯ã‚¿ãƒ¼ã‚’è¿½åŠ </string>
+    <string name="rel_v1_1_item2">ã‚¢ãƒ©ãƒ¼ãƒ ç·¨é›†ç”»é¢ã®åˆæœŸå€¤ã‚’ç¾åœ¨æ™‚åˆ»ã«è¨­å®š</string>
+    <string name="rel_v1_1_item3">åˆ†é¸æŠžã‚¹ãƒ”ãƒŠãƒ¼ã‚’å¸¸ã«è¡¨ç¤º</string>
+    <string name="rel_v1_1_item4">æ–°ã—ã„é«˜éŸ³ã‚¢ãƒ©ãƒ¼ãƒ éŸ³ â€” æ˜Žçž­ã§èžãå–ã‚Šã‚„ã™ã„2ãƒˆãƒ¼ãƒ³éŸ³</string>
+    <string name="rel_v1_1_item5">æ–°è¦ã‚¢ãƒ©ãƒ¼ãƒ ã®åˆæœŸéŸ³é‡ã‚’æœ€å¤§ã«è¨­å®š</string>
+    <string name="rel_v1_1_item6">ãƒ›ãƒ¼ãƒ ç”»é¢ã« Beema\'s FINCON ãƒ–ãƒ©ãƒ³ãƒ‰ã‚’è¡¨ç¤º</string>
 
     <!-- Release Notes Items v1.0 -->
-    <string name="rel_v1_0_item1">周期アラーム — 開始日から指定したN日ごとに繰り返し</string>
-    <string name="rel_v1_0_item2">週間アラーム — 任意の曜日を自由に組み合わせて設定</string>
-    <string name="rel_v1_0_item3">7種類の内蔵電子音とカスタムオーディオファイル対応</string>
-    <string name="rel_v1_0_item4">スヌーズとバイブレーションのON/OFF設定</string>
-    <string name="rel_v1_0_item5">消去可能なアラーム履歴ログ機能</string>
+    <string name="rel_v1_0_item1">å‘¨æœŸã‚¢ãƒ©ãƒ¼ãƒ  â€” é–‹å§‹æ—¥ã‹ã‚‰æŒ‡å®šã—ãŸNæ—¥ã”ã¨ã«ç¹°ã‚Šè¿”ã—</string>
+    <string name="rel_v1_0_item2">é€±é–“ã‚¢ãƒ©ãƒ¼ãƒ  â€” ä»»æ„ã®æ›œæ—¥ã‚’è‡ªç”±ã«çµ„ã¿åˆã‚ã›ã¦è¨­å®š</string>
+    <string name="rel_v1_0_item3">7ç¨®é¡žã®å†…è”µé›»å­éŸ³ã¨ã‚«ã‚¹ã‚¿ãƒ ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãƒ•ã‚¡ã‚¤ãƒ«å¯¾å¿œ</string>
+    <string name="rel_v1_0_item4">ã‚¹ãƒŒãƒ¼ã‚ºã¨ãƒã‚¤ãƒ–ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã®ON/OFFè¨­å®š</string>
+    <string name="rel_v1_0_item5">æ¶ˆåŽ»å¯èƒ½ãªã‚¢ãƒ©ãƒ¼ãƒ å±¥æ­´ãƒ­ã‚°æ©Ÿèƒ½</string>
 
     <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
-    <string name="rename_timer_title">タイマーの名前を変更</string>
-    <string name="widget_name">Cyclic Alarms ウィジェット</string>
-    <string name="widget_description">次のアラームとタイマー・ストップウォッチへのクイックアクセスを表示します</string>
-    <string name="widget_next_alarm_label">次のアラーム</string>
-    <string name="widget_tap_to_manage">タップしてアラームを管理</string>
-    <string name="widget_refresh">更新</string>
-    <string name="tile_next_alarm">次のアラーム</string>
-    <string name="tile_no_alarm">アラームなし</string>
-    <string name="tile_tap_to_open">タップして開く</string>
-    <string name="tile_running">実行中</string>
-    <string name="tile_paused">一時停止</string>
-    <string name="rel_v1_8_4_title">v1.8.4 リリースノート</string>
-    <string name="rel_v1_8_4_item1">ホーム画面ウィジェット — 次のアラーム表示とタイマー・ストップウォッチのショートカットを追加</string>
-    <string name="rel_v1_8_4_item2">クイック設定通知タイル — 次のアラーム・タイマー・ストップウォッチ用のクイック設定タイルを追加</string>
-    <string name="rel_v1_8_4_item3">タイマー名の変更 — タイマー名をタップして自由に名前を付けられます</string>
-    <string name="rel_v1_8_4_item4">通知音と残留通知の修正 — タイマー鳴動時の通知音を無効化し、停止・一時停止後に非稼働通知が残らないよう修正</string>
-    <string name="setting_timer_auto_open_title">タイマー終了時にアプリを自動で開く</string>
-    <string name="setting_timer_auto_open_subtitle">終了時にアプリへ自動切り替えします。オフの場合はクリック可能な通知で鳴動します</string>
+    <string name="rename_timer_title">ã‚¿ã‚¤ãƒžãƒ¼ã®åå‰ã‚’å¤‰æ›´</string>
+    <string name="widget_name">Cyclic Alarms ã‚¦ã‚£ã‚¸ã‚§ãƒƒãƒˆ</string>
+    <string name="widget_description">æ¬¡ã®ã‚¢ãƒ©ãƒ¼ãƒ ã¨ã‚¿ã‚¤ãƒžãƒ¼ãƒ»ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒã¸ã®ã‚¯ã‚¤ãƒƒã‚¯ã‚¢ã‚¯ã‚»ã‚¹ã‚’è¡¨ç¤ºã—ã¾ã™</string>
+    <string name="widget_next_alarm_label">æ¬¡ã®ã‚¢ãƒ©ãƒ¼ãƒ </string>
+    <string name="widget_tap_to_manage">ã‚¿ãƒƒãƒ—ã—ã¦ã‚¢ãƒ©ãƒ¼ãƒ ã‚’ç®¡ç†</string>
+    <string name="widget_refresh">æ›´æ–°</string>
+    <string name="tile_next_alarm">æ¬¡ã®ã‚¢ãƒ©ãƒ¼ãƒ </string>
+    <string name="tile_no_alarm">ã‚¢ãƒ©ãƒ¼ãƒ ãªã—</string>
+    <string name="tile_tap_to_open">ã‚¿ãƒƒãƒ—ã—ã¦é–‹ã</string>
+    <string name="tile_running">å®Ÿè¡Œä¸­</string>
+    <string name="tile_paused">ä¸€æ™‚åœæ­¢</string>
+    <string name="rel_v1_8_4_title">v1.8.4 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v1_8_4_item1">ãƒ›ãƒ¼ãƒ ç”»é¢ã‚¦ã‚£ã‚¸ã‚§ãƒƒãƒˆ â€” æ¬¡ã®ã‚¢ãƒ©ãƒ¼ãƒ è¡¨ç¤ºã¨ã‚¿ã‚¤ãƒžãƒ¼ãƒ»ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒã®ã‚·ãƒ§ãƒ¼ãƒˆã‚«ãƒƒãƒˆã‚’è¿½åŠ </string>
+    <string name="rel_v1_8_4_item2">ã‚¯ã‚¤ãƒƒã‚¯è¨­å®šé€šçŸ¥ã‚¿ã‚¤ãƒ« â€” æ¬¡ã®ã‚¢ãƒ©ãƒ¼ãƒ ãƒ»ã‚¿ã‚¤ãƒžãƒ¼ãƒ»ã‚¹ãƒˆãƒƒãƒ—ã‚¦ã‚©ãƒƒãƒç”¨ã®ã‚¯ã‚¤ãƒƒã‚¯è¨­å®šã‚¿ã‚¤ãƒ«ã‚’è¿½åŠ </string>
+    <string name="rel_v1_8_4_item3">ã‚¿ã‚¤ãƒžãƒ¼åã®å¤‰æ›´ â€” ã‚¿ã‚¤ãƒžãƒ¼åã‚’ã‚¿ãƒƒãƒ—ã—ã¦è‡ªç”±ã«åå‰ã‚’ä»˜ã‘ã‚‰ã‚Œã¾ã™</string>
+    <string name="rel_v1_8_4_item4">é€šçŸ¥éŸ³ã¨æ®‹ç•™é€šçŸ¥ã®ä¿®æ­£ â€” ã‚¿ã‚¤ãƒžãƒ¼é³´å‹•æ™‚ã®é€šçŸ¥éŸ³ã‚’ç„¡åŠ¹åŒ–ã—ã€åœæ­¢ãƒ»ä¸€æ™‚åœæ­¢å¾Œã«éžç¨¼åƒé€šçŸ¥ãŒæ®‹ã‚‰ãªã„ã‚ˆã†ä¿®æ­£</string>
+    <string name="setting_timer_auto_open_title">ã‚¿ã‚¤ãƒžãƒ¼çµ‚äº†æ™‚ã«ã‚¢ãƒ—ãƒªã‚’è‡ªå‹•ã§é–‹ã</string>
+    <string name="setting_timer_auto_open_subtitle">çµ‚äº†æ™‚ã«ã‚¢ãƒ—ãƒªã¸è‡ªå‹•åˆ‡ã‚Šæ›¿ãˆã—ã¾ã™ã€‚ã‚ªãƒ•ã®å ´åˆã¯ã‚¯ãƒªãƒƒã‚¯å¯èƒ½ãªé€šçŸ¥ã§é³´å‹•ã—ã¾ã™</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 リリースノート</string>
-    <string name="rel_v2_0_item1">フローティングアイランド・ナビ — ラベルなしのアイコン専用ピル型ボトムバー</string>
-    <string name="rel_v2_0_item2">スクロールソフトフェード — 下に続きがある画面で自然なフェード効果を表示</string>
-    <string name="rel_v2_0_item3">シンプルな間隔表示 — 「周期 · 3日ごと」から「3日ごと」へ整理</string>
+    <string name="rel_v2_0_title">v2.0 ãƒªãƒªãƒ¼ã‚¹ãƒŽãƒ¼ãƒˆ</string>
+    <string name="rel_v2_0_item1">ãƒ•ãƒ­ãƒ¼ãƒ†ã‚£ãƒ³ã‚°ã‚¢ã‚¤ãƒ©ãƒ³ãƒ‰ãƒ»ãƒŠãƒ“ â€” ãƒ©ãƒ™ãƒ«ãªã—ã®ã‚¢ã‚¤ã‚³ãƒ³å°‚ç”¨ãƒ”ãƒ«åž‹ãƒœãƒˆãƒ ãƒãƒ¼</string>
+    <string name="rel_v2_0_item2">ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã‚½ãƒ•ãƒˆãƒ•ã‚§ãƒ¼ãƒ‰ â€” ä¸‹ã«ç¶šããŒã‚ã‚‹ç”»é¢ã§è‡ªç„¶ãªãƒ•ã‚§ãƒ¼ãƒ‰åŠ¹æžœã‚’è¡¨ç¤º</string>
+    <string name="rel_v2_0_item3">ã‚·ãƒ³ãƒ—ãƒ«ãªé–“éš”è¡¨ç¤º â€” ã€Œå‘¨æœŸ Â· 3æ—¥ã”ã¨ã€ã‹ã‚‰ã€Œ3æ—¥ã”ã¨ã€ã¸æ•´ç†</string>
 
     <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
-    <string name="whats_new_title">v2.1 の新機能</string>
-    <string name="whats_new_subtitle">今回のアップデート内容</string>
-    <string name="btn_continue">続行</string>
-    <string name="weeks_word">週間</string>
-    <string name="months_word">か月</string>
-    <string name="years_word">年</string>
-    <string name="every_n_weeks_badge">%d週ごと</string>
-    <string name="every_n_months_badge">%dか月ごと</string>
-    <string name="every_n_years_badge">%d年ごと</string>
-    <string name="setting_cat_general">一般</string>
-    <string name="setting_cat_appearance">外観</string>
-    <string name="setting_cat_behavior">タイマー・通知</string>
-    <string name="setting_cat_about">アプリについて</string>
+    <string name="whats_new_title">v2.1 ã®æ–°æ©Ÿèƒ½</string>
+    <string name="whats_new_subtitle">ä»Šå›žã®ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆå†…å®¹</string>
+    <string name="btn_continue">ç¶šè¡Œ</string>
+    <string name="weeks_word">é€±é–“</string>
+    <string name="months_word">ã‹æœˆ</string>
+    <string name="years_word">å¹´</string>
+    <string name="every_n_weeks_badge">%dé€±ã”ã¨</string>
+    <string name="every_n_months_badge">%dã‹æœˆã”ã¨</string>
+    <string name="every_n_years_badge">%då¹´ã”ã¨</string>
+    <string name="setting_cat_general">ä¸€èˆ¬</string>
+    <string name="setting_cat_appearance">å¤–è¦³</string>
+    <string name="setting_cat_behavior">ã‚¿ã‚¤ãƒžãƒ¼ãƒ»é€šçŸ¥</string>
+    <string name="setting_cat_about">ã‚¢ãƒ—ãƒªã«ã¤ã„ã¦</string>
     <string name="rel_v2_1_title">v2.1</string>
-    <string name="rel_v2_1_item1">新機能画面 — 初回インストールまたは更新直後、権限リクエスト前に表示</string>
-    <string name="rel_v2_1_item2">N週 / Nか月 / N年ごとの繰り返し — 毎週・毎月・毎年アラームの間隔設定に対応</string>
-    <string name="rel_v2_1_item3">設定の整理 — カテゴリごとに整理し、「アプリについて」を下部に配置</string>
-    <string name="rel_v2_1_item4">F-Droid の注意書き — 署名・公開プロセスによる更新遅延の説明を追加</string>
-    <string name="setting_desc_general">アプリの言語とオフライン多言語設定</string>
-    <string name="setting_desc_appearance">テーマ、明るさ、12H/24H表記とホーム時計</string>
-    <string name="setting_desc_behavior">タイマー終了時の自動切り替え設定</string>
-    <string name="setting_desc_permissions">通知、正確なアラーム、全画面表示、重ねて表示の権限</string>
-    <string name="recurrence_section_title">繰り返し</string>
-    <string name="recurrence_repeat">繰り返し</string>
-    <string name="unit_days_cap">日</string>
-    <string name="unit_weeks_cap">週</string>
-    <string name="unit_months_cap">か月</string>
-    <string name="unit_years_cap">年</string>
+    <string name="rel_v2_1_item1">æ–°æ©Ÿèƒ½ç”»é¢ â€” åˆå›žã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã¾ãŸã¯æ›´æ–°ç›´å¾Œã€æ¨©é™ãƒªã‚¯ã‚¨ã‚¹ãƒˆå‰ã«è¡¨ç¤º</string>
+    <string name="rel_v2_1_item2">Né€± / Nã‹æœˆ / Nå¹´ã”ã¨ã®ç¹°ã‚Šè¿”ã— â€” æ¯Žé€±ãƒ»æ¯Žæœˆãƒ»æ¯Žå¹´ã‚¢ãƒ©ãƒ¼ãƒ ã®é–“éš”è¨­å®šã«å¯¾å¿œ</string>
+    <string name="rel_v2_1_item3">è¨­å®šã®æ•´ç† â€” ã‚«ãƒ†ã‚´ãƒªã”ã¨ã«æ•´ç†ã—ã€ã€Œã‚¢ãƒ—ãƒªã«ã¤ã„ã¦ã€ã‚’ä¸‹éƒ¨ã«é…ç½®</string>
+    <string name="rel_v2_1_item4">F-Droid ã®æ³¨æ„æ›¸ã â€” ç½²åãƒ»å…¬é–‹ãƒ—ãƒ­ã‚»ã‚¹ã«ã‚ˆã‚‹æ›´æ–°é…å»¶ã®èª¬æ˜Žã‚’è¿½åŠ </string>
+    <string name="setting_desc_general">ã‚¢ãƒ—ãƒªã®è¨€èªžã¨ã‚ªãƒ•ãƒ©ã‚¤ãƒ³å¤šè¨€èªžè¨­å®š</string>
+    <string name="setting_desc_appearance">ãƒ†ãƒ¼ãƒžã€æ˜Žã‚‹ã•ã€12H/24Hè¡¨è¨˜ã¨ãƒ›ãƒ¼ãƒ æ™‚è¨ˆ</string>
+    <string name="setting_desc_behavior">ã‚¿ã‚¤ãƒžãƒ¼çµ‚äº†æ™‚ã®è‡ªå‹•åˆ‡ã‚Šæ›¿ãˆè¨­å®š</string>
+    <string name="setting_desc_permissions">é€šçŸ¥ã€æ­£ç¢ºãªã‚¢ãƒ©ãƒ¼ãƒ ã€å…¨ç”»é¢è¡¨ç¤ºã€é‡ã­ã¦è¡¨ç¤ºã®æ¨©é™</string>
+    <string name="recurrence_section_title">ç¹°ã‚Šè¿”ã—</string>
+    <string name="recurrence_repeat">ç¹°ã‚Šè¿”ã—</string>
+    <string name="unit_days_cap">æ—¥</string>
+    <string name="unit_weeks_cap">é€±</string>
+    <string name="unit_months_cap">ã‹æœˆ</string>
+    <string name="unit_years_cap">å¹´</string>
 
     <!-- v2.3 F-Droid Update Checker -->
-    <string name="setting_cat_updates">アップデート</string>
-    <string name="setting_desc_updates">F-Droid で新バージョンの確認と自動ダウンロード</string>
-    <string name="check_for_updates_title">アップデートを確認</string>
+    <string name="setting_cat_updates">ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆ</string>
+    <string name="setting_desc_updates">F-Droid ã§æ–°ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã®ç¢ºèªã¨è‡ªå‹•ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰</string>
+    <string name="check_for_updates_title">ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã‚’ç¢ºèª</string>
     <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
-    <string name="btn_check_updates">アップデートを確認</string>
-    <string name="update_checking">F-Droid を確認中…</string>
-    <string name="update_up_to_date">最新バージョンです。</string>
-    <string name="update_available_title">アップデートがあります</string>
+    <string name="btn_check_updates">ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã‚’ç¢ºèª</string>
+    <string name="update_checking">F-Droid ã‚’ç¢ºèªä¸­â€¦</string>
+    <string name="update_up_to_date">æœ€æ–°ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã§ã™ã€‚</string>
+    <string name="update_available_title">ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆãŒã‚ã‚Šã¾ã™</string>
     <string name="update_available_msg">Version %s is available on F-Droid.</string>
-    <string name="update_ready_title">インストールの準備完了</string>
+    <string name="update_ready_title">ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã®æº–å‚™å®Œäº†</string>
     <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
-    <string name="update_downloading">Downloading APK from F-Droid…</string>
-    <string name="btn_download">ダウンロード</string>
-    <string name="btn_install_now">今すぐインストール</string>
-    <string name="btn_later">後で</string>
-    <string name="setting_auto_check_updates_title">起動時にアップデートを確認</string>
+    <string name="update_downloading">Downloading APK from F-Droidâ€¦</string>
+    <string name="btn_download">ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰</string>
+    <string name="btn_install_now">ä»Šã™ãã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«</string>
+    <string name="btn_later">å¾Œã§</string>
+    <string name="setting_auto_check_updates_title">èµ·å‹•æ™‚ã«ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã‚’ç¢ºèª</string>
     <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
-    <string name="setting_auto_download_updates_title">アップデートを自動ダウンロード</string>
+    <string name="setting_auto_download_updates_title">ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã‚’è‡ªå‹•ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰</string>
     <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
-    <string name="rel_v2_3_title">v2.3 (最新バージョン)</string>
-    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
-    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
-    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
+    <string name="rel_v2_3_title">v2.3 (æœ€æ–°ãƒãƒ¼ã‚¸ãƒ§ãƒ³)</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker â€” check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download â€” automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish â€” distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
 </resources>
 

@@ -2,421 +2,421 @@
     <string name="app_name">Cyclic Alarms</string>
 
     <!-- Bottom Navigation -->
-    <string name="nav_alarms">Будильники</string>
-    <string name="nav_timer">Таймер</string>
-    <string name="nav_stopwatch">Секундомер</string>
-    <string name="nav_settings">Настройки</string>
+    <string name="nav_alarms">Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸</string>
+    <string name="nav_timer">Ð¢Ð°Ð¹Ð¼ÐµÑ€</string>
+    <string name="nav_stopwatch">Ð¡ÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€</string>
+    <string name="nav_settings">ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸</string>
 
     <!-- First Run Setup -->
-    <string name="welcome_title">Добро пожаловать в Cyclic Alarms</string>
-    <string name="first_run_subtitle">Выберите язык и тему для начала работы. Вы сможете изменить их в любое время в Настройках.</string>
-    <string name="select_language">Язык</string>
-    <string name="select_theme">Тема</string>
-    <string name="save_and_continue">Сохранить и продолжить</string>
+    <string name="welcome_title">Ð”Ð¾Ð±Ñ€Ð¾ Ð¿Ð¾Ð¶Ð°Ð»Ð¾Ð²Ð°Ñ‚ÑŒ Ð² Cyclic Alarms</string>
+    <string name="first_run_subtitle">Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ ÑÐ·Ñ‹Ðº Ð¸ Ñ‚ÐµÐ¼Ñƒ Ð´Ð»Ñ Ð½Ð°Ñ‡Ð°Ð»Ð° Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹. Ð’Ñ‹ ÑÐ¼Ð¾Ð¶ÐµÑ‚Ðµ Ð¸Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ð¸Ñ… Ð² Ð»ÑŽÐ±Ð¾Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð² ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ°Ñ….</string>
+    <string name="select_language">Ð¯Ð·Ñ‹Ðº</string>
+    <string name="select_theme">Ð¢ÐµÐ¼Ð°</string>
+    <string name="save_and_continue">Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð¸ Ð¿Ñ€Ð¾Ð´Ð¾Ð»Ð¶Ð¸Ñ‚ÑŒ</string>
 
     <!-- Settings Page -->
-    <string name="settings_title">НАСТРОЙКИ</string>
-    <string name="setting_language_title">Язык приложения</string>
-    <string name="setting_language_subtitle">Изменяйте язык приложения полностью офлайн</string>
-    <string name="setting_theme_title">Тема</string>
-    <string name="setting_clock_format_title">Формат отображения часов</string>
-    <string name="setting_clock_format_subtitle">Выберите формат отображения времени на главном экране</string>
-    <string name="setting_show_home_clock_title">Показывать часы на главном экране</string>
-    <string name="setting_show_home_clock_subtitle">Отображать живое время и дату под названием приложения</string>
-    <string name="setting_permissions_title">Разрешения и доступ к системе</string>
-    <string name="setting_permissions_subtitle">Управление доступом для надежного срабатывания будильника и экрана блокировки</string>
-    <string name="about_cyclic_alarms">О приложении Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Версия %1$s • Примечания к выпуску, поддержка и автор</string>
-    <string name="tinted">С оттенком</string>
-    <string name="pure_white">Чистый белый</string>
+    <string name="settings_title">ÐÐÐ¡Ð¢Ð ÐžÐ™ÐšÐ˜</string>
+    <string name="setting_language_title">Ð¯Ð·Ñ‹Ðº Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ</string>
+    <string name="setting_language_subtitle">Ð˜Ð·Ð¼ÐµÐ½ÑÐ¹Ñ‚Ðµ ÑÐ·Ñ‹Ðº Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ Ð¿Ð¾Ð»Ð½Ð¾ÑÑ‚ÑŒÑŽ Ð¾Ñ„Ð»Ð°Ð¹Ð½</string>
+    <string name="setting_theme_title">Ð¢ÐµÐ¼Ð°</string>
+    <string name="setting_clock_format_title">Ð¤Ð¾Ñ€Ð¼Ð°Ñ‚ Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ Ñ‡Ð°ÑÐ¾Ð²</string>
+    <string name="setting_clock_format_subtitle">Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚ Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð½Ð° Ð³Ð»Ð°Ð²Ð½Ð¾Ð¼ ÑÐºÑ€Ð°Ð½Ðµ</string>
+    <string name="setting_show_home_clock_title">ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ñ‡Ð°ÑÑ‹ Ð½Ð° Ð³Ð»Ð°Ð²Ð½Ð¾Ð¼ ÑÐºÑ€Ð°Ð½Ðµ</string>
+    <string name="setting_show_home_clock_subtitle">ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°Ñ‚ÑŒ Ð¶Ð¸Ð²Ð¾Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð¸ Ð´Ð°Ñ‚Ñƒ Ð¿Ð¾Ð´ Ð½Ð°Ð·Ð²Ð°Ð½Ð¸ÐµÐ¼ Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ</string>
+    <string name="setting_permissions_title">Ð Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¸Ñ Ð¸ Ð´Ð¾ÑÑ‚ÑƒÐ¿ Ðº ÑÐ¸ÑÑ‚ÐµÐ¼Ðµ</string>
+    <string name="setting_permissions_subtitle">Ð£Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð¾Ð¼ Ð´Ð»Ñ Ð½Ð°Ð´ÐµÐ¶Ð½Ð¾Ð³Ð¾ ÑÑ€Ð°Ð±Ð°Ñ‚Ñ‹Ð²Ð°Ð½Ð¸Ñ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° Ð¸ ÑÐºÑ€Ð°Ð½Ð° Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸</string>
+    <string name="about_cyclic_alarms">Ðž Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¸ Cyclic Alarms</string>
+    <string name="about_cyclic_alarms_subtitle">Ð’ÐµÑ€ÑÐ¸Ñ %1$s â€¢ ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²Ñ‹Ð¿ÑƒÑÐºÑƒ, Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ° Ð¸ Ð°Ð²Ñ‚Ð¾Ñ€</string>
+    <string name="tinted">Ð¡ Ð¾Ñ‚Ñ‚ÐµÐ½ÐºÐ¾Ð¼</string>
+    <string name="pure_white">Ð§Ð¸ÑÑ‚Ñ‹Ð¹ Ð±ÐµÐ»Ñ‹Ð¹</string>
 
     <!-- Theme options -->
-    <string name="theme_pure_dark">Глубокий темный</string>
-    <string name="theme_dark">Темный</string>
-    <string name="theme_system">Системный</string>
-    <string name="theme_light">Светлый</string>
-    <string name="background_brightness">Яркость фона</string>
+    <string name="theme_pure_dark">Ð“Ð»ÑƒÐ±Ð¾ÐºÐ¸Ð¹ Ñ‚ÐµÐ¼Ð½Ñ‹Ð¹</string>
+    <string name="theme_dark">Ð¢ÐµÐ¼Ð½Ñ‹Ð¹</string>
+    <string name="theme_system">Ð¡Ð¸ÑÑ‚ÐµÐ¼Ð½Ñ‹Ð¹</string>
+    <string name="theme_light">Ð¡Ð²ÐµÑ‚Ð»Ñ‹Ð¹</string>
+    <string name="background_brightness">Ð¯Ñ€ÐºÐ¾ÑÑ‚ÑŒ Ñ„Ð¾Ð½Ð°</string>
 
-    <string name="time_format_12h">12-часовой (AM/PM)</string>
-    <string name="time_format_24h">24-часовой</string>
+    <string name="time_format_12h">12-Ñ‡Ð°ÑÐ¾Ð²Ð¾Ð¹ (AM/PM)</string>
+    <string name="time_format_24h">24-Ñ‡Ð°ÑÐ¾Ð²Ð¾Ð¹</string>
 
     <!-- Permissions -->
-    <string name="perm_notifications">Уведомления</string>
-    <string name="perm_notifications_sub">Требуется для громких сигналов будильника и баннеров</string>
-    <string name="perm_exact_alarm">Точное расписание будильников</string>
-    <string name="perm_exact_alarm_sub">Позволяет сигналу срабатывать в заданную секунду</string>
-    <string name="perm_fullscreen">Полноэкранные оповещения</string>
-    <string name="perm_fullscreen_sub">Отображает экран звонка поверх экрана блокировки</string>
-    <string name="perm_overlay">Отображение поверх других приложений</string>
-    <string name="perm_overlay_sub">Необходимо для всплывающего окна на экране блокировки</string>
-    <string name="badge_granted">✓ Предоставлено</string>
-    <string name="badge_disabled">⚠ Отключено</string>
-    <string name="btn_fix">Исправить</string>
-    <string name="btn_fix_now">Исправить сейчас</string>
-    <string name="btn_manage">Управление</string>
-    <string name="btn_grant">Разрешить</string>
+    <string name="perm_notifications">Ð£Ð²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ</string>
+    <string name="perm_notifications_sub">Ð¢Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ Ð´Ð»Ñ Ð³Ñ€Ð¾Ð¼ÐºÐ¸Ñ… ÑÐ¸Ð³Ð½Ð°Ð»Ð¾Ð² Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° Ð¸ Ð±Ð°Ð½Ð½ÐµÑ€Ð¾Ð²</string>
+    <string name="perm_exact_alarm">Ð¢Ð¾Ñ‡Ð½Ð¾Ðµ Ñ€Ð°ÑÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð²</string>
+    <string name="perm_exact_alarm_sub">ÐŸÐ¾Ð·Ð²Ð¾Ð»ÑÐµÑ‚ ÑÐ¸Ð³Ð½Ð°Ð»Ñƒ ÑÑ€Ð°Ð±Ð°Ñ‚Ñ‹Ð²Ð°Ñ‚ÑŒ Ð² Ð·Ð°Ð´Ð°Ð½Ð½ÑƒÑŽ ÑÐµÐºÑƒÐ½Ð´Ñƒ</string>
+    <string name="perm_fullscreen">ÐŸÐ¾Ð»Ð½Ð¾ÑÐºÑ€Ð°Ð½Ð½Ñ‹Ðµ Ð¾Ð¿Ð¾Ð²ÐµÑ‰ÐµÐ½Ð¸Ñ</string>
+    <string name="perm_fullscreen_sub">ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°ÐµÑ‚ ÑÐºÑ€Ð°Ð½ Ð·Ð²Ð¾Ð½ÐºÐ° Ð¿Ð¾Ð²ÐµÑ€Ñ… ÑÐºÑ€Ð°Ð½Ð° Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸</string>
+    <string name="perm_overlay">ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ Ð¿Ð¾Ð²ÐµÑ€Ñ… Ð´Ñ€ÑƒÐ³Ð¸Ñ… Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¹</string>
+    <string name="perm_overlay_sub">ÐÐµÐ¾Ð±Ñ…Ð¾Ð´Ð¸Ð¼Ð¾ Ð´Ð»Ñ Ð²ÑÐ¿Ð»Ñ‹Ð²Ð°ÑŽÑ‰ÐµÐ³Ð¾ Ð¾ÐºÐ½Ð° Ð½Ð° ÑÐºÑ€Ð°Ð½Ðµ Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸</string>
+    <string name="badge_granted">âœ“ ÐŸÑ€ÐµÐ´Ð¾ÑÑ‚Ð°Ð²Ð»ÐµÐ½Ð¾</string>
+    <string name="badge_disabled">âš  ÐžÑ‚ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¾</string>
+    <string name="btn_fix">Ð˜ÑÐ¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ</string>
+    <string name="btn_fix_now">Ð˜ÑÐ¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ ÑÐµÐ¹Ñ‡Ð°Ñ</string>
+    <string name="btn_manage">Ð£Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ</string>
+    <string name="btn_grant">Ð Ð°Ð·Ñ€ÐµÑˆÐ¸Ñ‚ÑŒ</string>
 
     <!-- Permission Gate Screen -->
-    <string name="perm_gate_title">Требуются разрешения</string>
-    <string name="perm_gate_desc">Cyclic Alarms необходимы эти разрешения для надежного срабатывания будильников. Пожалуйста, предоставьте их все для продолжения.</string>
+    <string name="perm_gate_title">Ð¢Ñ€ÐµÐ±ÑƒÑŽÑ‚ÑÑ Ñ€Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¸Ñ</string>
+    <string name="perm_gate_desc">Cyclic Alarms Ð½ÐµÐ¾Ð±Ñ…Ð¾Ð´Ð¸Ð¼Ñ‹ ÑÑ‚Ð¸ Ñ€Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¸Ñ Ð´Ð»Ñ Ð½Ð°Ð´ÐµÐ¶Ð½Ð¾Ð³Ð¾ ÑÑ€Ð°Ð±Ð°Ñ‚Ñ‹Ð²Ð°Ð½Ð¸Ñ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð². ÐŸÐ¾Ð¶Ð°Ð»ÑƒÐ¹ÑÑ‚Ð°, Ð¿Ñ€ÐµÐ´Ð¾ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ Ð¸Ñ… Ð²ÑÐµ Ð´Ð»Ñ Ð¿Ñ€Ð¾Ð´Ð¾Ð»Ð¶ÐµÐ½Ð¸Ñ.</string>
 
     <!-- Common Actions & Alerts -->
-    <string name="next_alarm_prefix">Следующий:</string>
-    <string name="no_active_alarms">Нет активных будильников</string>
-    <string name="calculating">Вычисление…</string>
-    <string name="no_alarms_yet">Будильников пока нет</string>
-    <string name="no_alarms_hint">Нажмите +, чтобы создать первый циклический или еженедельный будильник.</string>
-    <string name="notif_off_warning">⚠ Уведомления выключены — будильники не сработают</string>
-    <string name="silent_banner_text">⚡ Будильники звонят даже в режиме «Без звука» и «Не беспокоить». Примечание: если телефон выключен, будильник не сработает.</string>
-    <string name="delete">Удалить</string>
-    <string name="duplicate">Дублировать</string>
-    <string name="edit">Изменить</string>
-    <string name="cancel">Отмена</string>
-    <string name="save">Сохранить</string>
-    <string name="clear">Очистить</string>
-    <string name="ok">ОК</string>
-    <string name="close">Закрыть</string>
-    <string name="select_all">Все</string>
-    <string name="select_none">Снять выбор</string>
-    <string name="selected_count">Выбрано: %d</string>
-    <string name="back_to_settings">Назад в Настройки</string>
+    <string name="next_alarm_prefix">Ð¡Ð»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹:</string>
+    <string name="no_active_alarms">ÐÐµÑ‚ Ð°ÐºÑ‚Ð¸Ð²Ð½Ñ‹Ñ… Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð²</string>
+    <string name="calculating">Ð’Ñ‹Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¸Ðµâ€¦</string>
+    <string name="no_alarms_yet">Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð² Ð¿Ð¾ÐºÐ° Ð½ÐµÑ‚</string>
+    <string name="no_alarms_hint">ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ +, Ñ‡Ñ‚Ð¾Ð±Ñ‹ ÑÐ¾Ð·Ð´Ð°Ñ‚ÑŒ Ð¿ÐµÑ€Ð²Ñ‹Ð¹ Ñ†Ð¸ÐºÐ»Ð¸Ñ‡ÐµÑÐºÐ¸Ð¹ Ð¸Ð»Ð¸ ÐµÐ¶ÐµÐ½ÐµÐ´ÐµÐ»ÑŒÐ½Ñ‹Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº.</string>
+    <string name="notif_off_warning">âš  Ð£Ð²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ñ‹ â€” Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸ Ð½Ðµ ÑÑ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‚</string>
+    <string name="silent_banner_text">âš¡ Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸ Ð·Ð²Ð¾Ð½ÑÑ‚ Ð´Ð°Ð¶Ðµ Ð² Ñ€ÐµÐ¶Ð¸Ð¼Ðµ Â«Ð‘ÐµÐ· Ð·Ð²ÑƒÐºÐ°Â» Ð¸ Â«ÐÐµ Ð±ÐµÑÐ¿Ð¾ÐºÐ¾Ð¸Ñ‚ÑŒÂ». ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ðµ: ÐµÑÐ»Ð¸ Ñ‚ÐµÐ»ÐµÑ„Ð¾Ð½ Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½, Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð½Ðµ ÑÑ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚.</string>
+    <string name="delete">Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ</string>
+    <string name="duplicate">Ð”ÑƒÐ±Ð»Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ</string>
+    <string name="edit">Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ</string>
+    <string name="cancel">ÐžÑ‚Ð¼ÐµÐ½Ð°</string>
+    <string name="save">Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ</string>
+    <string name="clear">ÐžÑ‡Ð¸ÑÑ‚Ð¸Ñ‚ÑŒ</string>
+    <string name="ok">ÐžÐš</string>
+    <string name="close">Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ</string>
+    <string name="select_all">Ð’ÑÐµ</string>
+    <string name="select_none">Ð¡Ð½ÑÑ‚ÑŒ Ð²Ñ‹Ð±Ð¾Ñ€</string>
+    <string name="selected_count">Ð’Ñ‹Ð±Ñ€Ð°Ð½Ð¾: %d</string>
+    <string name="back_to_settings">ÐÐ°Ð·Ð°Ð´ Ð² ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸</string>
 
     <!-- Timer tab -->
-    <string name="timers_header">ТАЙМЕРЫ (%d/5)</string>
-    <string name="add_timer">Добавить таймер</string>
-    <string name="timer_default_name">Таймер %d</string>
-    <string name="unit_hh">Ч</string>
-    <string name="unit_mm">М</string>
-    <string name="unit_ss">С</string>
-    <string name="times_up">Время вышло!</string>
-    <string name="reset">Сброс</string>
-    <string name="start">Старт</string>
-    <string name="pause">Пауза</string>
+    <string name="timers_header">Ð¢ÐÐ™ÐœÐ•Ð Ð« (%d)</string>
+    <string name="add_timer">Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ñ‚Ð°Ð¹Ð¼ÐµÑ€</string>
+    <string name="timer_default_name">Ð¢Ð°Ð¹Ð¼ÐµÑ€ %d</string>
+    <string name="unit_hh">Ð§</string>
+    <string name="unit_mm">Ðœ</string>
+    <string name="unit_ss">Ð¡</string>
+    <string name="times_up">Ð’Ñ€ÐµÐ¼Ñ Ð²Ñ‹ÑˆÐ»Ð¾!</string>
+    <string name="reset">Ð¡Ð±Ñ€Ð¾Ñ</string>
+    <string name="start">Ð¡Ñ‚Ð°Ñ€Ñ‚</string>
+    <string name="pause">ÐŸÐ°ÑƒÐ·Ð°</string>
 
     <!-- Stopwatch tab -->
-    <string name="stopwatch_title">СЕКУНДОМЕР</string>
-    <string name="lap">Круг</string>
-    <string name="stop">Стоп</string>
-    <string name="lap_prefix">Круг %d:</string>
-    <string name="table_lap">КРУГ</string>
-    <string name="table_lap_time">ВРЕМЯ КРУГА</string>
-    <string name="table_overall">ОБЩЕЕ ВРЕМЯ</string>
+    <string name="stopwatch_title">Ð¡Ð•ÐšÐ£ÐÐ”ÐžÐœÐ•Ð </string>
+    <string name="lap">ÐšÑ€ÑƒÐ³</string>
+    <string name="stop">Ð¡Ñ‚Ð¾Ð¿</string>
+    <string name="lap_prefix">ÐšÑ€ÑƒÐ³ %d:</string>
+    <string name="table_lap">ÐšÐ Ð£Ð“</string>
+    <string name="table_lap_time">Ð’Ð Ð•ÐœÐ¯ ÐšÐ Ð£Ð“Ð</string>
+    <string name="table_overall">ÐžÐ‘Ð©Ð•Ð• Ð’Ð Ð•ÐœÐ¯</string>
 
     <!-- Add/Edit Alarm Dialog -->
-    <string name="dialog_new_alarm">Новый будильник</string>
-    <string name="dialog_edit_alarm">Редактировать будильник</string>
-    <string name="alarm_time_section">Время сигнала</string>
-    <string name="alarm_label_optional">Название (необязательно)</string>
-    <string name="alarm_label_placeholder">напр., Рабочая смена</string>
-    <string name="tab_once">Однократно</string>
-    <string name="alarm_once_desc">Звонит один раз в заданное время и автоматически отключается</string>
-    <string name="tab_daily">Ежедневно</string>
-    <string name="tab_weekly">Еженедельно</string>
-    <string name="tab_monthly">Ежемесячно</string>
-    <string name="tab_yearly">Ежегодно</string>
-    <string name="tab_cyclic_days">Циклические дни</string>
-    <string name="tab_weekly_days">Дни недели</string>
-    <string name="repeat_daily_everyday">Каждый день</string>
-    <string name="repeat_daily_interval">Интервал (Каждые N дней)</string>
-    <string name="repeat_monthly_date">%s числа</string>
-    <string name="repeat_monthly_day_of_week">Каждый %1$s %2$s</string>
-    <string name="repeat_monthly_selected_dates">Выбранные даты</string>
+    <string name="dialog_new_alarm">ÐÐ¾Ð²Ñ‹Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº</string>
+    <string name="dialog_edit_alarm">Ð ÐµÐ´Ð°ÐºÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº</string>
+    <string name="alarm_time_section">Ð’Ñ€ÐµÐ¼Ñ ÑÐ¸Ð³Ð½Ð°Ð»Ð°</string>
+    <string name="alarm_label_optional">ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ (Ð½ÐµÐ¾Ð±ÑÐ·Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾)</string>
+    <string name="alarm_label_placeholder">Ð½Ð°Ð¿Ñ€., Ð Ð°Ð±Ð¾Ñ‡Ð°Ñ ÑÐ¼ÐµÐ½Ð°</string>
+    <string name="tab_once">ÐžÐ´Ð½Ð¾ÐºÑ€Ð°Ñ‚Ð½Ð¾</string>
+    <string name="alarm_once_desc">Ð—Ð²Ð¾Ð½Ð¸Ñ‚ Ð¾Ð´Ð¸Ð½ Ñ€Ð°Ð· Ð² Ð·Ð°Ð´Ð°Ð½Ð½Ð¾Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð¸ Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ Ð¾Ñ‚ÐºÐ»ÑŽÑ‡Ð°ÐµÑ‚ÑÑ</string>
+    <string name="tab_daily">Ð•Ð¶ÐµÐ´Ð½ÐµÐ²Ð½Ð¾</string>
+    <string name="tab_weekly">Ð•Ð¶ÐµÐ½ÐµÐ´ÐµÐ»ÑŒÐ½Ð¾</string>
+    <string name="tab_monthly">Ð•Ð¶ÐµÐ¼ÐµÑÑÑ‡Ð½Ð¾</string>
+    <string name="tab_yearly">Ð•Ð¶ÐµÐ³Ð¾Ð´Ð½Ð¾</string>
+    <string name="tab_cyclic_days">Ð¦Ð¸ÐºÐ»Ð¸Ñ‡ÐµÑÐºÐ¸Ðµ Ð´Ð½Ð¸</string>
+    <string name="tab_weekly_days">Ð”Ð½Ð¸ Ð½ÐµÐ´ÐµÐ»Ð¸</string>
+    <string name="repeat_daily_everyday">ÐšÐ°Ð¶Ð´Ñ‹Ð¹ Ð´ÐµÐ½ÑŒ</string>
+    <string name="repeat_daily_interval">Ð˜Ð½Ñ‚ÐµÑ€Ð²Ð°Ð» (ÐšÐ°Ð¶Ð´Ñ‹Ðµ N Ð´Ð½ÐµÐ¹)</string>
+    <string name="repeat_monthly_date">%s Ñ‡Ð¸ÑÐ»Ð°</string>
+    <string name="repeat_monthly_day_of_week">ÐšÐ°Ð¶Ð´Ñ‹Ð¹ %1$s %2$s</string>
+    <string name="repeat_monthly_selected_dates">Ð’Ñ‹Ð±Ñ€Ð°Ð½Ð½Ñ‹Ðµ Ð´Ð°Ñ‚Ñ‹</string>
     <string name="repeat_yearly_date">%1$s %2$s</string>
-    <string name="repeat_yearly_day_of_week">%1$s %2$s месяца %3$s</string>
-    <string name="repeat_yearly_selected_months">%s числа выбранных месяцев</string>
-    <string name="base_date_label">Базовая дата</string>
-    <string name="select_dates_hint">Выберите числа месяца для повторения:</string>
-    <string name="select_months_hint">Выберите месяцы для повторения %s числа:</string>
-    <string name="sched_monthly_prefix">ЕЖЕМЕСЯЧНО</string>
-    <string name="sched_yearly_prefix">ЕЖЕГОДНО</string>
-    <string name="cyclic_config_section">Настройка цикла</string>
-    <string name="repeat_on_days_section">Повторять по дням</string>
-    <string name="every_word">Каждые</string>
-    <string name="days_word">дн.</string>
-    <string name="start_date">Дата начала</string>
-    <string name="snooze_duration_section">Длительность повтора</string>
-    <string name="snooze_duration_hint">Выберите или введите длительность повтора в минутах</string>
-    <string name="custom_colon">Своё:</string>
-    <string name="minutes_word">минут</string>
-    <string name="alarm_sound_section">Мелодия будильника</string>
-    <string name="custom_track">Свой трек</string>
-    <string name="custom_track_sub">Пользовательский аудиофайл</string>
-    <string name="pick_from_device">Выбрать с устройства</string>
-    <string name="change_track">Сменить трек</string>
-    <string name="volume_vibration_section">Громкость и вибрация</string>
-    <string name="vibrate">Вибрация</string>
-    <string name="save_alarm">Сохранить будильник</string>
+    <string name="repeat_yearly_day_of_week">%1$s %2$s Ð¼ÐµÑÑÑ†Ð° %3$s</string>
+    <string name="repeat_yearly_selected_months">%s Ñ‡Ð¸ÑÐ»Ð° Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ñ‹Ñ… Ð¼ÐµÑÑÑ†ÐµÐ²</string>
+    <string name="base_date_label">Ð‘Ð°Ð·Ð¾Ð²Ð°Ñ Ð´Ð°Ñ‚Ð°</string>
+    <string name="select_dates_hint">Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ‡Ð¸ÑÐ»Ð° Ð¼ÐµÑÑÑ†Ð° Ð´Ð»Ñ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ÐµÐ½Ð¸Ñ:</string>
+    <string name="select_months_hint">Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð¼ÐµÑÑÑ†Ñ‹ Ð´Ð»Ñ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ÐµÐ½Ð¸Ñ %s Ñ‡Ð¸ÑÐ»Ð°:</string>
+    <string name="sched_monthly_prefix">Ð•Ð–Ð•ÐœÐ•Ð¡Ð¯Ð§ÐÐž</string>
+    <string name="sched_yearly_prefix">Ð•Ð–Ð•Ð“ÐžÐ”ÐÐž</string>
+    <string name="cyclic_config_section">ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° Ñ†Ð¸ÐºÐ»Ð°</string>
+    <string name="repeat_on_days_section">ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€ÑÑ‚ÑŒ Ð¿Ð¾ Ð´Ð½ÑÐ¼</string>
+    <string name="every_word">ÐšÐ°Ð¶Ð´Ñ‹Ðµ</string>
+    <string name="days_word">Ð´Ð½.</string>
+    <string name="start_date">Ð”Ð°Ñ‚Ð° Ð½Ð°Ñ‡Ð°Ð»Ð°</string>
+    <string name="snooze_duration_section">Ð”Ð»Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð°</string>
+    <string name="snooze_duration_hint">Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð¸Ð»Ð¸ Ð²Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð´Ð»Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð° Ð² Ð¼Ð¸Ð½ÑƒÑ‚Ð°Ñ…</string>
+    <string name="custom_colon">Ð¡Ð²Ð¾Ñ‘:</string>
+    <string name="minutes_word">Ð¼Ð¸Ð½ÑƒÑ‚</string>
+    <string name="alarm_sound_section">ÐœÐµÐ»Ð¾Ð´Ð¸Ñ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ°</string>
+    <string name="custom_track">Ð¡Ð²Ð¾Ð¹ Ñ‚Ñ€ÐµÐº</string>
+    <string name="custom_track_sub">ÐŸÐ¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÑÐºÐ¸Ð¹ Ð°ÑƒÐ´Ð¸Ð¾Ñ„Ð°Ð¹Ð»</string>
+    <string name="pick_from_device">Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ñ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð°</string>
+    <string name="change_track">Ð¡Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ñ‚Ñ€ÐµÐº</string>
+    <string name="volume_vibration_section">Ð“Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚ÑŒ Ð¸ Ð²Ð¸Ð±Ñ€Ð°Ñ†Ð¸Ñ</string>
+    <string name="vibrate">Ð’Ð¸Ð±Ñ€Ð°Ñ†Ð¸Ñ</string>
+    <string name="save_alarm">Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº</string>
 
     <!-- Weekday abbreviations -->
-    <string name="day_mo">Пн</string>
-    <string name="day_tu">Вт</string>
-    <string name="day_we">Ср</string>
-    <string name="day_th">Чт</string>
-    <string name="day_fr">Пт</string>
-    <string name="day_sa">Сб</string>
-    <string name="day_su">Вс</string>
+    <string name="day_mo">ÐŸÐ½</string>
+    <string name="day_tu">Ð’Ñ‚</string>
+    <string name="day_we">Ð¡Ñ€</string>
+    <string name="day_th">Ð§Ñ‚</string>
+    <string name="day_fr">ÐŸÑ‚</string>
+    <string name="day_sa">Ð¡Ð±</string>
+    <string name="day_su">Ð’Ñ</string>
 
-    <string name="sched_one_off">ОДНОКРАТНО</string>
-    <string name="sched_daily">ЕЖЕДНЕВНО</string>
-    <string name="sched_mon_fri">ПН – ПТ</string>
-    <string name="sched_weekends">ВЫХОДНЫЕ</string>
-    <string name="sched_cyclic_prefix">КАЖДЫЕ %d ДН.</string>
+    <string name="sched_one_off">ÐžÐ”ÐÐžÐšÐ ÐÐ¢ÐÐž</string>
+    <string name="sched_daily">Ð•Ð–Ð•Ð”ÐÐ•Ð’ÐÐž</string>
+    <string name="sched_mon_fri">ÐŸÐ â€“ ÐŸÐ¢</string>
+    <string name="sched_weekends">Ð’Ð«Ð¥ÐžÐ”ÐÐ«Ð•</string>
+    <string name="sched_cyclic_prefix">ÐšÐÐ–Ð”Ð«Ð• %d Ð”Ð.</string>
 
     <!-- Alarm History -->
-    <string name="alarm_history_title">История будильников</string>
-    <string name="no_history_title">История пуста</string>
-    <string name="no_history_desc">Здесь будут отображаться выключенные и отложенные сигналы.</string>
+    <string name="alarm_history_title">Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð²</string>
+    <string name="no_history_title">Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð¿ÑƒÑÑ‚Ð°</string>
+    <string name="no_history_desc">Ð—Ð´ÐµÑÑŒ Ð±ÑƒÐ´ÑƒÑ‚ Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°Ñ‚ÑŒÑÑ Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð½Ñ‹Ðµ Ð¸ Ð¾Ñ‚Ð»Ð¾Ð¶ÐµÐ½Ð½Ñ‹Ðµ ÑÐ¸Ð³Ð½Ð°Ð»Ñ‹.</string>
 
     <!-- About Subpage -->
-    <string name="about_release_notes_header">О ПРИЛОЖЕНИИ И ВЫПУСКАХ</string>
-    <string name="hero_tagline">Умный будильник для посменной работы, дежурств и циклических графиков</string>
-    <string name="support_community_header">ПОДДЕРЖКА И СООБЩЕСТВО</string>
-    <string name="support_email_title">Отзывы, предложения или сообщения об ошибках</string>
-    <string name="release_history_title">История выпусков и примечания</string>
-    <string name="release_history_subtitle">Нажмите на версию, чтобы развернуть или свернуть примечания</string>
-    <string name="badge_latest">Новейшая</string>
-    <string name="badge_current">Текущая версия</string>
-    <string name="creator_ack_header">СОЗДАТЕЛЬ И БЛАГОДАРНОСТИ</string>
-    <string name="creator_ack_body1">Создано для сменных работников, дежурного персонала и всех, кому нужны периодические будильники за пределами стандартной недели.</string>
-    <string name="creator_ack_body2" formatted="false">Разработано на 100% с помощью ИИ. Без слежки. Без рекламы. 100% бесплатно.</string>
+    <string name="about_release_notes_header">Ðž ÐŸÐ Ð˜Ð›ÐžÐ–Ð•ÐÐ˜Ð˜ Ð˜ Ð’Ð«ÐŸÐ£Ð¡ÐšÐÐ¥</string>
+    <string name="hero_tagline">Ð£Ð¼Ð½Ñ‹Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð´Ð»Ñ Ð¿Ð¾ÑÐ¼ÐµÐ½Ð½Ð¾Ð¹ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹, Ð´ÐµÐ¶ÑƒÑ€ÑÑ‚Ð² Ð¸ Ñ†Ð¸ÐºÐ»Ð¸Ñ‡ÐµÑÐºÐ¸Ñ… Ð³Ñ€Ð°Ñ„Ð¸ÐºÐ¾Ð²</string>
+    <string name="support_community_header">ÐŸÐžÐ”Ð”Ð•Ð Ð–ÐšÐ Ð˜ Ð¡ÐžÐžÐ‘Ð©Ð•Ð¡Ð¢Ð’Ðž</string>
+    <string name="support_email_title">ÐžÑ‚Ð·Ñ‹Ð²Ñ‹, Ð¿Ñ€ÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ Ð¸Ð»Ð¸ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ñ Ð¾Ð± Ð¾ÑˆÐ¸Ð±ÐºÐ°Ñ…</string>
+    <string name="release_history_title">Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð²Ñ‹Ð¿ÑƒÑÐºÐ¾Ð² Ð¸ Ð¿Ñ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ</string>
+    <string name="release_history_subtitle">ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ Ð½Ð° Ð²ÐµÑ€ÑÐ¸ÑŽ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ñ€Ð°Ð·Ð²ÐµÑ€Ð½ÑƒÑ‚ÑŒ Ð¸Ð»Ð¸ ÑÐ²ÐµÑ€Ð½ÑƒÑ‚ÑŒ Ð¿Ñ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ</string>
+    <string name="badge_latest">ÐÐ¾Ð²ÐµÐ¹ÑˆÐ°Ñ</string>
+    <string name="badge_current">Ð¢ÐµÐºÑƒÑ‰Ð°Ñ Ð²ÐµÑ€ÑÐ¸Ñ</string>
+    <string name="creator_ack_header">Ð¡ÐžÐ—Ð”ÐÐ¢Ð•Ð›Ð¬ Ð˜ Ð‘Ð›ÐÐ“ÐžÐ”ÐÐ ÐÐžÐ¡Ð¢Ð˜</string>
+    <string name="creator_ack_body1">Ð¡Ð¾Ð·Ð´Ð°Ð½Ð¾ Ð´Ð»Ñ ÑÐ¼ÐµÐ½Ð½Ñ‹Ñ… Ñ€Ð°Ð±Ð¾Ñ‚Ð½Ð¸ÐºÐ¾Ð², Ð´ÐµÐ¶ÑƒÑ€Ð½Ð¾Ð³Ð¾ Ð¿ÐµÑ€ÑÐ¾Ð½Ð°Ð»Ð° Ð¸ Ð²ÑÐµÑ…, ÐºÐ¾Ð¼Ñƒ Ð½ÑƒÐ¶Ð½Ñ‹ Ð¿ÐµÑ€Ð¸Ð¾Ð´Ð¸Ñ‡ÐµÑÐºÐ¸Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸ Ð·Ð° Ð¿Ñ€ÐµÐ´ÐµÐ»Ð°Ð¼Ð¸ ÑÑ‚Ð°Ð½Ð´Ð°Ñ€Ñ‚Ð½Ð¾Ð¹ Ð½ÐµÐ´ÐµÐ»Ð¸.</string>
+    <string name="creator_ack_body2" formatted="false">Ð Ð°Ð·Ñ€Ð°Ð±Ð¾Ñ‚Ð°Ð½Ð¾ Ð½Ð° 100% Ñ Ð¿Ð¾Ð¼Ð¾Ñ‰ÑŒÑŽ Ð˜Ð˜. Ð‘ÐµÐ· ÑÐ»ÐµÐ¶ÐºÐ¸. Ð‘ÐµÐ· Ñ€ÐµÐºÐ»Ð°Ð¼Ñ‹. 100% Ð±ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ð¾.</string>
 
     <!-- Ringing Screen & Snooze Details -->
-    <string name="alarm_ringing_title">БУДИЛЬНИК ЗВОНИТ</string>
-    <string name="snoozed_alarm_ringing_title">ЗВОНИТ ОТЛОЖЕННЫЙ БУДИЛЬНИК</string>
-    <string name="current_time_label">Текущее время</string>
-    <string name="ringing_default_label">Циклический будильник</string>
-    <string name="ringing_snooze_duration">Длительность повтора</string>
-    <string name="ringing_btn_snooze">Отложить</string>
-    <string name="ringing_btn_dismiss">Выключить</string>
-    <string name="ringing_snoozed_info">Отложен в %s</string>
-    <string name="ringing_snoozed_subinfo">Отложен на %1$dм • По плану: %2$s</string>
-    <string name="ringing_original_time">По плану: %s</string>
-    <string name="ringing_snoozed_notif_title">Будильник (Отложен): %s</string>
-    <string name="ringing_snoozed_notif_text">Звонит сейчас • Отложен в %1$s на %2$dм</string>
+    <string name="alarm_ringing_title">Ð‘Ð£Ð”Ð˜Ð›Ð¬ÐÐ˜Ðš Ð—Ð’ÐžÐÐ˜Ð¢</string>
+    <string name="snoozed_alarm_ringing_title">Ð—Ð’ÐžÐÐ˜Ð¢ ÐžÐ¢Ð›ÐžÐ–Ð•ÐÐÐ«Ð™ Ð‘Ð£Ð”Ð˜Ð›Ð¬ÐÐ˜Ðš</string>
+    <string name="current_time_label">Ð¢ÐµÐºÑƒÑ‰ÐµÐµ Ð²Ñ€ÐµÐ¼Ñ</string>
+    <string name="ringing_default_label">Ð¦Ð¸ÐºÐ»Ð¸Ñ‡ÐµÑÐºÐ¸Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº</string>
+    <string name="ringing_snooze_duration">Ð”Ð»Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð°</string>
+    <string name="ringing_btn_snooze">ÐžÑ‚Ð»Ð¾Ð¶Ð¸Ñ‚ÑŒ</string>
+    <string name="ringing_btn_dismiss">Ð’Ñ‹ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ</string>
+    <string name="ringing_snoozed_info">ÐžÑ‚Ð»Ð¾Ð¶ÐµÐ½ Ð² %s</string>
+    <string name="ringing_snoozed_subinfo">ÐžÑ‚Ð»Ð¾Ð¶ÐµÐ½ Ð½Ð° %1$dÐ¼ â€¢ ÐŸÐ¾ Ð¿Ð»Ð°Ð½Ñƒ: %2$s</string>
+    <string name="ringing_original_time">ÐŸÐ¾ Ð¿Ð»Ð°Ð½Ñƒ: %s</string>
+    <string name="ringing_snoozed_notif_title">Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº (ÐžÑ‚Ð»Ð¾Ð¶ÐµÐ½): %s</string>
+    <string name="ringing_snoozed_notif_text">Ð—Ð²Ð¾Ð½Ð¸Ñ‚ ÑÐµÐ¹Ñ‡Ð°Ñ â€¢ ÐžÑ‚Ð»Ð¾Ð¶ÐµÐ½ Ð² %1$s Ð½Ð° %2$dÐ¼</string>
 
     <!-- Snooze Active Notification -->
-    <string name="snooze_notif_title">Будильник отложен: %s</string>
-    <string name="snooze_notif_content">Отложен в %1$s на %2$dм • Зазвонит в %3$s</string>
-    <string name="snooze_notif_subtext">Отложено (%dм)</string>
-    <string name="snooze_notif_big_text">Отложен в %1$s на %2$d мин\nЗазвонит в %3$s</string>
+    <string name="snooze_notif_title">Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð¾Ñ‚Ð»Ð¾Ð¶ÐµÐ½: %s</string>
+    <string name="snooze_notif_content">ÐžÑ‚Ð»Ð¾Ð¶ÐµÐ½ Ð² %1$s Ð½Ð° %2$dÐ¼ â€¢ Ð—Ð°Ð·Ð²Ð¾Ð½Ð¸Ñ‚ Ð² %3$s</string>
+    <string name="snooze_notif_subtext">ÐžÑ‚Ð»Ð¾Ð¶ÐµÐ½Ð¾ (%dÐ¼)</string>
+    <string name="snooze_notif_big_text">ÐžÑ‚Ð»Ð¾Ð¶ÐµÐ½ Ð² %1$s Ð½Ð° %2$d Ð¼Ð¸Ð½\nÐ—Ð°Ð·Ð²Ð¾Ð½Ð¸Ñ‚ Ð² %3$s</string>
 
     <!-- Conflict Detection Strings -->
-    <string name="conflict_dialog_title">Будильник на то же время</string>
-    <string name="conflict_dialog_msg">Будильник на %1$s уже запланирован на %2$s%3$s. Всё равно сохранить?</string>
-    <string name="conflict_warning_banner">Внимание: Будильник на %1$s уже существует на %2$s</string>
-    <string name="btn_save_anyway">Всё равно сохранить</string>
-    <string name="btn_change_time">Изменить время</string>
+    <string name="conflict_dialog_title">Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð½Ð° Ñ‚Ð¾ Ð¶Ðµ Ð²Ñ€ÐµÐ¼Ñ</string>
+    <string name="conflict_dialog_msg">Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð½Ð° %1$s ÑƒÐ¶Ðµ Ð·Ð°Ð¿Ð»Ð°Ð½Ð¸Ñ€Ð¾Ð²Ð°Ð½ Ð½Ð° %2$s%3$s. Ð’ÑÑ‘ Ñ€Ð°Ð²Ð½Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ?</string>
+    <string name="conflict_warning_banner">Ð’Ð½Ð¸Ð¼Ð°Ð½Ð¸Ðµ: Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð½Ð° %1$s ÑƒÐ¶Ðµ ÑÑƒÑ‰ÐµÑÑ‚Ð²ÑƒÐµÑ‚ Ð½Ð° %2$s</string>
+    <string name="btn_save_anyway">Ð’ÑÑ‘ Ñ€Ð°Ð²Ð½Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ</string>
+    <string name="btn_change_time">Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ð²Ñ€ÐµÐ¼Ñ</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">Примечания к выпуску v1.8.3</string>
-    <string name="rel_v1_8_2_title">Примечания к версии v1.8.2</string>
-    <string name="rel_v1_8_1_title">Примечания к версии v1.8.1</string>
-    <string name="rel_v1_8_title">Примечания к версии v1.8</string>
-    <string name="rel_v1_7_3_title">Примечания к версии v1.7.3</string>
-    <string name="rel_v1_7_2_title">Примечания к версии v1.7.2</string>
-    <string name="rel_v1_7_1_title">Примечания к версии v1.7.1</string>
-    <string name="rel_v1_7_title">Примечания к версии v1.7</string>
-    <string name="rel_v1_6_5_title">Примечания к версии v1.6.5</string>
+    <string name="rel_v1_8_3_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²Ñ‹Ð¿ÑƒÑÐºÑƒ v1.8.3</string>
+    <string name="rel_v1_8_2_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.8.2</string>
+    <string name="rel_v1_8_1_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.8.1</string>
+    <string name="rel_v1_8_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.8</string>
+    <string name="rel_v1_7_3_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.7.3</string>
+    <string name="rel_v1_7_2_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.7.2</string>
+    <string name="rel_v1_7_1_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.7.1</string>
+    <string name="rel_v1_7_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.7</string>
+    <string name="rel_v1_6_5_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.6.5</string>
 
         <!-- Release Notes Items v1.8.3 -->
-    <string name="rel_v1_8_3_item1">Проверка конфликтов времени — Автоматическое предупреждение при установке будильника на то же время в тот же день с диалогом подтверждения</string>
-    <string name="rel_v1_8_3_item2">Максимум полезного места на экране — Удален крупный заголовок, а следующий будильник оформлен в виде ультракомпактного чипа</string>
-    <string name="rel_v1_8_3_item3">Режимы просмотра Карточки и Список — Удобное переключение между компактными карточками и плотным списком</string>
-    <string name="rel_v1_8_3_item4">Профессиональная прозрачная иконка — Убран темный квадратный фон, масштабирование унифицировано для проводника, установщика и лаунчера</string>
+    <string name="rel_v1_8_3_item1">ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° ÐºÐ¾Ð½Ñ„Ð»Ð¸ÐºÑ‚Ð¾Ð² Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ â€” ÐÐ²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¾Ðµ Ð¿Ñ€ÐµÐ´ÑƒÐ¿Ñ€ÐµÐ¶Ð´ÐµÐ½Ð¸Ðµ Ð¿Ñ€Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° Ð½Ð° Ñ‚Ð¾ Ð¶Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð² Ñ‚Ð¾Ñ‚ Ð¶Ðµ Ð´ÐµÐ½ÑŒ Ñ Ð´Ð¸Ð°Ð»Ð¾Ð³Ð¾Ð¼ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ñ</string>
+    <string name="rel_v1_8_3_item2">ÐœÐ°ÐºÑÐ¸Ð¼ÑƒÐ¼ Ð¿Ð¾Ð»ÐµÐ·Ð½Ð¾Ð³Ð¾ Ð¼ÐµÑÑ‚Ð° Ð½Ð° ÑÐºÑ€Ð°Ð½Ðµ â€” Ð£Ð´Ð°Ð»ÐµÐ½ ÐºÑ€ÑƒÐ¿Ð½Ñ‹Ð¹ Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº, Ð° ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð¾Ñ„Ð¾Ñ€Ð¼Ð»ÐµÐ½ Ð² Ð²Ð¸Ð´Ðµ ÑƒÐ»ÑŒÑ‚Ñ€Ð°ÐºÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ð¾Ð³Ð¾ Ñ‡Ð¸Ð¿Ð°</string>
+    <string name="rel_v1_8_3_item3">Ð ÐµÐ¶Ð¸Ð¼Ñ‹ Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€Ð° ÐšÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸ Ð¸ Ð¡Ð¿Ð¸ÑÐ¾Ðº â€” Ð£Ð´Ð¾Ð±Ð½Ð¾Ðµ Ð¿ÐµÑ€ÐµÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ Ð¼ÐµÐ¶Ð´Ñƒ ÐºÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ñ‹Ð¼Ð¸ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ°Ð¼Ð¸ Ð¸ Ð¿Ð»Ð¾Ñ‚Ð½Ñ‹Ð¼ ÑÐ¿Ð¸ÑÐºÐ¾Ð¼</string>
+    <string name="rel_v1_8_3_item4">ÐŸÑ€Ð¾Ñ„ÐµÑÑÐ¸Ð¾Ð½Ð°Ð»ÑŒÐ½Ð°Ñ Ð¿Ñ€Ð¾Ð·Ñ€Ð°Ñ‡Ð½Ð°Ñ Ð¸ÐºÐ¾Ð½ÐºÐ° â€” Ð£Ð±Ñ€Ð°Ð½ Ñ‚ÐµÐ¼Ð½Ñ‹Ð¹ ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚Ð½Ñ‹Ð¹ Ñ„Ð¾Ð½, Ð¼Ð°ÑÑˆÑ‚Ð°Ð±Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ ÑƒÐ½Ð¸Ñ„Ð¸Ñ†Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¾ Ð´Ð»Ñ Ð¿Ñ€Ð¾Ð²Ð¾Ð´Ð½Ð¸ÐºÐ°, ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ñ‰Ð¸ÐºÐ° Ð¸ Ð»Ð°ÑƒÐ½Ñ‡ÐµÑ€Ð°</string>
 
     <!-- Release Notes Items v1.8.2 -->
-    <string name="rel_v1_8_2_item1">Совместимость с автообновлением F-Droid — код версии переведен на 10-значный формат для бесперебойного автообновления через F-Droid Bot</string>
-    <string name="rel_v1_8_2_item2">Стабильность и обслуживание — внутренние улучшения стабильности и синхронизация выпуска</string>
+    <string name="rel_v1_8_2_item1">Ð¡Ð¾Ð²Ð¼ÐµÑÑ‚Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ñ Ð°Ð²Ñ‚Ð¾Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸ÐµÐ¼ F-Droid â€” ÐºÐ¾Ð´ Ð²ÐµÑ€ÑÐ¸Ð¸ Ð¿ÐµÑ€ÐµÐ²ÐµÐ´ÐµÐ½ Ð½Ð° 10-Ð·Ð½Ð°Ñ‡Ð½Ñ‹Ð¹ Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚ Ð´Ð»Ñ Ð±ÐµÑÐ¿ÐµÑ€ÐµÐ±Ð¾Ð¹Ð½Ð¾Ð³Ð¾ Ð°Ð²Ñ‚Ð¾Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ Ñ‡ÐµÑ€ÐµÐ· F-Droid Bot</string>
+    <string name="rel_v1_8_2_item2">Ð¡Ñ‚Ð°Ð±Ð¸Ð»ÑŒÐ½Ð¾ÑÑ‚ÑŒ Ð¸ Ð¾Ð±ÑÐ»ÑƒÐ¶Ð¸Ð²Ð°Ð½Ð¸Ðµ â€” Ð²Ð½ÑƒÑ‚Ñ€ÐµÐ½Ð½Ð¸Ðµ ÑƒÐ»ÑƒÑ‡ÑˆÐµÐ½Ð¸Ñ ÑÑ‚Ð°Ð±Ð¸Ð»ÑŒÐ½Ð¾ÑÑ‚Ð¸ Ð¸ ÑÐ¸Ð½Ñ…Ñ€Ð¾Ð½Ð¸Ð·Ð°Ñ†Ð¸Ñ Ð²Ñ‹Ð¿ÑƒÑÐºÐ°</string>
 
     <!-- Release Notes Items v1.8.1 -->
-    <string name="rel_v1_8_1_item1">Чистый заголовок главного экрана — название бренда, живые часы и дата заменены на аккуратное название \"Cyclic Alarms\"</string>
-    <string name="rel_v1_8_1_item2">Оптимизация производительности — удален непрерывный фоновый таймер часов для экономии батареи и процессора</string>
+    <string name="rel_v1_8_1_item1">Ð§Ð¸ÑÑ‚Ñ‹Ð¹ Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð³Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑÐºÑ€Ð°Ð½Ð° â€” Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð±Ñ€ÐµÐ½Ð´Ð°, Ð¶Ð¸Ð²Ñ‹Ðµ Ñ‡Ð°ÑÑ‹ Ð¸ Ð´Ð°Ñ‚Ð° Ð·Ð°Ð¼ÐµÐ½ÐµÐ½Ñ‹ Ð½Ð° Ð°ÐºÐºÑƒÑ€Ð°Ñ‚Ð½Ð¾Ðµ Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ \"Cyclic Alarms\"</string>
+    <string name="rel_v1_8_1_item2">ÐžÐ¿Ñ‚Ð¸Ð¼Ð¸Ð·Ð°Ñ†Ð¸Ñ Ð¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð´Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚Ð¸ â€” ÑƒÐ´Ð°Ð»ÐµÐ½ Ð½ÐµÐ¿Ñ€ÐµÑ€Ñ‹Ð²Ð½Ñ‹Ð¹ Ñ„Ð¾Ð½Ð¾Ð²Ñ‹Ð¹ Ñ‚Ð°Ð¹Ð¼ÐµÑ€ Ñ‡Ð°ÑÐ¾Ð² Ð´Ð»Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸Ð¸ Ð±Ð°Ñ‚Ð°Ñ€ÐµÐ¸ Ð¸ Ð¿Ñ€Ð¾Ñ†ÐµÑÑÐ¾Ñ€Ð°</string>
 
         <!-- Release Notes Items v1.8 -->
-    <string name="rel_v1_8_item1">Дублирование будильника — создавайте копии будильников в одно касание и редактируйте любые параметры перед сохранением</string>
-    <string name="rel_v1_8_item2">Полноэкранный интерфейс — удалена пустая полоса над панелью навигации для аккуратного отображения списка</string>
+    <string name="rel_v1_8_item1">Ð”ÑƒÐ±Ð»Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° â€” ÑÐ¾Ð·Ð´Ð°Ð²Ð°Ð¹Ñ‚Ðµ ÐºÐ¾Ð¿Ð¸Ð¸ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð² Ð² Ð¾Ð´Ð½Ð¾ ÐºÐ°ÑÐ°Ð½Ð¸Ðµ Ð¸ Ñ€ÐµÐ´Ð°ÐºÑ‚Ð¸Ñ€ÑƒÐ¹Ñ‚Ðµ Ð»ÑŽÐ±Ñ‹Ðµ Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ñ‹ Ð¿ÐµÑ€ÐµÐ´ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸ÐµÐ¼</string>
+    <string name="rel_v1_8_item2">ÐŸÐ¾Ð»Ð½Ð¾ÑÐºÑ€Ð°Ð½Ð½Ñ‹Ð¹ Ð¸Ð½Ñ‚ÐµÑ€Ñ„ÐµÐ¹Ñ â€” ÑƒÐ´Ð°Ð»ÐµÐ½Ð° Ð¿ÑƒÑÑ‚Ð°Ñ Ð¿Ð¾Ð»Ð¾ÑÐ° Ð½Ð°Ð´ Ð¿Ð°Ð½ÐµÐ»ÑŒÑŽ Ð½Ð°Ð²Ð¸Ð³Ð°Ñ†Ð¸Ð¸ Ð´Ð»Ñ Ð°ÐºÐºÑƒÑ€Ð°Ñ‚Ð½Ð¾Ð³Ð¾ Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ ÑÐ¿Ð¸ÑÐºÐ°</string>
 
     <!-- Release Notes Items v1.7.3 -->
-    <string name="rel_v1_7_3_item1">Однократный будильник — удобная настройка будильников, которые срабатывают только один раз и автоматически отключаются</string>
-    <string name="rel_v1_7_3_item2">Исправление таймеров — устранен артефакт %d и добавлена последовательная автоматическая перенумерация таймеров при удалении</string>
+    <string name="rel_v1_7_3_item1">ÐžÐ´Ð½Ð¾ÐºÑ€Ð°Ñ‚Ð½Ñ‹Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº â€” ÑƒÐ´Ð¾Ð±Ð½Ð°Ñ Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð², ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ðµ ÑÑ€Ð°Ð±Ð°Ñ‚Ñ‹Ð²Ð°ÑŽÑ‚ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð¾Ð´Ð¸Ð½ Ñ€Ð°Ð· Ð¸ Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ Ð¾Ñ‚ÐºÐ»ÑŽÑ‡Ð°ÑŽÑ‚ÑÑ</string>
+    <string name="rel_v1_7_3_item2">Ð˜ÑÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð¾Ð² â€” ÑƒÑÑ‚Ñ€Ð°Ð½ÐµÐ½ Ð°Ñ€Ñ‚ÐµÑ„Ð°ÐºÑ‚ %d Ð¸ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð° Ð¿Ð¾ÑÐ»ÐµÐ´Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð°Ñ Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ°Ñ Ð¿ÐµÑ€ÐµÐ½ÑƒÐ¼ÐµÑ€Ð°Ñ†Ð¸Ñ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð¾Ð² Ð¿Ñ€Ð¸ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ð¸</string>
 
         <!-- Release Notes Items v1.7.2 -->
-    <string name="rel_v1_7_2_item1">Экран блокировки таймера — остановка или сброс таймера мгновенно возвращает телефон в исходное состояние блокировки</string>
-    <string name="rel_v1_7_2_item2">Без дублирования уведомлений — скрыты лишние всплывающие баннеры во время полноэкранного сигнала таймера</string>
+    <string name="rel_v1_7_2_item1">Ð­ÐºÑ€Ð°Ð½ Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð° â€” Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð¸Ð»Ð¸ ÑÐ±Ñ€Ð¾Ñ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð° Ð¼Ð³Ð½Ð¾Ð²ÐµÐ½Ð½Ð¾ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÑ‚ Ñ‚ÐµÐ»ÐµÑ„Ð¾Ð½ Ð² Ð¸ÑÑ…Ð¾Ð´Ð½Ð¾Ðµ ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ðµ Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸</string>
+    <string name="rel_v1_7_2_item2">Ð‘ÐµÐ· Ð´ÑƒÐ±Ð»Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ð¹ â€” ÑÐºÑ€Ñ‹Ñ‚Ñ‹ Ð»Ð¸ÑˆÐ½Ð¸Ðµ Ð²ÑÐ¿Ð»Ñ‹Ð²Ð°ÑŽÑ‰Ð¸Ðµ Ð±Ð°Ð½Ð½ÐµÑ€Ñ‹ Ð²Ð¾ Ð²Ñ€ÐµÐ¼Ñ Ð¿Ð¾Ð»Ð½Ð¾ÑÐºÑ€Ð°Ð½Ð½Ð¾Ð³Ð¾ ÑÐ¸Ð³Ð½Ð°Ð»Ð° Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð°</string>
 
     <!-- Release Notes Items v1.7.1 -->
-    <string name="rel_v1_7_1_item1">Согласованность формата 12ч / 24ч — время будильников в списке, диалогах, предпросмотре и уведомлениях строго следует выбранному формату</string>
-    <string name="rel_v1_7_1_item2">Гибкий механизм повторения — поддержка ежедневных, еженедельных, ежемесячных (например, 20-го числа, 3-й вторник, выбранные числа) и ежегодных циклов (например, 20 октября, 3-й вторник октября, выбранные месяцы)</string>
-    <string name="rel_v1_6_4_title">Примечания к версии v1.6.4</string>
-    <string name="rel_v1_6_3_title">Примечания к версии v1.6.3</string>
-    <string name="rel_v1_6_2_title">Примечания к версии v1.6.2</string>
-    <string name="rel_v1_6_1_title">Примечания к версии v1.6.1</string>
-    <string name="rel_v1_6_title">Примечания к версии v1.6</string>
-    <string name="rel_v1_5_title">Примечания к версии v1.5</string>
-    <string name="rel_v1_4_title">Примечания к версии v1.4</string>
-    <string name="rel_v1_3_title">Примечания к версии v1.3</string>
-    <string name="rel_v1_2_title">Примечания к версии v1.2</string>
-    <string name="rel_v1_1_title">Примечания к версии v1.1</string>
-    <string name="rel_v1_0_title">Первый выпуск v1.0</string>
+    <string name="rel_v1_7_1_item1">Ð¡Ð¾Ð³Ð»Ð°ÑÐ¾Ð²Ð°Ð½Ð½Ð¾ÑÑ‚ÑŒ Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚Ð° 12Ñ‡ / 24Ñ‡ â€” Ð²Ñ€ÐµÐ¼Ñ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð² Ð² ÑÐ¿Ð¸ÑÐºÐµ, Ð´Ð¸Ð°Ð»Ð¾Ð³Ð°Ñ…, Ð¿Ñ€ÐµÐ´Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€Ðµ Ð¸ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸ÑÑ… ÑÑ‚Ñ€Ð¾Ð³Ð¾ ÑÐ»ÐµÐ´ÑƒÐµÑ‚ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð¾Ð¼Ñƒ Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚Ñƒ</string>
+    <string name="rel_v1_7_1_item2">Ð“Ð¸Ð±ÐºÐ¸Ð¹ Ð¼ÐµÑ…Ð°Ð½Ð¸Ð·Ð¼ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ÐµÐ½Ð¸Ñ â€” Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ° ÐµÐ¶ÐµÐ´Ð½ÐµÐ²Ð½Ñ‹Ñ…, ÐµÐ¶ÐµÐ½ÐµÐ´ÐµÐ»ÑŒÐ½Ñ‹Ñ…, ÐµÐ¶ÐµÐ¼ÐµÑÑÑ‡Ð½Ñ‹Ñ… (Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€, 20-Ð³Ð¾ Ñ‡Ð¸ÑÐ»Ð°, 3-Ð¹ Ð²Ñ‚Ð¾Ñ€Ð½Ð¸Ðº, Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ñ‹Ðµ Ñ‡Ð¸ÑÐ»Ð°) Ð¸ ÐµÐ¶ÐµÐ³Ð¾Ð´Ð½Ñ‹Ñ… Ñ†Ð¸ÐºÐ»Ð¾Ð² (Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€, 20 Ð¾ÐºÑ‚ÑÐ±Ñ€Ñ, 3-Ð¹ Ð²Ñ‚Ð¾Ñ€Ð½Ð¸Ðº Ð¾ÐºÑ‚ÑÐ±Ñ€Ñ, Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ñ‹Ðµ Ð¼ÐµÑÑÑ†Ñ‹)</string>
+    <string name="rel_v1_6_4_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.6.4</string>
+    <string name="rel_v1_6_3_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.6.3</string>
+    <string name="rel_v1_6_2_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.6.2</string>
+    <string name="rel_v1_6_1_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.6.1</string>
+    <string name="rel_v1_6_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.6</string>
+    <string name="rel_v1_5_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.5</string>
+    <string name="rel_v1_4_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.4</string>
+    <string name="rel_v1_3_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.3</string>
+    <string name="rel_v1_2_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.2</string>
+    <string name="rel_v1_1_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²ÐµÑ€ÑÐ¸Ð¸ v1.1</string>
+    <string name="rel_v1_0_title">ÐŸÐµÑ€Ð²Ñ‹Ð¹ Ð²Ñ‹Ð¿ÑƒÑÐº v1.0</string>
 
     <!-- Release Notes Items v1.7 -->
-    <string name="rel_v1_7_item1">Живое уведомление о повторе — обратный отсчет в реальном времени, точное время откладывания и длительность с быстрым отклонением</string>
-    <string name="rel_v1_7_item2">Улучшенный экран будильника — полноэкранное отображение текущего времени и времени откладывания</string>
+    <string name="rel_v1_7_item1">Ð–Ð¸Ð²Ð¾Ðµ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ðµ Ð¾ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ðµ â€” Ð¾Ð±Ñ€Ð°Ñ‚Ð½Ñ‹Ð¹ Ð¾Ñ‚ÑÑ‡ÐµÑ‚ Ð² Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸, Ñ‚Ð¾Ñ‡Ð½Ð¾Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð¾Ñ‚ÐºÐ»Ð°Ð´Ñ‹Ð²Ð°Ð½Ð¸Ñ Ð¸ Ð´Ð»Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ Ñ Ð±Ñ‹ÑÑ‚Ñ€Ñ‹Ð¼ Ð¾Ñ‚ÐºÐ»Ð¾Ð½ÐµÐ½Ð¸ÐµÐ¼</string>
+    <string name="rel_v1_7_item2">Ð£Ð»ÑƒÑ‡ÑˆÐµÐ½Ð½Ñ‹Ð¹ ÑÐºÑ€Ð°Ð½ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° â€” Ð¿Ð¾Ð»Ð½Ð¾ÑÐºÑ€Ð°Ð½Ð½Ð¾Ðµ Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ Ñ‚ÐµÐºÑƒÑ‰ÐµÐ³Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð¸ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð¾Ñ‚ÐºÐ»Ð°Ð´Ñ‹Ð²Ð°Ð½Ð¸Ñ</string>
 
     <!-- Release Notes Items v1.6.5 -->
-    <string name="rel_v1_6_5_item1">Исправление однократного будильника — однократные будильники теперь автоматически отключаются после звонка и выключения, предотвращая нежелательные ежедневные повторы</string>
+    <string name="rel_v1_6_5_item1">Ð˜ÑÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð¾Ð´Ð½Ð¾ÐºÑ€Ð°Ñ‚Ð½Ð¾Ð³Ð¾ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° â€” Ð¾Ð´Ð½Ð¾ÐºÑ€Ð°Ñ‚Ð½Ñ‹Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸ Ñ‚ÐµÐ¿ÐµÑ€ÑŒ Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ Ð¾Ñ‚ÐºÐ»ÑŽÑ‡Ð°ÑŽÑ‚ÑÑ Ð¿Ð¾ÑÐ»Ðµ Ð·Ð²Ð¾Ð½ÐºÐ° Ð¸ Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ, Ð¿Ñ€ÐµÐ´Ð¾Ñ‚Ð²Ñ€Ð°Ñ‰Ð°Ñ Ð½ÐµÐ¶ÐµÐ»Ð°Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ðµ ÐµÐ¶ÐµÐ´Ð½ÐµÐ²Ð½Ñ‹Ðµ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ñ‹</string>
 
     <!-- Release Notes Items v1.6.4 -->
-    <string name="rel_v1_6_4_item1">Полная офлайн-локализация — полный перевод всех экранов, вкладок, диалогов, таймеров, секундомера, настроек, примечаний к выпуску и экрана звонка на 11 языков</string>
-    <string name="rel_v1_6_4_item2">Приоритетный выбор языка при запуске — диалог выбора языка отображается сразу перед запросом системных разрешений</string>
-    <string name="rel_v1_6_4_item3">Универсальные стандартные цифры — числа строго сохраняются в формате 1, 2, 3 во всех языках для удобства чтения</string>
+    <string name="rel_v1_6_4_item1">ÐŸÐ¾Ð»Ð½Ð°Ñ Ð¾Ñ„Ð»Ð°Ð¹Ð½-Ð»Ð¾ÐºÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ â€” Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ð¿ÐµÑ€ÐµÐ²Ð¾Ð´ Ð²ÑÐµÑ… ÑÐºÑ€Ð°Ð½Ð¾Ð², Ð²ÐºÐ»Ð°Ð´Ð¾Ðº, Ð´Ð¸Ð°Ð»Ð¾Ð³Ð¾Ð², Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð¾Ð², ÑÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€Ð°, Ð½Ð°ÑÑ‚Ñ€Ð¾ÐµÐº, Ð¿Ñ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ð¹ Ðº Ð²Ñ‹Ð¿ÑƒÑÐºÑƒ Ð¸ ÑÐºÑ€Ð°Ð½Ð° Ð·Ð²Ð¾Ð½ÐºÐ° Ð½Ð° 11 ÑÐ·Ñ‹ÐºÐ¾Ð²</string>
+    <string name="rel_v1_6_4_item2">ÐŸÑ€Ð¸Ð¾Ñ€Ð¸Ñ‚ÐµÑ‚Ð½Ñ‹Ð¹ Ð²Ñ‹Ð±Ð¾Ñ€ ÑÐ·Ñ‹ÐºÐ° Ð¿Ñ€Ð¸ Ð·Ð°Ð¿ÑƒÑÐºÐµ â€” Ð´Ð¸Ð°Ð»Ð¾Ð³ Ð²Ñ‹Ð±Ð¾Ñ€Ð° ÑÐ·Ñ‹ÐºÐ° Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°ÐµÑ‚ÑÑ ÑÑ€Ð°Ð·Ñƒ Ð¿ÐµÑ€ÐµÐ´ Ð·Ð°Ð¿Ñ€Ð¾ÑÐ¾Ð¼ ÑÐ¸ÑÑ‚ÐµÐ¼Ð½Ñ‹Ñ… Ñ€Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¸Ð¹</string>
+    <string name="rel_v1_6_4_item3">Ð£Ð½Ð¸Ð²ÐµÑ€ÑÐ°Ð»ÑŒÐ½Ñ‹Ðµ ÑÑ‚Ð°Ð½Ð´Ð°Ñ€Ñ‚Ð½Ñ‹Ðµ Ñ†Ð¸Ñ„Ñ€Ñ‹ â€” Ñ‡Ð¸ÑÐ»Ð° ÑÑ‚Ñ€Ð¾Ð³Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÑŽÑ‚ÑÑ Ð² Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚Ðµ 1, 2, 3 Ð²Ð¾ Ð²ÑÐµÑ… ÑÐ·Ñ‹ÐºÐ°Ñ… Ð´Ð»Ñ ÑƒÐ´Ð¾Ð±ÑÑ‚Ð²Ð° Ñ‡Ñ‚ÐµÐ½Ð¸Ñ</string>
 
     <!-- Release Notes Items v1.6.3 -->
-    <string name="rel_v1_6_3_item1">Основа многоязычной поддержки — селектор языка в приложении и 11 офлайн-языковых пакетов</string>
-    <string name="rel_v1_6_3_item2">Диалог первоначальной настройки — выбор предпочтительного языка и темы сразу после установки</string>
-    <string name="rel_v1_6_3_item3">Настройки языка в приложении — удобное переключение языка в любое время в «Настройках»</string>
+    <string name="rel_v1_6_3_item1">ÐžÑÐ½Ð¾Ð²Ð° Ð¼Ð½Ð¾Ð³Ð¾ÑÐ·Ñ‹Ñ‡Ð½Ð¾Ð¹ Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ¸ â€” ÑÐµÐ»ÐµÐºÑ‚Ð¾Ñ€ ÑÐ·Ñ‹ÐºÐ° Ð² Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¸ Ð¸ 11 Ð¾Ñ„Ð»Ð°Ð¹Ð½-ÑÐ·Ñ‹ÐºÐ¾Ð²Ñ‹Ñ… Ð¿Ð°ÐºÐµÑ‚Ð¾Ð²</string>
+    <string name="rel_v1_6_3_item2">Ð”Ð¸Ð°Ð»Ð¾Ð³ Ð¿ÐµÑ€Ð²Ð¾Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½Ð¾Ð¹ Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ â€” Ð²Ñ‹Ð±Ð¾Ñ€ Ð¿Ñ€ÐµÐ´Ð¿Ð¾Ñ‡Ñ‚Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ð³Ð¾ ÑÐ·Ñ‹ÐºÐ° Ð¸ Ñ‚ÐµÐ¼Ñ‹ ÑÑ€Ð°Ð·Ñƒ Ð¿Ð¾ÑÐ»Ðµ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸</string>
+    <string name="rel_v1_6_3_item3">ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ ÑÐ·Ñ‹ÐºÐ° Ð² Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¸ â€” ÑƒÐ´Ð¾Ð±Ð½Ð¾Ðµ Ð¿ÐµÑ€ÐµÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ ÑÐ·Ñ‹ÐºÐ° Ð² Ð»ÑŽÐ±Ð¾Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð² Â«ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ°Ñ…Â»</string>
 
     <!-- Release Notes Items v1.6.2 -->
-    <string name="rel_v1_6_2_item1">Совместимость с Android 9 — устранены внезапные сбои на Android 9 и более старых версиях</string>
-    <string name="rel_v1_6_2_item2">Защита фоновых служб таймера и секундомера — уведомления переднего плана для непрерывной работы</string>
-    <string name="rel_v1_6_2_item3">Мгновенная остановка звука таймера — нажатие «Очистить» или «Сброс» сразу отключает сигнал</string>
-    <string name="rel_v1_6_2_item4">Умная навигация по уведомлениям — заголовок уведомления показывает статус и открывает нужную вкладку</string>
-    <string name="rel_v1_6_2_item5">Чистый жизненный цикл будильника — мгновенное выключение и возврат на экран блокировки</string>
+    <string name="rel_v1_6_2_item1">Ð¡Ð¾Ð²Ð¼ÐµÑÑ‚Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ñ Android 9 â€” ÑƒÑÑ‚Ñ€Ð°Ð½ÐµÐ½Ñ‹ Ð²Ð½ÐµÐ·Ð°Ð¿Ð½Ñ‹Ðµ ÑÐ±Ð¾Ð¸ Ð½Ð° Android 9 Ð¸ Ð±Ð¾Ð»ÐµÐµ ÑÑ‚Ð°Ñ€Ñ‹Ñ… Ð²ÐµÑ€ÑÐ¸ÑÑ…</string>
+    <string name="rel_v1_6_2_item2">Ð—Ð°Ñ‰Ð¸Ñ‚Ð° Ñ„Ð¾Ð½Ð¾Ð²Ñ‹Ñ… ÑÐ»ÑƒÐ¶Ð± Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð° Ð¸ ÑÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€Ð° â€” ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ Ð¿ÐµÑ€ÐµÐ´Ð½ÐµÐ³Ð¾ Ð¿Ð»Ð°Ð½Ð° Ð´Ð»Ñ Ð½ÐµÐ¿Ñ€ÐµÑ€Ñ‹Ð²Ð½Ð¾Ð¹ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹</string>
+    <string name="rel_v1_6_2_item3">ÐœÐ³Ð½Ð¾Ð²ÐµÐ½Ð½Ð°Ñ Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð·Ð²ÑƒÐºÐ° Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð° â€” Ð½Ð°Ð¶Ð°Ñ‚Ð¸Ðµ Â«ÐžÑ‡Ð¸ÑÑ‚Ð¸Ñ‚ÑŒÂ» Ð¸Ð»Ð¸ Â«Ð¡Ð±Ñ€Ð¾ÑÂ» ÑÑ€Ð°Ð·Ñƒ Ð¾Ñ‚ÐºÐ»ÑŽÑ‡Ð°ÐµÑ‚ ÑÐ¸Ð³Ð½Ð°Ð»</string>
+    <string name="rel_v1_6_2_item4">Ð£Ð¼Ð½Ð°Ñ Ð½Ð°Ð²Ð¸Ð³Ð°Ñ†Ð¸Ñ Ð¿Ð¾ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸ÑÐ¼ â€” Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÑ‚ ÑÑ‚Ð°Ñ‚ÑƒÑ Ð¸ Ð¾Ñ‚ÐºÑ€Ñ‹Ð²Ð°ÐµÑ‚ Ð½ÑƒÐ¶Ð½ÑƒÑŽ Ð²ÐºÐ»Ð°Ð´ÐºÑƒ</string>
+    <string name="rel_v1_6_2_item5">Ð§Ð¸ÑÑ‚Ñ‹Ð¹ Ð¶Ð¸Ð·Ð½ÐµÐ½Ð½Ñ‹Ð¹ Ñ†Ð¸ÐºÐ» Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° â€” Ð¼Ð³Ð½Ð¾Ð²ÐµÐ½Ð½Ð¾Ðµ Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ Ð¸ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‚ Ð½Ð° ÑÐºÑ€Ð°Ð½ Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸</string>
 
     <!-- Release Notes Items v1.6.1 -->
-    <string name="rel_v1_6_1_item1">Соответствие стандартам F-Droid — открытый исходный код, лицензия Apache-2.0, без сетевых проверок</string>
-    <string name="rel_v1_6_1_item2">Упрощенное управление разрешениями — понятный интерфейс запроса системных разрешений</string>
+    <string name="rel_v1_6_1_item1">Ð¡Ð¾Ð¾Ñ‚Ð²ÐµÑ‚ÑÑ‚Ð²Ð¸Ðµ ÑÑ‚Ð°Ð½Ð´Ð°Ñ€Ñ‚Ð°Ð¼ F-Droid â€” Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚Ñ‹Ð¹ Ð¸ÑÑ…Ð¾Ð´Ð½Ñ‹Ð¹ ÐºÐ¾Ð´, Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸Ñ Apache-2.0, Ð±ÐµÐ· ÑÐµÑ‚ÐµÐ²Ñ‹Ñ… Ð¿Ñ€Ð¾Ð²ÐµÑ€Ð¾Ðº</string>
+    <string name="rel_v1_6_1_item2">Ð£Ð¿Ñ€Ð¾Ñ‰ÐµÐ½Ð½Ð¾Ðµ ÑƒÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ñ€Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¸ÑÐ¼Ð¸ â€” Ð¿Ð¾Ð½ÑÑ‚Ð½Ñ‹Ð¹ Ð¸Ð½Ñ‚ÐµÑ€Ñ„ÐµÐ¹Ñ Ð·Ð°Ð¿Ñ€Ð¾ÑÐ° ÑÐ¸ÑÑ‚ÐµÐ¼Ð½Ñ‹Ñ… Ñ€Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¸Ð¹</string>
 
     <!-- Release Notes Items v1.6 -->
-    <string name="rel_v1_6_item1">Закрепленное фоновое уведомление — уведомление нельзя смахнуть во время работы, добавлена кнопка «Остановить всё»</string>
-    <string name="rel_v1_6_item2">Контрастность времени в светлой теме — глубокие, контрастные цвета для отличной читаемости</string>
-    <string name="rel_v1_6_item3">Оптимизированный фон светлой темы — сбалансированный серо-голубой оттенок для настройки яркости</string>
+    <string name="rel_v1_6_item1">Ð—Ð°ÐºÑ€ÐµÐ¿Ð»ÐµÐ½Ð½Ð¾Ðµ Ñ„Ð¾Ð½Ð¾Ð²Ð¾Ðµ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ðµ â€” ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ðµ Ð½ÐµÐ»ÑŒÐ·Ñ ÑÐ¼Ð°Ñ…Ð½ÑƒÑ‚ÑŒ Ð²Ð¾ Ð²Ñ€ÐµÐ¼Ñ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹, Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð° ÐºÐ½Ð¾Ð¿ÐºÐ° Â«ÐžÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð²ÑÑ‘Â»</string>
+    <string name="rel_v1_6_item2">ÐšÐ¾Ð½Ñ‚Ñ€Ð°ÑÑ‚Ð½Ð¾ÑÑ‚ÑŒ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð² ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ Ñ‚ÐµÐ¼Ðµ â€” Ð³Ð»ÑƒÐ±Ð¾ÐºÐ¸Ðµ, ÐºÐ¾Ð½Ñ‚Ñ€Ð°ÑÑ‚Ð½Ñ‹Ðµ Ñ†Ð²ÐµÑ‚Ð° Ð´Ð»Ñ Ð¾Ñ‚Ð»Ð¸Ñ‡Ð½Ð¾Ð¹ Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼Ð¾ÑÑ‚Ð¸</string>
+    <string name="rel_v1_6_item3">ÐžÐ¿Ñ‚Ð¸Ð¼Ð¸Ð·Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ð¹ Ñ„Ð¾Ð½ ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ Ñ‚ÐµÐ¼Ñ‹ â€” ÑÐ±Ð°Ð»Ð°Ð½ÑÐ¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ð¹ ÑÐµÑ€Ð¾-Ð³Ð¾Ð»ÑƒÐ±Ð¾Ð¹ Ð¾Ñ‚Ñ‚ÐµÐ½Ð¾Ðº Ð´Ð»Ñ Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ ÑÑ€ÐºÐ¾ÑÑ‚Ð¸</string>
 
     <!-- Release Notes Items v1.5 -->
-    <string name="rel_v1_5_item1">Сохранение своего трека — последний выбранный файл автоматически применяется к новым будильникам</string>
-    <string name="rel_v1_5_item2">Несколько таймеров — одновременный запуск до 5 независимых таймеров</string>
-    <string name="rel_v1_5_item3">Режим Pure Dark — настоящий черный AMOLED для экономии батареи на OLED-экранах</string>
-    <string name="rel_v1_5_item4">Регулятор яркости светлой темы — настройка фона от серого до чисто белого</string>
-    <string name="rel_v1_5_item5">Фоновый таймер и секундомер — продолжают работать в фоне через Foreground Service</string>
-    <string name="rel_v1_5_item6">Звонок в беззвучном режиме и «Не беспокоить» — будильник обходит системную громкость звонка</string>
+    <string name="rel_v1_5_item1">Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ ÑÐ²Ð¾ÐµÐ³Ð¾ Ñ‚Ñ€ÐµÐºÐ° â€” Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ð¹ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ñ‹Ð¹ Ñ„Ð°Ð¹Ð» Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ Ð¿Ñ€Ð¸Ð¼ÐµÐ½ÑÐµÑ‚ÑÑ Ðº Ð½Ð¾Ð²Ñ‹Ð¼ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ°Ð¼</string>
+    <string name="rel_v1_5_item2">ÐÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð¾Ð² â€” Ð¾Ð´Ð½Ð¾Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ð¹ Ð·Ð°Ð¿ÑƒÑÐº Ð´Ð¾ 5 Ð½ÐµÐ·Ð°Ð²Ð¸ÑÐ¸Ð¼Ñ‹Ñ… Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð¾Ð²</string>
+    <string name="rel_v1_5_item3">Ð ÐµÐ¶Ð¸Ð¼ Pure Dark â€” Ð½Ð°ÑÑ‚Ð¾ÑÑ‰Ð¸Ð¹ Ñ‡ÐµÑ€Ð½Ñ‹Ð¹ AMOLED Ð´Ð»Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸Ð¸ Ð±Ð°Ñ‚Ð°Ñ€ÐµÐ¸ Ð½Ð° OLED-ÑÐºÑ€Ð°Ð½Ð°Ñ…</string>
+    <string name="rel_v1_5_item4">Ð ÐµÐ³ÑƒÐ»ÑÑ‚Ð¾Ñ€ ÑÑ€ÐºÐ¾ÑÑ‚Ð¸ ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ Ñ‚ÐµÐ¼Ñ‹ â€” Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° Ñ„Ð¾Ð½Ð° Ð¾Ñ‚ ÑÐµÑ€Ð¾Ð³Ð¾ Ð´Ð¾ Ñ‡Ð¸ÑÑ‚Ð¾ Ð±ÐµÐ»Ð¾Ð³Ð¾</string>
+    <string name="rel_v1_5_item5">Ð¤Ð¾Ð½Ð¾Ð²Ñ‹Ð¹ Ñ‚Ð°Ð¹Ð¼ÐµÑ€ Ð¸ ÑÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€ â€” Ð¿Ñ€Ð¾Ð´Ð¾Ð»Ð¶Ð°ÑŽÑ‚ Ñ€Ð°Ð±Ð¾Ñ‚Ð°Ñ‚ÑŒ Ð² Ñ„Ð¾Ð½Ðµ Ñ‡ÐµÑ€ÐµÐ· Foreground Service</string>
+    <string name="rel_v1_5_item6">Ð—Ð²Ð¾Ð½Ð¾Ðº Ð² Ð±ÐµÐ·Ð·Ð²ÑƒÑ‡Ð½Ð¾Ð¼ Ñ€ÐµÐ¶Ð¸Ð¼Ðµ Ð¸ Â«ÐÐµ Ð±ÐµÑÐ¿Ð¾ÐºÐ¾Ð¸Ñ‚ÑŒÂ» â€” Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð¾Ð±Ñ…Ð¾Ð´Ð¸Ñ‚ ÑÐ¸ÑÑ‚ÐµÐ¼Ð½ÑƒÑŽ Ð³Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚ÑŒ Ð·Ð²Ð¾Ð½ÐºÐ°</string>
 
     <!-- Release Notes Items v1.4 -->
-    <string name="rel_v1_4_item1">Официальное переименование пакета — пакет обновлен до com.beemasfincon.cyclicalarms</string>
-    <string name="rel_v1_4_item2">Повышение надежности — улучшено планирование будильников и управление жизненным циклом службы</string>
+    <string name="rel_v1_4_item1">ÐžÑ„Ð¸Ñ†Ð¸Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð¿ÐµÑ€ÐµÐ¸Ð¼ÐµÐ½Ð¾Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð°ÐºÐµÑ‚Ð° â€” Ð¿Ð°ÐºÐµÑ‚ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½ Ð´Ð¾ com.beemasfincon.cyclicalarms</string>
+    <string name="rel_v1_4_item2">ÐŸÐ¾Ð²Ñ‹ÑˆÐµÐ½Ð¸Ðµ Ð½Ð°Ð´ÐµÐ¶Ð½Ð¾ÑÑ‚Ð¸ â€” ÑƒÐ»ÑƒÑ‡ÑˆÐµÐ½Ð¾ Ð¿Ð»Ð°Ð½Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð² Ð¸ ÑƒÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð¶Ð¸Ð·Ð½ÐµÐ½Ð½Ñ‹Ð¼ Ñ†Ð¸ÐºÐ»Ð¾Ð¼ ÑÐ»ÑƒÐ¶Ð±Ñ‹</string>
 
     <!-- Release Notes Items v1.3 -->
-    <string name="rel_v1_3_item1">Таймер — обратный отсчет с кольцом прогресса, пресетами (1–30 мин) и звуко-вибросигналом</string>
-    <string name="rel_v1_3_item2">Секундомер — отсчет с кругами, выделением лучшего/худшего кругов и звуковыми тонами нажатий</string>
-    <string name="rel_v1_3_item3">Строгая приватность экрана блокировки — показ поверх блокировки только во время звонка</string>
-    <string name="rel_v1_3_item4">Навигация по 4 вкладкам — Будильники, Таймер, Секундомер и Настройки со страницей «О приложении»</string>
-    <string name="rel_v1_3_item5">Циклические будильники по умолчанию — новые будильники открывают вкладку «Циклические дни»</string>
-    <string name="rel_v1_3_item6">Идеальная форма значка — иконка приложения больше не обрезается лаунчером</string>
+    <string name="rel_v1_3_item1">Ð¢Ð°Ð¹Ð¼ÐµÑ€ â€” Ð¾Ð±Ñ€Ð°Ñ‚Ð½Ñ‹Ð¹ Ð¾Ñ‚ÑÑ‡ÐµÑ‚ Ñ ÐºÐ¾Ð»ÑŒÑ†Ð¾Ð¼ Ð¿Ñ€Ð¾Ð³Ñ€ÐµÑÑÐ°, Ð¿Ñ€ÐµÑÐµÑ‚Ð°Ð¼Ð¸ (1â€“30 Ð¼Ð¸Ð½) Ð¸ Ð·Ð²ÑƒÐºÐ¾-Ð²Ð¸Ð±Ñ€Ð¾ÑÐ¸Ð³Ð½Ð°Ð»Ð¾Ð¼</string>
+    <string name="rel_v1_3_item2">Ð¡ÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€ â€” Ð¾Ñ‚ÑÑ‡ÐµÑ‚ Ñ ÐºÑ€ÑƒÐ³Ð°Ð¼Ð¸, Ð²Ñ‹Ð´ÐµÐ»ÐµÐ½Ð¸ÐµÐ¼ Ð»ÑƒÑ‡ÑˆÐµÐ³Ð¾/Ñ…ÑƒÐ´ÑˆÐµÐ³Ð¾ ÐºÑ€ÑƒÐ³Ð¾Ð² Ð¸ Ð·Ð²ÑƒÐºÐ¾Ð²Ñ‹Ð¼Ð¸ Ñ‚Ð¾Ð½Ð°Ð¼Ð¸ Ð½Ð°Ð¶Ð°Ñ‚Ð¸Ð¹</string>
+    <string name="rel_v1_3_item3">Ð¡Ñ‚Ñ€Ð¾Ð³Ð°Ñ Ð¿Ñ€Ð¸Ð²Ð°Ñ‚Ð½Ð¾ÑÑ‚ÑŒ ÑÐºÑ€Ð°Ð½Ð° Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸ â€” Ð¿Ð¾ÐºÐ°Ð· Ð¿Ð¾Ð²ÐµÑ€Ñ… Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð²Ð¾ Ð²Ñ€ÐµÐ¼Ñ Ð·Ð²Ð¾Ð½ÐºÐ°</string>
+    <string name="rel_v1_3_item4">ÐÐ°Ð²Ð¸Ð³Ð°Ñ†Ð¸Ñ Ð¿Ð¾ 4 Ð²ÐºÐ»Ð°Ð´ÐºÐ°Ð¼ â€” Ð‘ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸, Ð¢Ð°Ð¹Ð¼ÐµÑ€, Ð¡ÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€ Ð¸ ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ ÑÐ¾ ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†ÐµÐ¹ Â«Ðž Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¸Â»</string>
+    <string name="rel_v1_3_item5">Ð¦Ð¸ÐºÐ»Ð¸Ñ‡ÐµÑÐºÐ¸Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸ Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ â€” Ð½Ð¾Ð²Ñ‹Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸ Ð¾Ñ‚ÐºÑ€Ñ‹Ð²Ð°ÑŽÑ‚ Ð²ÐºÐ»Ð°Ð´ÐºÑƒ Â«Ð¦Ð¸ÐºÐ»Ð¸Ñ‡ÐµÑÐºÐ¸Ðµ Ð´Ð½Ð¸Â»</string>
+    <string name="rel_v1_3_item6">Ð˜Ð´ÐµÐ°Ð»ÑŒÐ½Ð°Ñ Ñ„Ð¾Ñ€Ð¼Ð° Ð·Ð½Ð°Ñ‡ÐºÐ° â€” Ð¸ÐºÐ¾Ð½ÐºÐ° Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ Ð±Ð¾Ð»ÑŒÑˆÐµ Ð½Ðµ Ð¾Ð±Ñ€ÐµÐ·Ð°ÐµÑ‚ÑÑ Ð»Ð°ÑƒÐ½Ñ‡ÐµÑ€Ð¾Ð¼</string>
 
     <!-- Release Notes Items v1.2 -->
-    <string name="rel_v1_2_item1">Спиральная иконка приложения — аккуратный будильник в стиле карандашного наброска</string>
-    <string name="rel_v1_2_item2">Индивидуальный повтор — настройка длительности повтора для каждого будильника отдельно</string>
-    <string name="rel_v1_2_item3">Нативный звонок на экране блокировки — звонит поверх блокировки без запроса PIN-кода</string>
-    <string name="rel_v1_2_item4">Удобная навигация — чистый интерфейс с 4 вкладками</string>
-    <string name="rel_v1_2_item5">Переключатель 12/24 ч — выбор желаемого формата времени с обозначением AM/PM</string>
-    <string name="rel_v1_2_item6">Отображение года в дате — главный экран показывает полный год (напр. Сб, 5 сен 2026)</string>
-    <string name="rel_v1_2_item7">Выбор темы при первом запуске — идеальная видимость значков панели состояния</string>
-    <string name="rel_v1_2_item8">Встроенный менеджер разрешений — просмотр и настройка уведомлений, точных будильников и оверлеев</string>
-    <string name="rel_v1_2_item9">Карточка поддержки и сообщества — прямой канал для отзывов и отчетов об ошибках</string>
+    <string name="rel_v1_2_item1">Ð¡Ð¿Ð¸Ñ€Ð°Ð»ÑŒÐ½Ð°Ñ Ð¸ÐºÐ¾Ð½ÐºÐ° Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ â€” Ð°ÐºÐºÑƒÑ€Ð°Ñ‚Ð½Ñ‹Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð² ÑÑ‚Ð¸Ð»Ðµ ÐºÐ°Ñ€Ð°Ð½Ð´Ð°ÑˆÐ½Ð¾Ð³Ð¾ Ð½Ð°Ð±Ñ€Ð¾ÑÐºÐ°</string>
+    <string name="rel_v1_2_item2">Ð˜Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¹ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ â€” Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° Ð´Ð»Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚Ð¸ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð° Ð´Ð»Ñ ÐºÐ°Ð¶Ð´Ð¾Ð³Ð¾ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾</string>
+    <string name="rel_v1_2_item3">ÐÐ°Ñ‚Ð¸Ð²Ð½Ñ‹Ð¹ Ð·Ð²Ð¾Ð½Ð¾Ðº Ð½Ð° ÑÐºÑ€Ð°Ð½Ðµ Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸ â€” Ð·Ð²Ð¾Ð½Ð¸Ñ‚ Ð¿Ð¾Ð²ÐµÑ€Ñ… Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸ Ð±ÐµÐ· Ð·Ð°Ð¿Ñ€Ð¾ÑÐ° PIN-ÐºÐ¾Ð´Ð°</string>
+    <string name="rel_v1_2_item4">Ð£Ð´Ð¾Ð±Ð½Ð°Ñ Ð½Ð°Ð²Ð¸Ð³Ð°Ñ†Ð¸Ñ â€” Ñ‡Ð¸ÑÑ‚Ñ‹Ð¹ Ð¸Ð½Ñ‚ÐµÑ€Ñ„ÐµÐ¹Ñ Ñ 4 Ð²ÐºÐ»Ð°Ð´ÐºÐ°Ð¼Ð¸</string>
+    <string name="rel_v1_2_item5">ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°Ñ‚ÐµÐ»ÑŒ 12/24 Ñ‡ â€” Ð²Ñ‹Ð±Ð¾Ñ€ Ð¶ÐµÐ»Ð°ÐµÐ¼Ð¾Ð³Ð¾ Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚Ð° Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ñ Ð¾Ð±Ð¾Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸ÐµÐ¼ AM/PM</string>
+    <string name="rel_v1_2_item6">ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ Ð³Ð¾Ð´Ð° Ð² Ð´Ð°Ñ‚Ðµ â€” Ð³Ð»Ð°Ð²Ð½Ñ‹Ð¹ ÑÐºÑ€Ð°Ð½ Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÑ‚ Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ð³Ð¾Ð´ (Ð½Ð°Ð¿Ñ€. Ð¡Ð±, 5 ÑÐµÐ½ 2026)</string>
+    <string name="rel_v1_2_item7">Ð’Ñ‹Ð±Ð¾Ñ€ Ñ‚ÐµÐ¼Ñ‹ Ð¿Ñ€Ð¸ Ð¿ÐµÑ€Ð²Ð¾Ð¼ Ð·Ð°Ð¿ÑƒÑÐºÐµ â€” Ð¸Ð´ÐµÐ°Ð»ÑŒÐ½Ð°Ñ Ð²Ð¸Ð´Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð·Ð½Ð°Ñ‡ÐºÐ¾Ð² Ð¿Ð°Ð½ÐµÐ»Ð¸ ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ñ</string>
+    <string name="rel_v1_2_item8">Ð’ÑÑ‚Ñ€Ð¾ÐµÐ½Ð½Ñ‹Ð¹ Ð¼ÐµÐ½ÐµÐ´Ð¶ÐµÑ€ Ñ€Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¸Ð¹ â€” Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€ Ð¸ Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ð¹, Ñ‚Ð¾Ñ‡Ð½Ñ‹Ñ… Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð² Ð¸ Ð¾Ð²ÐµÑ€Ð»ÐµÐµÐ²</string>
+    <string name="rel_v1_2_item9">ÐšÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ° Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ¸ Ð¸ ÑÐ¾Ð¾Ð±Ñ‰ÐµÑÑ‚Ð²Ð° â€” Ð¿Ñ€ÑÐ¼Ð¾Ð¹ ÐºÐ°Ð½Ð°Ð» Ð´Ð»Ñ Ð¾Ñ‚Ð·Ñ‹Ð²Ð¾Ð² Ð¸ Ð¾Ñ‚Ñ‡ÐµÑ‚Ð¾Ð² Ð¾Ð± Ð¾ÑˆÐ¸Ð±ÐºÐ°Ñ…</string>
 
     <!-- Release Notes Items v1.1 -->
-    <string name="rel_v1_1_item1">Выбор темы Темная / Светлая / Системная в «Настройках»</string>
-    <string name="rel_v1_1_item2">Редактор будильника теперь по умолчанию берет текущее время</string>
-    <string name="rel_v1_1_item3">Селектор минут всегда виден</string>
-    <string name="rel_v1_1_item4">Новый высокий звук будильника — звонкий двухтональный сигнал</string>
-    <string name="rel_v1_1_item5">Громкость по умолчанию на максимум для новых будильников</string>
-    <string name="rel_v1_1_item6">Фирменная подпись Beema\'s FINCON на главном экране</string>
+    <string name="rel_v1_1_item1">Ð’Ñ‹Ð±Ð¾Ñ€ Ñ‚ÐµÐ¼Ñ‹ Ð¢ÐµÐ¼Ð½Ð°Ñ / Ð¡Ð²ÐµÑ‚Ð»Ð°Ñ / Ð¡Ð¸ÑÑ‚ÐµÐ¼Ð½Ð°Ñ Ð² Â«ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ°Ñ…Â»</string>
+    <string name="rel_v1_1_item2">Ð ÐµÐ´Ð°ÐºÑ‚Ð¾Ñ€ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° Ñ‚ÐµÐ¿ÐµÑ€ÑŒ Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ Ð±ÐµÑ€ÐµÑ‚ Ñ‚ÐµÐºÑƒÑ‰ÐµÐµ Ð²Ñ€ÐµÐ¼Ñ</string>
+    <string name="rel_v1_1_item3">Ð¡ÐµÐ»ÐµÐºÑ‚Ð¾Ñ€ Ð¼Ð¸Ð½ÑƒÑ‚ Ð²ÑÐµÐ³Ð´Ð° Ð²Ð¸Ð´ÐµÐ½</string>
+    <string name="rel_v1_1_item4">ÐÐ¾Ð²Ñ‹Ð¹ Ð²Ñ‹ÑÐ¾ÐºÐ¸Ð¹ Ð·Ð²ÑƒÐº Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ° â€” Ð·Ð²Ð¾Ð½ÐºÐ¸Ð¹ Ð´Ð²ÑƒÑ…Ñ‚Ð¾Ð½Ð°Ð»ÑŒÐ½Ñ‹Ð¹ ÑÐ¸Ð³Ð½Ð°Ð»</string>
+    <string name="rel_v1_1_item5">Ð“Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚ÑŒ Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ Ð½Ð° Ð¼Ð°ÐºÑÐ¸Ð¼ÑƒÐ¼ Ð´Ð»Ñ Ð½Ð¾Ð²Ñ‹Ñ… Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð²</string>
+    <string name="rel_v1_1_item6">Ð¤Ð¸Ñ€Ð¼ÐµÐ½Ð½Ð°Ñ Ð¿Ð¾Ð´Ð¿Ð¸ÑÑŒ Beema\'s FINCON Ð½Ð° Ð³Ð»Ð°Ð²Ð½Ð¾Ð¼ ÑÐºÑ€Ð°Ð½Ðµ</string>
 
     <!-- Release Notes Items v1.0 -->
-    <string name="rel_v1_0_item1">Циклические будильники — повтор каждые N дней от начальной даты</string>
-    <string name="rel_v1_0_item2">Еженедельные будильники — выбор любой комбинации дней недели</string>
-    <string name="rel_v1_0_item3">7 встроенных полифонических звуков + поддержка пользовательских аудиофайлов</string>
-    <string name="rel_v1_0_item4">Настраиваемый повтор и переключатель вибрации</string>
-    <string name="rel_v1_0_item5">Журнал истории срабатываний будильников с возможностью очистки</string>
+    <string name="rel_v1_0_item1">Ð¦Ð¸ÐºÐ»Ð¸Ñ‡ÐµÑÐºÐ¸Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸ â€” Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ ÐºÐ°Ð¶Ð´Ñ‹Ðµ N Ð´Ð½ÐµÐ¹ Ð¾Ñ‚ Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½Ð¾Ð¹ Ð´Ð°Ñ‚Ñ‹</string>
+    <string name="rel_v1_0_item2">Ð•Ð¶ÐµÐ½ÐµÐ´ÐµÐ»ÑŒÐ½Ñ‹Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸ â€” Ð²Ñ‹Ð±Ð¾Ñ€ Ð»ÑŽÐ±Ð¾Ð¹ ÐºÐ¾Ð¼Ð±Ð¸Ð½Ð°Ñ†Ð¸Ð¸ Ð´Ð½ÐµÐ¹ Ð½ÐµÐ´ÐµÐ»Ð¸</string>
+    <string name="rel_v1_0_item3">7 Ð²ÑÑ‚Ñ€Ð¾ÐµÐ½Ð½Ñ‹Ñ… Ð¿Ð¾Ð»Ð¸Ñ„Ð¾Ð½Ð¸Ñ‡ÐµÑÐºÐ¸Ñ… Ð·Ð²ÑƒÐºÐ¾Ð² + Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ° Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÑÐºÐ¸Ñ… Ð°ÑƒÐ´Ð¸Ð¾Ñ„Ð°Ð¹Ð»Ð¾Ð²</string>
+    <string name="rel_v1_0_item4">ÐÐ°ÑÑ‚Ñ€Ð°Ð¸Ð²Ð°ÐµÐ¼Ñ‹Ð¹ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ Ð¸ Ð¿ÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°Ñ‚ÐµÐ»ÑŒ Ð²Ð¸Ð±Ñ€Ð°Ñ†Ð¸Ð¸</string>
+    <string name="rel_v1_0_item5">Ð–ÑƒÑ€Ð½Ð°Ð» Ð¸ÑÑ‚Ð¾Ñ€Ð¸Ð¸ ÑÑ€Ð°Ð±Ð°Ñ‚Ñ‹Ð²Ð°Ð½Ð¸Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð² Ñ Ð²Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾ÑÑ‚ÑŒÑŽ Ð¾Ñ‡Ð¸ÑÑ‚ÐºÐ¸</string>
 
     <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
-    <string name="rename_timer_title">Переименовать таймер</string>
-    <string name="widget_name">Виджет Cyclic Alarms</string>
-    <string name="widget_description">Показывает ближайший будильник и быстрый доступ к таймеру и секундомеру</string>
-    <string name="widget_next_alarm_label">Следующий будильник</string>
-    <string name="widget_tap_to_manage">Нажмите для настройки</string>
-    <string name="widget_refresh">Обновить</string>
-    <string name="tile_next_alarm">Следующий будильник</string>
-    <string name="tile_no_alarm">Нет будильников</string>
-    <string name="tile_tap_to_open">Нажмите, чтобы открыть</string>
-    <string name="tile_running">Запущен</string>
-    <string name="tile_paused">Пауза</string>
-    <string name="rel_v1_8_4_title">Примечания к выпуску v1.8.4</string>
-    <string name="rel_v1_8_4_item1">Виджет главного экрана — отображает ближайший будильник и быстрые кнопки таймера и секундомера</string>
-    <string name="rel_v1_8_4_item2">Плитки быстрых настроек — плитки в шторке уведомлений для будильника, таймера и секундомера</string>
-    <string name="rel_v1_8_4_item3">Переименование таймеров — нажмите на название любого таймера, чтобы задать собственное имя</string>
-    <string name="rel_v1_8_4_item4">Исправление звука и уведомлений — убран системный звук уведомлений при звонке таймера и зависшие уведомления после сброса</string>
-    <string name="setting_timer_auto_open_title">Автооткрытие при завершении таймера</string>
-    <string name="setting_timer_auto_open_subtitle">Автоматически переключаться в приложение по окончании; иначе звонить с кликабельным уведомлением</string>
+    <string name="rename_timer_title">ÐŸÐµÑ€ÐµÐ¸Ð¼ÐµÐ½Ð¾Ð²Ð°Ñ‚ÑŒ Ñ‚Ð°Ð¹Ð¼ÐµÑ€</string>
+    <string name="widget_name">Ð’Ð¸Ð´Ð¶ÐµÑ‚ Cyclic Alarms</string>
+    <string name="widget_description">ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÑ‚ Ð±Ð»Ð¸Ð¶Ð°Ð¹ÑˆÐ¸Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð¸ Ð±Ñ‹ÑÑ‚Ñ€Ñ‹Ð¹ Ð´Ð¾ÑÑ‚ÑƒÐ¿ Ðº Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ñƒ Ð¸ ÑÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€Ñƒ</string>
+    <string name="widget_next_alarm_label">Ð¡Ð»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº</string>
+    <string name="widget_tap_to_manage">ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ Ð´Ð»Ñ Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸</string>
+    <string name="widget_refresh">ÐžÐ±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ</string>
+    <string name="tile_next_alarm">Ð¡Ð»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº</string>
+    <string name="tile_no_alarm">ÐÐµÑ‚ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð²</string>
+    <string name="tile_tap_to_open">ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚ÑŒ</string>
+    <string name="tile_running">Ð—Ð°Ð¿ÑƒÑ‰ÐµÐ½</string>
+    <string name="tile_paused">ÐŸÐ°ÑƒÐ·Ð°</string>
+    <string name="rel_v1_8_4_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²Ñ‹Ð¿ÑƒÑÐºÑƒ v1.8.4</string>
+    <string name="rel_v1_8_4_item1">Ð’Ð¸Ð´Ð¶ÐµÑ‚ Ð³Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑÐºÑ€Ð°Ð½Ð° â€” Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°ÐµÑ‚ Ð±Ð»Ð¸Ð¶Ð°Ð¹ÑˆÐ¸Ð¹ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸Ðº Ð¸ Ð±Ñ‹ÑÑ‚Ñ€Ñ‹Ðµ ÐºÐ½Ð¾Ð¿ÐºÐ¸ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð° Ð¸ ÑÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€Ð°</string>
+    <string name="rel_v1_8_4_item2">ÐŸÐ»Ð¸Ñ‚ÐºÐ¸ Ð±Ñ‹ÑÑ‚Ñ€Ñ‹Ñ… Ð½Ð°ÑÑ‚Ñ€Ð¾ÐµÐº â€” Ð¿Ð»Ð¸Ñ‚ÐºÐ¸ Ð² ÑˆÑ‚Ð¾Ñ€ÐºÐµ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ð¹ Ð´Ð»Ñ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ°, Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð° Ð¸ ÑÐµÐºÑƒÐ½Ð´Ð¾Ð¼ÐµÑ€Ð°</string>
+    <string name="rel_v1_8_4_item3">ÐŸÐµÑ€ÐµÐ¸Ð¼ÐµÐ½Ð¾Ð²Ð°Ð½Ð¸Ðµ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð¾Ð² â€” Ð½Ð°Ð¶Ð¼Ð¸Ñ‚Ðµ Ð½Ð° Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð»ÑŽÐ±Ð¾Ð³Ð¾ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð°, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð·Ð°Ð´Ð°Ñ‚ÑŒ ÑÐ¾Ð±ÑÑ‚Ð²ÐµÐ½Ð½Ð¾Ðµ Ð¸Ð¼Ñ</string>
+    <string name="rel_v1_8_4_item4">Ð˜ÑÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð·Ð²ÑƒÐºÐ° Ð¸ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ð¹ â€” ÑƒÐ±Ñ€Ð°Ð½ ÑÐ¸ÑÑ‚ÐµÐ¼Ð½Ñ‹Ð¹ Ð·Ð²ÑƒÐº ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ð¹ Ð¿Ñ€Ð¸ Ð·Ð²Ð¾Ð½ÐºÐµ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð° Ð¸ Ð·Ð°Ð²Ð¸ÑÑˆÐ¸Ðµ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ Ð¿Ð¾ÑÐ»Ðµ ÑÐ±Ñ€Ð¾ÑÐ°</string>
+    <string name="setting_timer_auto_open_title">ÐÐ²Ñ‚Ð¾Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚Ð¸Ðµ Ð¿Ñ€Ð¸ Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð¸Ð¸ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð°</string>
+    <string name="setting_timer_auto_open_subtitle">ÐÐ²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ Ð¿ÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°Ñ‚ÑŒÑÑ Ð² Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ Ð¿Ð¾ Ð¾ÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸Ð¸; Ð¸Ð½Ð°Ñ‡Ðµ Ð·Ð²Ð¾Ð½Ð¸Ñ‚ÑŒ Ñ ÐºÐ»Ð¸ÐºÐ°Ð±ÐµÐ»ÑŒÐ½Ñ‹Ð¼ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸ÐµÐ¼</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">Примечания к выпуску v2.0</string>
-    <string name="rel_v2_0_item1">Плавающая панель навигации — минималистичный островок только с иконками внизу</string>
-    <string name="rel_v2_0_item2">Мягкое размытие прокрутки — плавное затухание внизу экрана, если ниже есть ещё элементы</string>
-    <string name="rel_v2_0_item3">Упрощённая метка интервала — вместо «ЦИКЛ · КАЖДЫЕ 3 ДН.» теперь «КАЖДЫЕ 3 ДН.»</string>
+    <string name="rel_v2_0_title">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ñ Ðº Ð²Ñ‹Ð¿ÑƒÑÐºÑƒ v2.0</string>
+    <string name="rel_v2_0_item1">ÐŸÐ»Ð°Ð²Ð°ÑŽÑ‰Ð°Ñ Ð¿Ð°Ð½ÐµÐ»ÑŒ Ð½Ð°Ð²Ð¸Ð³Ð°Ñ†Ð¸Ð¸ â€” Ð¼Ð¸Ð½Ð¸Ð¼Ð°Ð»Ð¸ÑÑ‚Ð¸Ñ‡Ð½Ñ‹Ð¹ Ð¾ÑÑ‚Ñ€Ð¾Ð²Ð¾Ðº Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ñ Ð¸ÐºÐ¾Ð½ÐºÐ°Ð¼Ð¸ Ð²Ð½Ð¸Ð·Ñƒ</string>
+    <string name="rel_v2_0_item2">ÐœÑÐ³ÐºÐ¾Ðµ Ñ€Ð°Ð·Ð¼Ñ‹Ñ‚Ð¸Ðµ Ð¿Ñ€Ð¾ÐºÑ€ÑƒÑ‚ÐºÐ¸ â€” Ð¿Ð»Ð°Ð²Ð½Ð¾Ðµ Ð·Ð°Ñ‚ÑƒÑ…Ð°Ð½Ð¸Ðµ Ð²Ð½Ð¸Ð·Ñƒ ÑÐºÑ€Ð°Ð½Ð°, ÐµÑÐ»Ð¸ Ð½Ð¸Ð¶Ðµ ÐµÑÑ‚ÑŒ ÐµÑ‰Ñ‘ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ñ‹</string>
+    <string name="rel_v2_0_item3">Ð£Ð¿Ñ€Ð¾Ñ‰Ñ‘Ð½Ð½Ð°Ñ Ð¼ÐµÑ‚ÐºÐ° Ð¸Ð½Ñ‚ÐµÑ€Ð²Ð°Ð»Ð° â€” Ð²Ð¼ÐµÑÑ‚Ð¾ Â«Ð¦Ð˜ÐšÐ› Â· ÐšÐÐ–Ð”Ð«Ð• 3 Ð”Ð.Â» Ñ‚ÐµÐ¿ÐµÑ€ÑŒ Â«ÐšÐÐ–Ð”Ð«Ð• 3 Ð”Ð.Â»</string>
 
     <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
-    <string name="whats_new_title">Что нового в v2.1</string>
-    <string name="whats_new_subtitle">Основные изменения в этом обновлении</string>
-    <string name="btn_continue">Продолжить</string>
-    <string name="weeks_word">нед.</string>
-    <string name="months_word">мес.</string>
-    <string name="years_word">лет</string>
-    <string name="every_n_weeks_badge">КАЖДЫЕ %d НЕД.</string>
-    <string name="every_n_months_badge">КАЖДЫЕ %d МЕС.</string>
-    <string name="every_n_years_badge">КАЖДЫЕ %d Г.</string>
-    <string name="setting_cat_general">ОСНОВНЫЕ</string>
-    <string name="setting_cat_appearance">ОФОРМЛЕНИЕ</string>
-    <string name="setting_cat_behavior">ТАЙМЕРЫ И УВЕДОМЛЕНИЯ</string>
-    <string name="setting_cat_about">О ПРИЛОЖЕНИИ</string>
+    <string name="whats_new_title">Ð§Ñ‚Ð¾ Ð½Ð¾Ð²Ð¾Ð³Ð¾ Ð² v2.1</string>
+    <string name="whats_new_subtitle">ÐžÑÐ½Ð¾Ð²Ð½Ñ‹Ðµ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ñ Ð² ÑÑ‚Ð¾Ð¼ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ð¸</string>
+    <string name="btn_continue">ÐŸÑ€Ð¾Ð´Ð¾Ð»Ð¶Ð¸Ñ‚ÑŒ</string>
+    <string name="weeks_word">Ð½ÐµÐ´.</string>
+    <string name="months_word">Ð¼ÐµÑ.</string>
+    <string name="years_word">Ð»ÐµÑ‚</string>
+    <string name="every_n_weeks_badge">ÐšÐÐ–Ð”Ð«Ð• %d ÐÐ•Ð”.</string>
+    <string name="every_n_months_badge">ÐšÐÐ–Ð”Ð«Ð• %d ÐœÐ•Ð¡.</string>
+    <string name="every_n_years_badge">ÐšÐÐ–Ð”Ð«Ð• %d Ð“.</string>
+    <string name="setting_cat_general">ÐžÐ¡ÐÐžÐ’ÐÐ«Ð•</string>
+    <string name="setting_cat_appearance">ÐžÐ¤ÐžÐ ÐœÐ›Ð•ÐÐ˜Ð•</string>
+    <string name="setting_cat_behavior">Ð¢ÐÐ™ÐœÐ•Ð Ð« Ð˜ Ð£Ð’Ð•Ð”ÐžÐœÐ›Ð•ÐÐ˜Ð¯</string>
+    <string name="setting_cat_about">Ðž ÐŸÐ Ð˜Ð›ÐžÐ–Ð•ÐÐ˜Ð˜</string>
     <string name="rel_v2_1_title">v2.1</string>
-    <string name="rel_v2_1_item1">Экран «Что нового» — показывается сразу после установки или обновления до запроса разрешений</string>
-    <string name="rel_v2_1_item2">Каждые N недель / месяцев / лет — настройка произвольного интервала для всех типов повтора</string>
-    <string name="rel_v2_1_item3">Группировка настроек — логичные категории и раздел «О приложении» в самом низу</string>
-    <string name="rel_v2_1_item4">Примечание об F-Droid — пояснение о задержке публикаций из-за процесса подписи</string>
-    <string name="setting_desc_general">Язык приложения и офлайн-локализация</string>
-    <string name="setting_desc_appearance">Тема, яркость, формат 12Ч/24Ч и часы на главном экране</string>
-    <string name="setting_desc_behavior">Автооткрытие приложения при завершении таймера</string>
-    <string name="setting_desc_permissions">Уведомления, точные будильники, полный экран и наложение</string>
-    <string name="recurrence_section_title">Повтор</string>
-    <string name="recurrence_repeat">Повторять</string>
-    <string name="unit_days_cap">Дни</string>
-    <string name="unit_weeks_cap">Недели</string>
-    <string name="unit_months_cap">Месяцы</string>
-    <string name="unit_years_cap">Годы</string>
+    <string name="rel_v2_1_item1">Ð­ÐºÑ€Ð°Ð½ Â«Ð§Ñ‚Ð¾ Ð½Ð¾Ð²Ð¾Ð³Ð¾Â» â€” Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÑ‚ÑÑ ÑÑ€Ð°Ð·Ñƒ Ð¿Ð¾ÑÐ»Ðµ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸ Ð¸Ð»Ð¸ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ Ð´Ð¾ Ð·Ð°Ð¿Ñ€Ð¾ÑÐ° Ñ€Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¸Ð¹</string>
+    <string name="rel_v2_1_item2">ÐšÐ°Ð¶Ð´Ñ‹Ðµ N Ð½ÐµÐ´ÐµÐ»ÑŒ / Ð¼ÐµÑÑÑ†ÐµÐ² / Ð»ÐµÑ‚ â€” Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° Ð¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð»ÑŒÐ½Ð¾Ð³Ð¾ Ð¸Ð½Ñ‚ÐµÑ€Ð²Ð°Ð»Ð° Ð´Ð»Ñ Ð²ÑÐµÑ… Ñ‚Ð¸Ð¿Ð¾Ð² Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð°</string>
+    <string name="rel_v2_1_item3">Ð“Ñ€ÑƒÐ¿Ð¿Ð¸Ñ€Ð¾Ð²ÐºÐ° Ð½Ð°ÑÑ‚Ñ€Ð¾ÐµÐº â€” Ð»Ð¾Ð³Ð¸Ñ‡Ð½Ñ‹Ðµ ÐºÐ°Ñ‚ÐµÐ³Ð¾Ñ€Ð¸Ð¸ Ð¸ Ñ€Ð°Ð·Ð´ÐµÐ» Â«Ðž Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¸Â» Ð² ÑÐ°Ð¼Ð¾Ð¼ Ð½Ð¸Ð·Ñƒ</string>
+    <string name="rel_v2_1_item4">ÐŸÑ€Ð¸Ð¼ÐµÑ‡Ð°Ð½Ð¸Ðµ Ð¾Ð± F-Droid â€” Ð¿Ð¾ÑÑÐ½ÐµÐ½Ð¸Ðµ Ð¾ Ð·Ð°Ð´ÐµÑ€Ð¶ÐºÐµ Ð¿ÑƒÐ±Ð»Ð¸ÐºÐ°Ñ†Ð¸Ð¹ Ð¸Ð·-Ð·Ð° Ð¿Ñ€Ð¾Ñ†ÐµÑÑÐ° Ð¿Ð¾Ð´Ð¿Ð¸ÑÐ¸</string>
+    <string name="setting_desc_general">Ð¯Ð·Ñ‹Ðº Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ Ð¸ Ð¾Ñ„Ð»Ð°Ð¹Ð½-Ð»Ð¾ÐºÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ</string>
+    <string name="setting_desc_appearance">Ð¢ÐµÐ¼Ð°, ÑÑ€ÐºÐ¾ÑÑ‚ÑŒ, Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚ 12Ð§/24Ð§ Ð¸ Ñ‡Ð°ÑÑ‹ Ð½Ð° Ð³Ð»Ð°Ð²Ð½Ð¾Ð¼ ÑÐºÑ€Ð°Ð½Ðµ</string>
+    <string name="setting_desc_behavior">ÐÐ²Ñ‚Ð¾Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚Ð¸Ðµ Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ Ð¿Ñ€Ð¸ Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð¸Ð¸ Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð°</string>
+    <string name="setting_desc_permissions">Ð£Ð²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ, Ñ‚Ð¾Ñ‡Ð½Ñ‹Ðµ Ð±ÑƒÐ´Ð¸Ð»ÑŒÐ½Ð¸ÐºÐ¸, Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ ÑÐºÑ€Ð°Ð½ Ð¸ Ð½Ð°Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ</string>
+    <string name="recurrence_section_title">ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€</string>
+    <string name="recurrence_repeat">ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€ÑÑ‚ÑŒ</string>
+    <string name="unit_days_cap">Ð”Ð½Ð¸</string>
+    <string name="unit_weeks_cap">ÐÐµÐ´ÐµÐ»Ð¸</string>
+    <string name="unit_months_cap">ÐœÐµÑÑÑ†Ñ‹</string>
+    <string name="unit_years_cap">Ð“Ð¾Ð´Ñ‹</string>
 
     <!-- v2.3 F-Droid Update Checker -->
-    <string name="setting_cat_updates">Обновления</string>
-    <string name="setting_desc_updates">Проверка новых версий на F-Droid и автозагрузка</string>
-    <string name="check_for_updates_title">Проверить обновления</string>
+    <string name="setting_cat_updates">ÐžÐ±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ</string>
+    <string name="setting_desc_updates">ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½Ð¾Ð²Ñ‹Ñ… Ð²ÐµÑ€ÑÐ¸Ð¹ Ð½Ð° F-Droid Ð¸ Ð°Ð²Ñ‚Ð¾Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ°</string>
+    <string name="check_for_updates_title">ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ</string>
     <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
-    <string name="btn_check_updates">Проверить обновления</string>
-    <string name="update_checking">Проверка F-Droid…</string>
-    <string name="update_up_to_date">Установлена последняя версия.</string>
-    <string name="update_available_title">Доступно обновление</string>
+    <string name="btn_check_updates">ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ</string>
+    <string name="update_checking">ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° F-Droidâ€¦</string>
+    <string name="update_up_to_date">Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½Ð° Ð¿Ð¾ÑÐ»ÐµÐ´Ð½ÑÑ Ð²ÐµÑ€ÑÐ¸Ñ.</string>
+    <string name="update_available_title">Ð”Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð¾ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ</string>
     <string name="update_available_msg">Version %s is available on F-Droid.</string>
-    <string name="update_ready_title">Готово к установке</string>
+    <string name="update_ready_title">Ð“Ð¾Ñ‚Ð¾Ð²Ð¾ Ðº ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐµ</string>
     <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
-    <string name="update_downloading">Downloading APK from F-Droid…</string>
-    <string name="btn_download">Скачать</string>
-    <string name="btn_install_now">Установить</string>
-    <string name="btn_later">Позже</string>
-    <string name="setting_auto_check_updates_title">Проверять при запуске</string>
+    <string name="update_downloading">Downloading APK from F-Droidâ€¦</string>
+    <string name="btn_download">Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ</string>
+    <string name="btn_install_now">Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ</string>
+    <string name="btn_later">ÐŸÐ¾Ð·Ð¶Ðµ</string>
+    <string name="setting_auto_check_updates_title">ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÑ‚ÑŒ Ð¿Ñ€Ð¸ Ð·Ð°Ð¿ÑƒÑÐºÐµ</string>
     <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
-    <string name="setting_auto_download_updates_title">Автозагрузка обновлений</string>
+    <string name="setting_auto_download_updates_title">ÐÐ²Ñ‚Ð¾Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ð¹</string>
     <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
-    <string name="rel_v2_3_title">v2.3 (Текущая версия)</string>
-    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
-    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
-    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
+    <string name="rel_v2_3_title">v2.3 (Ð¢ÐµÐºÑƒÑ‰Ð°Ñ Ð²ÐµÑ€ÑÐ¸Ñ)</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker â€” check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download â€” automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish â€” distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
 </resources>
 

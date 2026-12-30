@@ -47,8 +47,8 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
 
     val currentAppVersionName: String = try {
         val pkgInfo = application.packageManager.getPackageInfo(application.packageName, 0)
-        pkgInfo.versionName ?: "2.8"
-    } catch (_: Exception) { "2.8" }
+        pkgInfo.versionName ?: "2.9"
+    } catch (_: Exception) { "2.9" }
 
     private val _showWhatsNew = MutableStateFlow(
         currentAppVersionCode > 0L && prefs.getLong("last_seen_version_code", 0L) < currentAppVersionCode
@@ -320,6 +320,55 @@ class AlarmViewModel(application: Application) : AndroidViewModel(application) {
         prefs.getBoolean("silent_banner_dismissed", false)
     )
     val silentBannerDismissed = _silentBannerDismissed.asStateFlow()
+
+    // World Clock state
+    private val _homeWorldZone: MutableStateFlow<WorldClockZone> = MutableStateFlow(WorldClockPrefs.getHomeZone(application))
+    val homeWorldZone: StateFlow<WorldClockZone> = _homeWorldZone.asStateFlow()
+
+    private val _selectedWorldZones: MutableStateFlow<List<WorldClockZone>> = MutableStateFlow(WorldClockPrefs.getSelectedZones(application))
+    val selectedWorldZones: StateFlow<List<WorldClockZone>> = _selectedWorldZones.asStateFlow()
+
+    private val _hasCustomHomeZone: MutableStateFlow<Boolean> = MutableStateFlow(WorldClockPrefs.hasCustomHomeZone(application))
+    val hasCustomHomeZone: StateFlow<Boolean> = _hasCustomHomeZone.asStateFlow()
+
+    fun setHomeWorldZone(zone: WorldClockZone) {
+        WorldClockPrefs.setHomeZone(getApplication(), zone)
+        _homeWorldZone.value = zone
+        _hasCustomHomeZone.value = true
+        com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(getApplication())
+    }
+
+    fun resetHomeWorldZoneToDevice() {
+        WorldClockPrefs.resetHomeZoneToDevice(getApplication())
+        _homeWorldZone.value = WorldClockPrefs.getDeviceDefaultZone()
+        _hasCustomHomeZone.value = false
+        com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(getApplication())
+    }
+
+    fun addSelectedWorldZone(zone: WorldClockZone) {
+        val current = _selectedWorldZones.value
+        if (current.any { it.zoneId == zone.zoneId }) return
+        val updated = current + zone
+        _selectedWorldZones.value = updated
+        WorldClockPrefs.saveSelectedZones(getApplication(), updated)
+        com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(getApplication())
+    }
+
+    fun removeSelectedWorldZone(zoneId: String) {
+        val updated = _selectedWorldZones.value.filterNot { it.zoneId == zoneId }
+        _selectedWorldZones.value = updated
+        WorldClockPrefs.saveSelectedZones(getApplication(), updated)
+        com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(getApplication())
+    }
+
+    fun promoteSelectedWorldZone(zoneId: String) {
+        val current = _selectedWorldZones.value
+        val target = current.firstOrNull { it.zoneId == zoneId } ?: return
+        val updated = listOf(target) + current.filterNot { it.zoneId == zoneId }
+        _selectedWorldZones.value = updated
+        WorldClockPrefs.saveSelectedZones(getApplication(), updated)
+        com.example.util.WidgetTileSyncHelper.refreshTilesAndWidgets(getApplication())
+    }
 
     init {
         val database = AppDatabase.getDatabase(application)

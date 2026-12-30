@@ -122,15 +122,21 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     var editTarget    by remember { mutableStateOf<Alarm?>(null) }
     var isDuplicating by remember { mutableStateOf(false) }
     var currentTab    by remember { mutableStateOf(0) }
+    var showSettings  by remember { mutableStateOf(false) }
     var settingsSubpage by remember { mutableStateOf<String?>(null) }
     val groups by viewModel.groups.collectAsStateWithLifecycle()
     var selectedGroupId by remember { mutableStateOf<Int?>(null) }
 
-    // Handle navigation requests from notification taps
+    // Handle navigation requests from notification/widget taps
     val requestedTab by viewModel.requestedTab.collectAsStateWithLifecycle()
     LaunchedEffect(requestedTab) {
         requestedTab?.let {
-            currentTab = it
+            if (it == 4) {
+                showSettings = true
+            } else {
+                showSettings = false
+                currentTab = it.coerceIn(0, 3)
+            }
             viewModel.consumeRequestedTab()
         }
     }
@@ -150,7 +156,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
 
     BackHandler(
         enabled = turnOffTarget != null || skipTarget != null || showAddEdit || showHistory || selectionMode || selectedGroupId != null ||
-            (currentTab == 3 && settingsSubpage != null) || currentTab != 0
+            showSettings || currentTab != 0
     ) {
         when {
             turnOffTarget != null -> turnOffTarget = null
@@ -159,7 +165,8 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
             showHistory -> showHistory = false
             selectionMode -> selectedIds = emptySet()
             selectedGroupId != null -> selectedGroupId = null
-            currentTab == 3 && settingsSubpage != null -> settingsSubpage = null
+            showSettings && settingsSubpage != null -> settingsSubpage = null
+            showSettings -> showSettings = false
             currentTab != 0 -> currentTab = 0
         }
     }
@@ -178,6 +185,9 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
     val timerAutoOpenOnFinish by viewModel.timerAutoOpenOnFinish.collectAsStateWithLifecycle()
     val autoCheckUpdates by viewModel.autoCheckUpdates.collectAsStateWithLifecycle()
     val autoDownloadUpdates by viewModel.autoDownloadUpdates.collectAsStateWithLifecycle()
+    val homeWorldZone by viewModel.homeWorldZone.collectAsStateWithLifecycle()
+    val selectedWorldZones by viewModel.selectedWorldZones.collectAsStateWithLifecycle()
+    val hasCustomHomeZone by viewModel.hasCustomHomeZone.collectAsStateWithLifecycle()
     val updateCheckResult by viewModel.updateCheckResult.collectAsStateWithLifecycle()
     val showUpdatePrompt by viewModel.showUpdatePrompt.collectAsStateWithLifecycle()
     val isDownloadingUpdate by viewModel.isDownloadingUpdate.collectAsStateWithLifecycle()
@@ -731,79 +741,102 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
 
     var isScrollingContent by remember { mutableStateOf(false) }
     var isBottomBarVisible by remember { mutableStateOf(true) }
-    LaunchedEffect(currentTab) {
+    LaunchedEffect(currentTab, showSettings) {
         isBottomBarVisible = true
     }
+    // Use onPostScroll so overscroll rebound at the bottom of a list never flips bar visibility or causes jitter.
     val bottomBarNestedScroll = remember {
         object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
-            override fun onPreScroll(
+            override fun onPostScroll(
+                consumed: androidx.compose.ui.geometry.Offset,
                 available: androidx.compose.ui.geometry.Offset,
                 source: androidx.compose.ui.input.nestedscroll.NestedScrollSource
             ): androidx.compose.ui.geometry.Offset {
-                if (available.y < -8f) {
-                    isBottomBarVisible = false
-                } else if (available.y > 8f) {
-                    isBottomBarVisible = true
+                if (source == androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput) {
+                    if (consumed.y < -12f) {
+                        isBottomBarVisible = false
+                    } else if (consumed.y > 12f) {
+                        isBottomBarVisible = true
+                    }
                 }
                 return androidx.compose.ui.geometry.Offset.Zero
             }
         }
     }
 
+    val navBarInsetBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    // Constant bottom content padding so hiding/showing the overlay floating island NEVER resizes the scroll viewport.
+    val stableContentBottomPadding = navBarInsetBottom + 88.dp
+
+    Box(modifier = Modifier.fillMaxSize().background(c.appBackground)) {
     Scaffold(
-        modifier = Modifier.nestedScroll(bottomBarNestedScroll),
-        containerColor = c.appBackground,
-        floatingActionButton = {
-            if (currentTab == 0) {
-                if (selectionMode) {
-                    FloatingActionButton(
-                        onClick = { selectedIds.forEach { id -> alarms.find { it.id == id }?.let { viewModel.deleteAlarm(it) } }; selectedIds = emptySet() },
-                        containerColor = DeleteRed, contentColor = Color.White, shape = RoundedCornerShape(16.dp)
-                    ) { Icon(Icons.Default.Delete, contentDescription = "Delete selected", modifier = Modifier.size(26.dp)) }
-                } else {
-                    FloatingActionButton(
-                        onClick = { editTarget = null; isDuplicating = false; showAddEdit = true },
-                        containerColor = BrandBlue, contentColor = Color(0xFF003166), shape = RoundedCornerShape(16.dp),
-                        modifier = Modifier.testTag("add_alarm_fab")
-                    ) { Icon(Icons.Default.Add, contentDescription = "Add alarm", modifier = Modifier.size(28.dp)) }
-                }
-            }
-        },
-        bottomBar = {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(bottom = 12.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                AnimatedVisibility(
-                    visible = isBottomBarVisible,
-                    enter = slideInVertically(initialOffsetY = { it * 2 }) + fadeIn(tween(220)),
-                    exit = slideOutVertically(targetOffsetY = { it * 2 }) + fadeOut(tween(180))
-                ) {
-                    Surface(
-                        shape = CircleShape,
-                        color = c.surfaceColor.copy(alpha = 0.94f),
-                        border = BorderStroke(1.dp, c.outlineColor.copy(alpha = 0.85f)),
-                        shadowElevation = 10.dp
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            BottomTab(stringResource(R.string.nav_alarms),    Icons.Default.Notifications,  currentTab == 0) { currentTab = 0 }
-                            BottomTab(stringResource(R.string.nav_timer),     Icons.Default.Timer,          currentTab == 1) { currentTab = 1 }
-                            BottomTab(stringResource(R.string.nav_stopwatch), Icons.Default.AccessTime,     currentTab == 2) { currentTab = 2 }
-                            BottomTab(stringResource(R.string.nav_settings),  Icons.Default.Settings,       currentTab == 3) { currentTab = 3; settingsSubpage = null }
-                        }
-                    }
-                }
-            }
-        }
+        modifier = Modifier.fillMaxSize().nestedScroll(bottomBarNestedScroll),
+        containerColor = c.appBackground
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().background(c.appBackground).padding(top = padding.calculateTopPadding()).padding(horizontal = 16.dp)) {
+            if (showSettings) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable {
+                                if (settingsSubpage != null) settingsSubpage = null else showSettings = false
+                            }
+                            .padding(vertical = 6.dp, horizontal = 4.dp)
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.close),
+                            tint = BrandBlue,
+                            modifier = Modifier.size(22.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = if (settingsSubpage != null) stringResource(R.string.back_to_settings) else stringResource(R.string.settings_title),
+                            color = BrandBlue,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 14.sp
+                        )
+                    }
+                }
+                SettingsPageView(
+                    bottomPadding = navBarInsetBottom + 24.dp,
+                    themeMode = themeMode,
+                    onThemeModeChange = { viewModel.setThemeMode(it) },
+                    timeFormat = timeFormat,
+                    onTimeFormatChange = { viewModel.setTimeFormat(it) },
+                    lightWhiteness = lightWhiteness,
+                    onLightWhitenessChange = { viewModel.setLightWhiteness(it) },
+                    appLanguage = appLanguage,
+                    onLanguageChange = { code ->
+                        viewModel.setAppLanguage(code)
+                        LocaleManager.setLanguage(context, code, restartActivity = true)
+                    },
+                    showHomeClock = showHomeClock,
+                    onShowHomeClockChange = { viewModel.setShowHomeClock(it) },
+                    timerAutoOpenOnFinish = timerAutoOpenOnFinish,
+                    onTimerAutoOpenOnFinishChange = { viewModel.setTimerAutoOpenOnFinish(it) },
+                    autoCheckUpdates = autoCheckUpdates,
+                    onAutoCheckUpdatesChange = { viewModel.setAutoCheckUpdates(it) },
+                    autoDownloadUpdates = autoDownloadUpdates,
+                    onAutoDownloadUpdatesChange = { viewModel.setAutoDownloadUpdates(it) },
+                    updateCheckResult = updateCheckResult,
+                    isDownloadingUpdate = isDownloadingUpdate,
+                    downloadedApkUri = downloadedApkUri,
+                    updateInstallState = updateInstallState,
+                    onCheckUpdates = { viewModel.checkForUpdates(isManual = true) },
+                    onDownloadUpdate = { info -> viewModel.downloadUpdate(info) },
+                    onInstallUpdate = { _ -> viewModel.installDownloadedUpdate(context) },
+                    currentSubpage = settingsSubpage,
+                    onSubpageChange = { settingsSubpage = it },
+                    onScrollingChange = { isScrollingContent = it }
+                )
+            } else {
             if (showHomeClock) {
                 Spacer(modifier = Modifier.height(6.dp))
                 Column {
@@ -815,7 +848,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                 Spacer(modifier = Modifier.height(4.dp))
             }
 
-            // Compact Top Bar on Alarms tab (Next alarm badge on left, View Toggle + History on right)
+            // Compact Top Bar on Alarms tab (Next alarm badge on left, View Toggle + History + Settings on right)
             if (currentTab == 0) {
                 val nextPrefix = stringResource(R.string.next_alarm_prefix)
                 val noActiveStr = stringResource(R.string.no_active_alarms)
@@ -842,6 +875,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                     // Ultra-compact Next alarm indication (small chip)
                     Row(
                         modifier = Modifier
+                            .weight(1f, fill = false)
                             .clip(RoundedCornerShape(6.dp))
                             .background(if (c.isDark) Color(0xFF16233B) else Color(0xFFE8F0FE))
                             .padding(horizontal = 8.dp, vertical = 4.dp),
@@ -859,7 +893,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                         )
                     }
 
-                    // View Mode toggle & Alarm History icon buttons
+                    // View Mode toggle, Alarm History & Settings icon buttons
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                         IconButton(
                             onClick = { viewModel.toggleAlarmViewMode() },
@@ -887,6 +921,33 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                                 modifier = Modifier.size(20.dp)
                             )
                         }
+                        IconButton(
+                            onClick = { showSettings = true; settingsSubpage = null },
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.Settings,
+                                contentDescription = stringResource(R.string.nav_settings),
+                                tint = c.textSecondary,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Fixed Add Alarm button pinned at the top of the Alarms tab while scrolling
+                if (!selectionMode) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Button(
+                        onClick = { editTarget = null; isDuplicating = false; showAddEdit = true },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166)),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                        modifier = Modifier.fillMaxWidth().height(42.dp).testTag("add_alarm_fab")
+                    ) {
+                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.add_alarm_btn), fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                     }
                 }
             }
@@ -1010,7 +1071,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                                         verticalArrangement = Arrangement.spacedBy(8.dp),
                                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                                         modifier = Modifier.fillMaxSize(),
-                                        contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 92.dp)
+                                        contentPadding = PaddingValues(bottom = stableContentBottomPadding)
                                     ) {
                                         items(ungroupedAlarms, key = { it.id }) { alarm ->
                                             val isSel = selectedIds.contains(alarm.id)
@@ -1031,7 +1092,7 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                                         state = alarmsListState,
                                         verticalArrangement = Arrangement.spacedBy(if (alarmViewMode == "LIST") 6.dp else 10.dp),
                                         modifier = Modifier.fillMaxSize(),
-                                        contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 92.dp)
+                                        contentPadding = PaddingValues(bottom = stableContentBottomPadding)
                                     ) {
                                         items(ungroupedAlarms, key = { it.id }) { alarm ->
                                             val isSel = selectedIds.contains(alarm.id)
@@ -1069,56 +1130,78 @@ fun AlarmDashboard(viewModel: AlarmViewModel) {
                     }
                     1 -> {
                         TimerScreen(
-                            bottomPadding = padding.calculateBottomPadding(),
+                            bottomPadding = stableContentBottomPadding,
                             isCompactView = timerCompactView,
                             onToggleCompactView = { viewModel.toggleTimerCompactView() },
+                            onOpenSettings = { showSettings = true; settingsSubpage = null },
                             onScrollingChange = { isScrollingContent = it }
                         )
                     }
                     2 -> {
                         StopwatchScreen(
-                            bottomPadding = padding.calculateBottomPadding(),
+                            bottomPadding = stableContentBottomPadding,
+                            onOpenSettings = { showSettings = true; settingsSubpage = null },
                             onScrollingChange = { isScrollingContent = it }
                         )
                     }
                     3 -> {
-                        SettingsPageView(
-                            bottomPadding = padding.calculateBottomPadding(),
-                            themeMode = themeMode,
-                            onThemeModeChange = { viewModel.setThemeMode(it) },
+                        WorldClockScreen(
+                            homeZone = homeWorldZone,
+                            hasCustomHomeZone = hasCustomHomeZone,
+                            selectedZones = selectedWorldZones,
                             timeFormat = timeFormat,
-                            onTimeFormatChange = { viewModel.setTimeFormat(it) },
-                            lightWhiteness = lightWhiteness,
-                            onLightWhitenessChange = { viewModel.setLightWhiteness(it) },
-                            appLanguage = appLanguage,
-                            onLanguageChange = { code ->
-                                viewModel.setAppLanguage(code)
-                                LocaleManager.setLanguage(context, code, restartActivity = true)
-                            },
-                            showHomeClock = showHomeClock,
-                            onShowHomeClockChange = { viewModel.setShowHomeClock(it) },
-                            timerAutoOpenOnFinish = timerAutoOpenOnFinish,
-                            onTimerAutoOpenOnFinishChange = { viewModel.setTimerAutoOpenOnFinish(it) },
-                            autoCheckUpdates = autoCheckUpdates,
-                            onAutoCheckUpdatesChange = { viewModel.setAutoCheckUpdates(it) },
-                            autoDownloadUpdates = autoDownloadUpdates,
-                            onAutoDownloadUpdatesChange = { viewModel.setAutoDownloadUpdates(it) },
-                            updateCheckResult = updateCheckResult,
-                            isDownloadingUpdate = isDownloadingUpdate,
-                            downloadedApkUri = downloadedApkUri,
-                            updateInstallState = updateInstallState,
-                            onCheckUpdates = { viewModel.checkForUpdates(isManual = true) },
-                            onDownloadUpdate = { info -> viewModel.downloadUpdate(info) },
-                            onInstallUpdate = { _ -> viewModel.installDownloadedUpdate(context) },
-                            currentSubpage = settingsSubpage,
-                            onSubpageChange = { settingsSubpage = it },
+                            bottomPadding = stableContentBottomPadding,
+                            onSetHomeZone = { viewModel.setHomeWorldZone(it) },
+                            onResetHomeZone = { viewModel.resetHomeWorldZoneToDevice() },
+                            onAddSelectedZone = { viewModel.addSelectedWorldZone(it) },
+                            onRemoveSelectedZone = { viewModel.removeSelectedWorldZone(it) },
+                            onPromoteSelectedZone = { viewModel.promoteSelectedWorldZone(it) },
+                            onOpenSettings = { showSettings = true; settingsSubpage = null },
                             onScrollingChange = { isScrollingContent = it }
                         )
                     }
                 }
             }
+            }
         }
     }
+
+    // Overlay floating island bar (does NOT change Scaffold content padding -> zero scroll jerk!)
+    if (!showSettings) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(bottom = 12.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            AnimatedVisibility(
+                visible = isBottomBarVisible,
+                enter = slideInVertically(initialOffsetY = { it * 2 }) + fadeIn(tween(220)),
+                exit = slideOutVertically(targetOffsetY = { it * 2 }) + fadeOut(tween(180))
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = c.surfaceColor.copy(alpha = 0.94f),
+                    border = BorderStroke(1.dp, c.outlineColor.copy(alpha = 0.85f)),
+                    shadowElevation = 10.dp
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        BottomTab(stringResource(R.string.nav_alarms),      Icons.Default.Notifications, currentTab == 0) { currentTab = 0 }
+                        BottomTab(stringResource(R.string.nav_timer),       Icons.Default.Timer,         currentTab == 1) { currentTab = 1 }
+                        BottomTab(stringResource(R.string.nav_stopwatch),   Icons.Default.AccessTime,    currentTab == 2) { currentTab = 2 }
+                        BottomTab(stringResource(R.string.nav_world_clock), Icons.Default.Public,        currentTab == 3) { currentTab = 3 }
+                    }
+                }
+            }
+        }
+    }
+    } // end root overlay Box
 
     if (showAddEdit) {
         AlarmAddEditDialog(
@@ -4390,13 +4473,14 @@ private fun PermissionGateItem(
 //  ABOUT PAGE VIEW
 // ════════════════════════════════════════════════════════
 // ════════════════════════════════════════════════════════
-//  MULTI-TIMER SCREEN (Supports up to 5 concurrent timers)
+//  MULTI-TIMER SCREEN (Unlimited concurrent timers)
 // ════════════════════════════════════════════════════════
 @Composable
 fun TimerScreen(
     bottomPadding: androidx.compose.ui.unit.Dp = 0.dp,
     isCompactView: Boolean = false,
     onToggleCompactView: () -> Unit = {},
+    onOpenSettings: () -> Unit = {},
     onScrollingChange: (Boolean) -> Unit = {}
 ) {
     val c = LocalAppColors.current
@@ -4432,7 +4516,7 @@ fun TimerScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(timerScrollState)
-            .padding(bottom = bottomPadding + 36.dp),
+            .padding(bottom = bottomPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(if (isCompactView) 8.dp else 16.dp)
     ) {
@@ -4466,20 +4550,30 @@ fun TimerScreen(
                         modifier = Modifier.size(20.dp)
                     )
                 }
-                if (timers.size < 5) {
-                    Button(
-                        onClick = {
-                            val newId = com.example.service.TimerStopwatchState.addTimer()
-                            com.example.service.TimerStopwatchState.setTimerDuration(newId, 5 * 60 * 1000L)
-                        },
-                        shape = RoundedCornerShape(10.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text(stringResource(R.string.add_timer), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    }
+                Button(
+                    onClick = {
+                        val newId = com.example.service.TimerStopwatchState.addTimer()
+                        com.example.service.TimerStopwatchState.setTimerDuration(newId, 5 * 60 * 1000L)
+                    },
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166)),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.height(34.dp)
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.add_timer), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+                IconButton(
+                    onClick = onOpenSettings,
+                    modifier = Modifier.size(34.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = stringResource(R.string.nav_settings),
+                        tint = c.textSecondary,
+                        modifier = Modifier.size(20.dp)
+                    )
                 }
             }
         }
@@ -5033,33 +5127,141 @@ private fun TimerInputField(
 }
 
 // ════════════════════════════════════════════════════════
-//  STOPWATCH SCREEN (Foreground Service Synced)
+//  STOPWATCH SCREEN (Unlimited Stopwatches, Service Synced)
 // ════════════════════════════════════════════════════════
 @Composable
 fun StopwatchScreen(
     bottomPadding: androidx.compose.ui.unit.Dp = 0.dp,
+    onOpenSettings: () -> Unit = {},
     onScrollingChange: (Boolean) -> Unit = {}
 ) {
     val c = LocalAppColors.current
     val context = LocalContext.current
-    val installedVersion = remember(context) { ReleaseNotes.getInstalledVersion(context) }
+    val stopwatches by com.example.service.TimerStopwatchState.stopwatches.collectAsStateWithLifecycle()
 
-    val elapsedMs by com.example.service.TimerStopwatchState.swElapsedMs.collectAsStateWithLifecycle()
-    val isRunning by com.example.service.TimerStopwatchState.swRunning.collectAsStateWithLifecycle()
-    val laps by com.example.service.TimerStopwatchState.swLaps.collectAsStateWithLifecycle()
-    val lastLapMs by com.example.service.TimerStopwatchState.swLastLapMs.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        if (stopwatches.isEmpty()) {
+            com.example.service.TimerStopwatchState.addStopwatch()
+        }
+    }
+
+    val anyRunning = stopwatches.any { it.isRunning }
+    LaunchedEffect(anyRunning) {
+        if (anyRunning) {
+            com.example.service.TimerStopwatchService.start(context)
+        }
+    }
+
+    val swScrollState = rememberScrollState()
+    LaunchedEffect(swScrollState.isScrollInProgress) { onScrollingChange(swScrollState.isScrollInProgress) }
+    ScrollableFadeBox(
+        canScrollForward = swScrollState.canScrollForward,
+        fadeColor = c.appBackground,
+        fadeHeight = 96.dp,
+        modifier = Modifier.fillMaxSize()
+    ) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(swScrollState)
+            .padding(bottom = bottomPadding),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Spacer(Modifier.height(4.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                stringResource(R.string.stopwatches_header, stopwatches.size),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = c.textSecondary,
+                letterSpacing = 1.2.sp
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Button(
+                    onClick = { com.example.service.TimerStopwatchState.addStopwatch() },
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = BrandBlue, contentColor = Color(0xFF003166)),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.height(34.dp)
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.add_stopwatch), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+                IconButton(
+                    onClick = onOpenSettings,
+                    modifier = Modifier.size(34.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = stringResource(R.string.nav_settings),
+                        tint = c.textSecondary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+
+        stopwatches.forEach { sw ->
+            MultiStopwatchCard(
+                stopwatch = sw,
+                canRemove = stopwatches.size > 1,
+                onStart = {
+                    com.example.service.TimerStopwatchState.startStopwatch(sw.id)
+                    com.example.service.TimerStopwatchService.start(context)
+                },
+                onPause = {
+                    com.example.service.TimerStopwatchState.pauseStopwatch(sw.id)
+                    com.example.service.TimerStopwatchService.syncOrStop(context)
+                },
+                onReset = {
+                    com.example.service.TimerStopwatchState.resetStopwatch(sw.id)
+                    com.example.service.TimerStopwatchService.syncOrStop(context)
+                },
+                onLap = {
+                    com.example.service.TimerStopwatchState.lapStopwatch(sw.id)
+                },
+                onRemove = {
+                    com.example.service.TimerStopwatchState.removeStopwatch(sw.id)
+                    com.example.service.TimerStopwatchService.syncOrStop(context)
+                },
+                onRename = { newName ->
+                    com.example.service.TimerStopwatchState.updateStopwatchLabel(sw.id, newName)
+                }
+            )
+        }
+    }
+    } // end ScrollableFadeBox
+}
+
+@Composable
+private fun MultiStopwatchCard(
+    stopwatch: com.example.service.StopwatchInstance,
+    canRemove: Boolean,
+    onStart: () -> Unit,
+    onPause: () -> Unit,
+    onReset: () -> Unit,
+    onLap: () -> Unit,
+    onRemove: () -> Unit,
+    onRename: (String) -> Unit
+) {
+    val c = LocalAppColors.current
+    var showRenameDialog by remember { mutableStateOf(false) }
+    var renameInput by remember(stopwatch.id, stopwatch.label) { mutableStateOf(stopwatch.label) }
 
     fun playClickBeep() {
         try {
             val toneG = android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 60)
             toneG.startTone(android.media.ToneGenerator.TONE_PROP_BEEP, 80)
         } catch (_: Exception) {}
-    }
-
-    LaunchedEffect(isRunning) {
-        if (isRunning) {
-            com.example.service.TimerStopwatchService.start(context)
-        }
     }
 
     fun formatElapsed(ms: Long): String {
@@ -5071,148 +5273,190 @@ fun StopwatchScreen(
         else String.format("%02d:%02d.%02d", m, s, cs)
     }
 
-    val lapMs = elapsedMs - lastLapMs
+    val lapMs = stopwatch.elapsedMs - stopwatch.lastLapMs
 
-    val swScrollState = rememberScrollState()
-    LaunchedEffect(swScrollState.isScrollInProgress) { onScrollingChange(swScrollState.isScrollInProgress) }
-    ScrollableFadeBox(
-        canScrollForward = swScrollState.canScrollForward,
-        fadeColor = c.appBackground,
-        fadeHeight = 96.dp,
-        modifier = Modifier.fillMaxSize()
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = c.surfaceColor,
+        border = BorderStroke(1.dp, if (stopwatch.isRunning) CyclicAccent.copy(alpha = 0.55f) else c.outlineColor),
+        modifier = Modifier.fillMaxWidth()
     ) {
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(swScrollState).padding(bottom = bottomPadding + 36.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.stopwatch_title), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 1.2.sp)
-        Spacer(Modifier.height(16.dp))
-
-        // Main display
-        Box(
-            modifier = Modifier.size(200.dp)
-                .background(BrandBlue.copy(alpha = 0.07f), CircleShape)
-                .border(BorderStroke(2.dp, BrandBlue.copy(alpha = 0.18f)), CircleShape),
-            contentAlignment = Alignment.Center
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = formatElapsed(elapsedMs),
-                    fontSize = if (elapsedMs >= 3_600_000L) 30.sp else 36.sp,
-                    fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace,
-                    color = if (isRunning) CyclicAccent else c.textPrimary
-                )
-                if (laps.isNotEmpty()) {
-                    Spacer(Modifier.height(4.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable {
+                            renameInput = stopwatch.label
+                            showRenameDialog = true
+                        }
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                ) {
                     Text(
-                        text = "${stringResource(R.string.lap_prefix, laps.size + 1)} ${formatElapsed(lapMs)}",
-                        fontSize = 12.sp, color = c.textSecondary, fontWeight = FontWeight.Bold
+                        text = stopwatch.label,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = c.textPrimary
                     )
+                    Spacer(Modifier.width(4.dp))
+                    Icon(Icons.Default.Edit, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(14.dp))
+                }
+                if (canRemove) {
+                    IconButton(onClick = onRemove, modifier = Modifier.size(28.dp)) {
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.delete), tint = c.textSecondary, modifier = Modifier.size(18.dp))
+                    }
                 }
             }
-        }
 
-        Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(10.dp))
 
-        // Controls
-        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            // Lap / Reset button
-            OutlinedButton(
-                onClick = {
-                    playClickBeep()
-                    if (isRunning) {
-                        com.example.service.TimerStopwatchState.lapStopwatch()
-                    } else {
-                        com.example.service.TimerStopwatchState.resetStopwatch()
-                        com.example.service.TimerStopwatchService.stopIfIdle(context)
+            // Main display
+            Box(
+                modifier = Modifier.size(172.dp)
+                    .background(BrandBlue.copy(alpha = 0.07f), CircleShape)
+                    .border(BorderStroke(2.dp, if (stopwatch.isRunning) CyclicAccent.copy(alpha = 0.45f) else BrandBlue.copy(alpha = 0.18f)), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = formatElapsed(stopwatch.elapsedMs),
+                        fontSize = if (stopwatch.elapsedMs >= 3_600_000L) 26.sp else 32.sp,
+                        fontWeight = FontWeight.Black,
+                        fontFamily = FontFamily.Monospace,
+                        color = if (stopwatch.isRunning) CyclicAccent else c.textPrimary
+                    )
+                    if (stopwatch.laps.isNotEmpty()) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = "${stringResource(R.string.lap_prefix, stopwatch.laps.size + 1)} ${formatElapsed(lapMs)}",
+                            fontSize = 11.sp, color = c.textSecondary, fontWeight = FontWeight.Bold
+                        )
                     }
-                },
-                modifier = Modifier.weight(1f).height(50.dp),
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, c.outlineColor),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = c.textSecondary)
-            ) {
-                Icon(
-                    imageVector = if (isRunning) Icons.Default.Flag else Icons.Default.Refresh,
-                    contentDescription = null, modifier = Modifier.size(18.dp)
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(if (isRunning) stringResource(R.string.lap) else stringResource(R.string.reset), fontWeight = FontWeight.ExtraBold)
+                }
             }
 
-            // Start / Stop button
-            Button(
-                onClick = {
-                    playClickBeep()
-                    if (isRunning) {
-                        com.example.service.TimerStopwatchState.pauseStopwatch()
-                        com.example.service.TimerStopwatchService.syncOrStop(context)
-                    } else {
-                        com.example.service.TimerStopwatchState.startStopwatch()
-                        com.example.service.TimerStopwatchService.start(context)
-                    }
-                },
-                modifier = Modifier.weight(1f).height(50.dp),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isRunning) DeleteRed else CyclicAccent,
-                    contentColor = if (isRunning) Color.White else Color(0xFF003166)
-                )
-            ) {
-                Icon(
-                    imageVector = if (isRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    contentDescription = null
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(if (isRunning) stringResource(R.string.stop) else stringResource(R.string.start), fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
-            }
-        }
+            Spacer(Modifier.height(14.dp))
 
-        // Lap list
-        if (laps.isNotEmpty()) {
-            Spacer(Modifier.height(16.dp))
-            HorizontalDivider(color = c.outlineColor, modifier = Modifier.padding(horizontal = 24.dp))
-            Spacer(Modifier.height(8.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(stringResource(R.string.table_lap), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 0.8.sp)
-                Text(stringResource(R.string.table_lap_time), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 0.8.sp)
-                Text(stringResource(R.string.table_overall), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 0.8.sp)
+            // Controls
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(
+                    onClick = {
+                        playClickBeep()
+                        if (stopwatch.isRunning) onLap() else onReset()
+                    },
+                    modifier = Modifier.weight(1f).height(46.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, c.outlineColor),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = c.textSecondary)
+                ) {
+                    Icon(
+                        imageVector = if (stopwatch.isRunning) Icons.Default.Flag else Icons.Default.Refresh,
+                        contentDescription = null, modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(if (stopwatch.isRunning) stringResource(R.string.lap) else stringResource(R.string.reset), fontWeight = FontWeight.ExtraBold)
+                }
+
+                Button(
+                    onClick = {
+                        playClickBeep()
+                        if (stopwatch.isRunning) onPause() else onStart()
+                    },
+                    modifier = Modifier.weight(1f).height(46.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (stopwatch.isRunning) DeleteRed else CyclicAccent,
+                        contentColor = if (stopwatch.isRunning) Color.White else Color(0xFF003166)
+                    )
+                ) {
+                    Icon(
+                        imageVector = if (stopwatch.isRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        contentDescription = null
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(if (stopwatch.isRunning) stringResource(R.string.stop) else stringResource(R.string.start), fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                }
             }
-            Spacer(Modifier.height(4.dp))
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                val overallMs = laps.runningFold(0L) { acc, v -> acc + v }.drop(1)
-                val fastestLap = laps.minOrNull() ?: 0L
-                val slowestLap = laps.maxOrNull() ?: 0L
-                laps.indices.toList().reversed().forEach { i ->
-                    val curLapTime = laps[i]
-                    val overall = overallMs[i]
-                    val isF = laps.size > 1 && curLapTime == fastestLap
-                    val isS = laps.size > 1 && curLapTime == slowestLap
-                    val accent = when { isF -> CyclicAccent; isS -> DeleteRed; else -> c.textSecondary }
-                    Row(
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-                            .background(accent.copy(alpha = 0.07f))
-                            .border(BorderStroke(1.dp, accent.copy(alpha = 0.2f)), RoundedCornerShape(8.dp))
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("${i + 1}", fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = accent, modifier = Modifier.width(32.dp))
-                        Text(formatElapsed(curLapTime), fontSize = 13.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = c.textPrimary)
-                        Text(formatElapsed(overall), fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = c.textSecondary)
+
+            // Lap list
+            if (stopwatch.laps.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                HorizontalDivider(color = c.outlineColor)
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(stringResource(R.string.table_lap), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 0.8.sp)
+                    Text(stringResource(R.string.table_lap_time), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 0.8.sp)
+                    Text(stringResource(R.string.table_overall), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = c.textSecondary, letterSpacing = 0.8.sp)
+                }
+                Spacer(Modifier.height(4.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    val overallMs = stopwatch.laps.runningFold(0L) { acc, v -> acc + v }.drop(1)
+                    val fastestLap = stopwatch.laps.minOrNull() ?: 0L
+                    val slowestLap = stopwatch.laps.maxOrNull() ?: 0L
+                    stopwatch.laps.indices.toList().reversed().forEach { i ->
+                        val curLapTime = stopwatch.laps[i]
+                        val overall = overallMs[i]
+                        val isF = stopwatch.laps.size > 1 && curLapTime == fastestLap
+                        val isS = stopwatch.laps.size > 1 && curLapTime == slowestLap
+                        val accent = when { isF -> CyclicAccent; isS -> DeleteRed; else -> c.textSecondary }
+                        Row(
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                                .background(accent.copy(alpha = 0.07f))
+                                .border(BorderStroke(1.dp, accent.copy(alpha = 0.2f)), RoundedCornerShape(8.dp))
+                                .padding(horizontal = 12.dp, vertical = 7.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("${i + 1}", fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = accent, modifier = Modifier.width(32.dp))
+                            Text(formatElapsed(curLapTime), fontSize = 13.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = c.textPrimary)
+                            Text(formatElapsed(overall), fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = c.textSecondary)
+                        }
                     }
                 }
             }
         }
     }
-    } // end ScrollableFadeBox
+
+    if (showRenameDialog) {
+        AlertDialog(
+            onDismissRequest = { showRenameDialog = false },
+            containerColor = c.surfaceColor,
+            title = { Text(stringResource(R.string.rename_stopwatch_title), color = c.textPrimary, fontWeight = FontWeight.Bold) },
+            text = {
+                OutlinedTextField(
+                    value = renameInput,
+                    onValueChange = { renameInput = it },
+                    singleLine = true,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { onRename(renameInput); showRenameDialog = false }) {
+                    Text(stringResource(R.string.save), color = BrandBlue, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRenameDialog = false }) {
+                    Text(stringResource(R.string.cancel), color = c.textSecondary)
+                }
+            }
+        )
+    }
 }
 
 @Composable

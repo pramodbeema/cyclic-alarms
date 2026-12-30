@@ -35,15 +35,31 @@ data class TimerInstance(
     val isCustomLabel: Boolean = false,
 )
 
+data class StopwatchInstance(
+    val id: Int,
+    val label: String = "Stopwatch ${id + 1}",
+    val elapsedMs: Long = 0L,
+    val isRunning: Boolean = false,
+    val laps: List<Long> = emptyList(),
+    val lastLapMs: Long = 0L,
+    val isCustomLabel: Boolean = false,
+)
+
 // ─────────────────────────────────────────────────────────────────────────────
 //  Singleton state — shared between Service and UI composables
 // ─────────────────────────────────────────────────────────────────────────────
 object TimerStopwatchState {
-    // Multiple timers (max 5)
+    // Unlimited timers
     private val _timers = MutableStateFlow<List<TimerInstance>>(emptyList())
     val timers = _timers.asStateFlow()
 
-    // Stopwatch
+    // Unlimited stopwatches
+    private val _stopwatches = MutableStateFlow(
+        listOf(StopwatchInstance(id = 0, label = "Stopwatch 1", isCustomLabel = false))
+    )
+    val stopwatches = _stopwatches.asStateFlow()
+
+    // Legacy single-stopwatch mirrors (kept in sync with the primary/first running stopwatch for QS tiles)
     private val _swElapsedMs = MutableStateFlow(0L)
     val swElapsedMs = _swElapsedMs.asStateFlow()
 
@@ -55,6 +71,15 @@ object TimerStopwatchState {
 
     private val _swLastLapMs = MutableStateFlow(0L)
     val swLastLapMs = _swLastLapMs.asStateFlow()
+
+    private fun syncPrimaryStopwatchMirror() {
+        val list = _stopwatches.value
+        val active = list.firstOrNull { it.isRunning } ?: list.firstOrNull()
+        _swElapsedMs.value = active?.elapsedMs ?: 0L
+        _swRunning.value = list.any { it.isRunning }
+        _swLaps.value = active?.laps ?: emptyList()
+        _swLastLapMs.value = active?.lastLapMs ?: 0L
+    }
 
     // ── Timer operations ──
     fun addTimer(): Int {
@@ -142,30 +167,104 @@ object TimerStopwatchState {
         return finished
     }
 
-    // ── Stopwatch operations ──
-    fun startStopwatch() { _swRunning.value = true }
-    fun pauseStopwatch() { _swRunning.value = false }
-    fun resetStopwatch() {
-        _swRunning.value = false
-        _swElapsedMs.value = 0L
-        _swLaps.value = emptyList()
-        _swLastLapMs.value = 0L
+    // ── Stopwatch operations (unlimited instances) ──
+    fun addStopwatch(): Int {
+        val newId = (_stopwatches.value.maxOfOrNull { it.id } ?: -1) + 1
+        val newIndex = _stopwatches.value.size + 1
+        _stopwatches.value = _stopwatches.value + StopwatchInstance(
+            id = newId,
+            label = "Stopwatch $newIndex",
+            isCustomLabel = false
+        )
+        syncPrimaryStopwatchMirror()
+        return newId
     }
+
+    fun removeStopwatch(id: Int) {
+        if (_stopwatches.value.size <= 1) return
+        val remaining = _stopwatches.value.filter { it.id != id }
+        _stopwatches.value = remaining.mapIndexed { index, sw ->
+            if (!sw.isCustomLabel) sw.copy(label = "Stopwatch ${index + 1}") else sw
+        }
+        syncPrimaryStopwatchMirror()
+    }
+
+    fun updateStopwatchLabel(id: Int, label: String) {
+        val trimmed = label.trim()
+        _stopwatches.value = _stopwatches.value.mapIndexed { index, sw ->
+            if (sw.id == id) {
+                if (trimmed.isNotEmpty()) sw.copy(label = trimmed, isCustomLabel = true)
+                else sw.copy(label = "Stopwatch ${index + 1}", isCustomLabel = false)
+            } else sw
+        }
+    }
+
+    fun startStopwatch(id: Int) {
+        _stopwatches.value = _stopwatches.value.map { sw ->
+            if (sw.id == id) sw.copy(isRunning = true) else sw
+        }
+        syncPrimaryStopwatchMirror()
+    }
+
+    fun pauseStopwatch(id: Int) {
+        _stopwatches.value = _stopwatches.value.map { sw ->
+            if (sw.id == id) sw.copy(isRunning = false) else sw
+        }
+        syncPrimaryStopwatchMirror()
+    }
+
+    fun resetStopwatch(id: Int) {
+        _stopwatches.value = _stopwatches.value.map { sw ->
+            if (sw.id == id) sw.copy(elapsedMs = 0L, isRunning = false, laps = emptyList(), lastLapMs = 0L) else sw
+        }
+        syncPrimaryStopwatchMirror()
+    }
+
+    fun lapStopwatch(id: Int) {
+        _stopwatches.value = _stopwatches.value.map { sw ->
+            if (sw.id == id) {
+                val lapTime = sw.elapsedMs - sw.lastLapMs
+                sw.copy(laps = sw.laps + lapTime, lastLapMs = sw.elapsedMs)
+            } else sw
+        }
+        syncPrimaryStopwatchMirror()
+    }
+
+    // Legacy single-stopwatch helpers (operate on primary stopwatch)
+    fun startStopwatch() {
+        val firstId = _stopwatches.value.firstOrNull()?.id ?: addStopwatch()
+        startStopwatch(firstId)
+    }
+
+    fun pauseStopwatch() {
+        _stopwatches.value = _stopwatches.value.map { it.copy(isRunning = false) }
+        syncPrimaryStopwatchMirror()
+    }
+
+    fun resetStopwatch() {
+        _stopwatches.value = _stopwatches.value.map {
+            it.copy(elapsedMs = 0L, isRunning = false, laps = emptyList(), lastLapMs = 0L)
+        }
+        syncPrimaryStopwatchMirror()
+    }
+
     fun lapStopwatch() {
-        val lapTime = _swElapsedMs.value - _swLastLapMs.value
-        _swLaps.value = _swLaps.value + lapTime
-        _swLastLapMs.value = _swElapsedMs.value
+        val targetId = (_stopwatches.value.firstOrNull { it.isRunning } ?: _stopwatches.value.firstOrNull())?.id ?: return
+        lapStopwatch(targetId)
     }
 
     // Internal tick — called by service
     internal fun tickStopwatch(tickMs: Long) {
-        if (_swRunning.value) {
-            _swElapsedMs.value += tickMs
+        if (_stopwatches.value.any { it.isRunning }) {
+            _stopwatches.value = _stopwatches.value.map { sw ->
+                if (sw.isRunning) sw.copy(elapsedMs = sw.elapsedMs + tickMs) else sw
+            }
+            syncPrimaryStopwatchMirror()
         }
     }
 
     fun isAnythingRunning(): Boolean {
-        return _timers.value.any { it.isRunning } || _swRunning.value
+        return _timers.value.any { it.isRunning } || _stopwatches.value.any { it.isRunning }
     }
 
     fun isAnyTimerFinished(): Boolean {
@@ -179,7 +278,7 @@ object TimerStopwatchState {
 
     fun hasActiveOrPausedSession(): Boolean {
         val hasTimers = _timers.value.any { it.isRunning || (it.remainingMs < it.totalMs && !it.isFinished) }
-        val hasStopwatch = _swRunning.value || _swElapsedMs.value > 0L
+        val hasStopwatch = _stopwatches.value.any { it.isRunning || it.elapsedMs > 0L }
         return hasTimers || hasStopwatch
     }
 
@@ -500,7 +599,8 @@ class TimerStopwatchService : Service() {
         val state = TimerStopwatchState
         val runningTimers = state.timers.value.filter { it.isRunning }
         val finishedTimers = state.timers.value.filter { it.isFinished }
-        val swRunning = state.swRunning.value
+        val runningStopwatches = state.stopwatches.value.filter { it.isRunning }
+        val swRunning = runningStopwatches.isNotEmpty()
         val hasFinished = finishedTimers.isNotEmpty() || isPlayingAlert
 
         val targetTab = if (swRunning && runningTimers.isEmpty() && !hasFinished) 2 else 1
@@ -550,12 +650,12 @@ class TimerStopwatchService : Service() {
             val s = (t.remainingMs / 1_000L) % 60
             parts.add("${t.label}: ${if (h > 0) "%02d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)}")
         }
-        if (swRunning) {
-            val e = state.swElapsedMs.value
+        runningStopwatches.forEach { sw ->
+            val e = sw.elapsedMs
             val m = (e / 60_000L) % 60
             val s = (e / 1_000L) % 60
             val cs = (e % 1_000L) / 10
-            parts.add("Stopwatch: %02d:%02d.%02d".format(m, s, cs))
+            parts.add("${sw.label}: %02d:%02d.%02d".format(m, s, cs))
         }
 
         val text = if (parts.isNotEmpty()) parts.joinToString("  •  ") else ""

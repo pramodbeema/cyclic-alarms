@@ -21,20 +21,34 @@ object ReleaseNotes {
         return try {
             val pkg = context.packageManager.getPackageInfo(context.packageName, 0)
             AppVersionInfo(
-                versionName = pkg.versionName ?: "2.8",
+                versionName = pkg.versionName ?: "2.9",
                 versionCode = PackageInfoCompat.getLongVersionCode(pkg)
             )
         } catch (_: Exception) {
-            AppVersionInfo(versionName = "2.8", versionCode = 2026122801L)
+            AppVersionInfo(versionName = "2.9", versionCode = 2026123001L)
         }
     }
 
     val all: List<ReleaseNoteEntry> = listOf(
         ReleaseNoteEntry(
+            versionName = "2.9",
+            versionCode = 2026123001L,
+            title = "v2.9",
+            badge = "Latest",
+            items = listOf(
+                "🌍" to "World Clock Tab — added a dedicated World Clock tab to the floating island to view your home country and selected countries' live times offline",
+                "⚙️" to "Streamlined Settings Placement — moved Settings out of the island into the top bar across every tab so navigation stays compact and spacious",
+                "🧩" to "Three World Clock Widgets — choose from Home Country only, Selected Country only, or Dual (Home & Selected) live home screen widgets",
+                "➕" to "Fixed Add Alarm Button — pinned the Add Alarm button at the top of the Alarms tab so it stays accessible while scrolling",
+                "♾️" to "Unlimited Timers & Stopwatches — removed the 5-timer limit and added support for creating unlimited named stopwatches with independent laps",
+                "🧈" to "Smooth Scrolling Fix — eliminated bottom-of-list jerking and unexpected upward repositioning when scrolling"
+            )
+        ),
+        ReleaseNoteEntry(
             versionName = "2.8",
             versionCode = 2026122801L,
             title = "v2.8",
-            badge = "Latest",
+            badge = "v2.8",
             items = listOf(
                 "📁" to "Alarm Group Isolation — alarms added to a group now appear only inside that group, keeping the main alarm list clean and clutter-free",
                 "🗑️" to "Deleted Alarm History — history entries for deleted alarms now show a clear DELETED badge and 'Alarm no longer exists' label",

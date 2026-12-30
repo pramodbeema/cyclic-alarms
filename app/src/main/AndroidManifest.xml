@@ -69,7 +69,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Home Screen Widget -->
+        <!-- Home Screen Widget: Next Alarm -->
         <receiver
             android:name=".widget.CyclicAlarmWidgetProvider"
             android:exported="true"
@@ -82,6 +82,51 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/cyclic_alarm_widget_info" />
+        </receiver>
+
+        <!-- Home Screen Widget: World Clock (Home Country Only) -->
+        <receiver
+            android:name=".widget.WorldClockHomeWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_world_home_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/world_clock_home_widget_info" />
+        </receiver>
+
+        <!-- Home Screen Widget: World Clock (Selected Country Only) -->
+        <receiver
+            android:name=".widget.WorldClockSelectedWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_world_selected_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/world_clock_selected_widget_info" />
+        </receiver>
+
+        <!-- Home Screen Widget: World Clock (Home & Selected Countries) -->
+        <receiver
+            android:name=".widget.WorldClockDualWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_world_dual_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/world_clock_dual_widget_info" />
         </receiver>
 
         <!-- Quick Settings Notification Tiles -->

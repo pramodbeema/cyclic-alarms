@@ -1,0 +1,8 @@
+v2.9 (2026123001)
+
+- World Clock Tab: Dedicated World Clock tab in the floating island showing live Home and selected countries' times offline with time differences and searchable city/country catalog.
+- Settings Placement: Moved Settings out of the island to the top bar across all tabs to keep navigation clean and save screen space.
+- Home Screen Widgets: Added three World Clock widgets — Home country only, Selected country only, and Both Home & Selected countries.
+- Fixed Add Alarm Button: Pinned the Add Alarm button at the top of the Alarms tab so it remains accessible while scrolling.
+- Unlimited Timers & Stopwatches: Removed the 5-timer limit and added unlimited named stopwatches with independent lap tracking.
+- Scrolling UX Fix: Fixed bottom-of-list jerking and upward jump by rendering the floating island as an overlay with stable scroll content padding.

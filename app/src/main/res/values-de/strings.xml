@@ -9,7 +9,7 @@
 
     <!-- First Run Setup -->
     <string name="welcome_title">Willkommen bei Cyclic Alarms</string>
-    <string name="first_run_subtitle">Wählen Sie Ihre Sprache und Ihr Design, um zu beginnen. Sie können diese jederzeit in den Einstellungen ändern.</string>
+    <string name="first_run_subtitle">WÃ¤hlen Sie Ihre Sprache und Ihr Design, um zu beginnen. Sie kÃ¶nnen diese jederzeit in den Einstellungen Ã¤ndern.</string>
     <string name="select_language">Sprache</string>
     <string name="select_theme">Design</string>
     <string name="save_and_continue">Speichern &amp; Weiter</string>
@@ -17,18 +17,18 @@
     <!-- Settings Page -->
     <string name="settings_title">EINSTELLUNGEN</string>
     <string name="setting_language_title">App-Sprache</string>
-    <string name="setting_language_subtitle">Sprache komplett offline ändern</string>
+    <string name="setting_language_subtitle">Sprache komplett offline Ã¤ndern</string>
     <string name="setting_theme_title">Design</string>
     <string name="setting_clock_format_title">Uhrzeitanzeigeformat</string>
-    <string name="setting_clock_format_subtitle">Wählen Sie das Format der Zeitanzeige auf dem Startbildschirm</string>
+    <string name="setting_clock_format_subtitle">WÃ¤hlen Sie das Format der Zeitanzeige auf dem Startbildschirm</string>
     <string name="setting_show_home_clock_title">Live-Uhr auf Startseite anzeigen</string>
     <string name="setting_show_home_clock_subtitle">Live-Uhrzeit und aktuelles Datum unter dem App-Titel anzeigen</string>
     <string name="setting_permissions_title">Berechtigungen &amp; App-Zugriff</string>
-    <string name="setting_permissions_subtitle">Systemzugriff für zuverlässiges Klingeln und Sperrbildschirm-Popups verwalten</string>
-    <string name="about_cyclic_alarms">Über Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Version %1$s • Versionshinweise, Support &amp; Entwickler-Info</string>
-    <string name="tinted">Getönt</string>
-    <string name="pure_white">Reinweiß</string>
+    <string name="setting_permissions_subtitle">Systemzugriff fÃ¼r zuverlÃ¤ssiges Klingeln und Sperrbildschirm-Popups verwalten</string>
+    <string name="about_cyclic_alarms">Ãœber Cyclic Alarms</string>
+    <string name="about_cyclic_alarms_subtitle">Version %1$s â€¢ Versionshinweise, Support &amp; Entwickler-Info</string>
+    <string name="tinted">GetÃ¶nt</string>
+    <string name="pure_white">ReinweiÃŸ</string>
 
     <!-- Theme options -->
     <string name="theme_pure_dark">Tiefschwarz</string>
@@ -42,15 +42,15 @@
 
     <!-- Permissions -->
     <string name="perm_notifications">Benachrichtigungen</string>
-    <string name="perm_notifications_sub">Erforderlich für laute Wecktöne und Banner</string>
+    <string name="perm_notifications_sub">Erforderlich fÃ¼r laute WecktÃ¶ne und Banner</string>
     <string name="perm_exact_alarm">Genaue Wecker-Planung</string>
-    <string name="perm_exact_alarm_sub">Ermöglicht das Auslösen des Weckers zur exakt eingestellten Sekunde</string>
+    <string name="perm_exact_alarm_sub">ErmÃ¶glicht das AuslÃ¶sen des Weckers zur exakt eingestellten Sekunde</string>
     <string name="perm_fullscreen">Vollbild-Weckalarme</string>
-    <string name="perm_fullscreen_sub">Zeigt den Weckbildschirm über dem Sperrbildschirm an</string>
-    <string name="perm_overlay">Über anderen Apps anzeigen</string>
-    <string name="perm_overlay_sub">Erforderlich für das Alarm-Popup auf dem Sperrbildschirm</string>
-    <string name="badge_granted">✓ Gewährt</string>
-    <string name="badge_disabled">⚠ Deaktiviert</string>
+    <string name="perm_fullscreen_sub">Zeigt den Weckbildschirm Ã¼ber dem Sperrbildschirm an</string>
+    <string name="perm_overlay">Ãœber anderen Apps anzeigen</string>
+    <string name="perm_overlay_sub">Erforderlich fÃ¼r das Alarm-Popup auf dem Sperrbildschirm</string>
+    <string name="badge_granted">âœ“ GewÃ¤hrt</string>
+    <string name="badge_disabled">âš  Deaktiviert</string>
     <string name="btn_fix">Beheben</string>
     <string name="btn_fix_now">Jetzt beheben</string>
     <string name="btn_manage">Verwalten</string>
@@ -58,38 +58,38 @@
 
     <!-- Permission Gate Screen -->
     <string name="perm_gate_title">Berechtigungen erforderlich</string>
-    <string name="perm_gate_desc">Cyclic Alarms benötigt diese Systemberechtigungen, um zuverlässig zu wecken. Bitte gewähren Sie alle, um fortzufahren.</string>
+    <string name="perm_gate_desc">Cyclic Alarms benÃ¶tigt diese Systemberechtigungen, um zuverlÃ¤ssig zu wecken. Bitte gewÃ¤hren Sie alle, um fortzufahren.</string>
 
     <!-- Common Actions & Alerts -->
-    <string name="next_alarm_prefix">Nächster:</string>
+    <string name="next_alarm_prefix">NÃ¤chster:</string>
     <string name="no_active_alarms">Keine aktiven Wecker</string>
-    <string name="calculating">Berechne…</string>
+    <string name="calculating">Berechneâ€¦</string>
     <string name="no_alarms_yet">Noch keine Wecker</string>
-    <string name="no_alarms_hint">Tippen Sie auf +, um Ihren ersten zyklischen oder wöchentlichen Wecker zu erstellen.</string>
-    <string name="notif_off_warning">⚠ Benachrichtigungen aus — Wecker klingeln nicht</string>
-    <string name="silent_banner_text">⚡ Wecker klingeln auch im Lautlos- und Nicht-Stören-Modus. Hinweis: Bei ausgeschaltetem Telefon kann kein Wecker klingeln.</string>
-    <string name="delete">Löschen</string>
+    <string name="no_alarms_hint">Tippen Sie auf +, um Ihren ersten zyklischen oder wÃ¶chentlichen Wecker zu erstellen.</string>
+    <string name="notif_off_warning">âš  Benachrichtigungen aus â€” Wecker klingeln nicht</string>
+    <string name="silent_banner_text">âš¡ Wecker klingeln auch im Lautlos- und Nicht-StÃ¶ren-Modus. Hinweis: Bei ausgeschaltetem Telefon kann kein Wecker klingeln.</string>
+    <string name="delete">LÃ¶schen</string>
     <string name="duplicate">Duplizieren</string>
     <string name="edit">Bearbeiten</string>
     <string name="cancel">Abbrechen</string>
     <string name="save">Speichern</string>
-    <string name="clear">Löschen</string>
+    <string name="clear">LÃ¶schen</string>
     <string name="ok">OK</string>
-    <string name="close">Schließen</string>
+    <string name="close">SchlieÃŸen</string>
     <string name="select_all">Alle</string>
     <string name="select_none">Keine</string>
-    <string name="selected_count">%d ausgewählt</string>
-    <string name="back_to_settings">Zurück zu Einstellungen</string>
+    <string name="selected_count">%d ausgewÃ¤hlt</string>
+    <string name="back_to_settings">ZurÃ¼ck zu Einstellungen</string>
 
     <!-- Timer tab -->
-    <string name="timers_header">TIMER (%d/5)</string>
-    <string name="add_timer">Timer hinzufügen</string>
+    <string name="timers_header">TIMER (%d)</string>
+    <string name="add_timer">Timer hinzufÃ¼gen</string>
     <string name="timer_default_name">Timer %d</string>
     <string name="unit_hh">STD</string>
     <string name="unit_mm">MIN</string>
     <string name="unit_ss">SEK</string>
     <string name="times_up">Zeit abgelaufen!</string>
-    <string name="reset">Zurücksetzen</string>
+    <string name="reset">ZurÃ¼cksetzen</string>
     <string name="start">Start</string>
     <string name="pause">Pause</string>
 
@@ -107,43 +107,43 @@
     <string name="dialog_edit_alarm">Wecker bearbeiten</string>
     <string name="alarm_time_section">Weckzeit</string>
     <string name="alarm_label_optional">Bezeichnung (optional)</string>
-    <string name="alarm_label_placeholder">z.B. Frühschicht</string>
+    <string name="alarm_label_placeholder">z.B. FrÃ¼hschicht</string>
     <string name="tab_once">Einmal</string>
     <string name="alarm_once_desc">Klingelt einmal zur eingestellten Zeit und schaltet sich automatisch ab</string>
-    <string name="tab_daily">Täglich</string>
-    <string name="tab_weekly">Wöchentlich</string>
+    <string name="tab_daily">TÃ¤glich</string>
+    <string name="tab_weekly">WÃ¶chentlich</string>
     <string name="tab_monthly">Monatlich</string>
-    <string name="tab_yearly">Jährlich</string>
+    <string name="tab_yearly">JÃ¤hrlich</string>
     <string name="tab_cyclic_days">Zyklische Tage</string>
     <string name="tab_weekly_days">Wochentage</string>
     <string name="repeat_daily_everyday">Jeden Tag</string>
     <string name="repeat_daily_interval">Intervall (Alle N Tage)</string>
     <string name="repeat_monthly_date">Am %s</string>
     <string name="repeat_monthly_day_of_week">Am %1$s %2$s</string>
-    <string name="repeat_monthly_selected_dates">Ausgewählte Daten</string>
+    <string name="repeat_monthly_selected_dates">AusgewÃ¤hlte Daten</string>
     <string name="repeat_yearly_date">Am %1$s %2$s</string>
     <string name="repeat_yearly_day_of_week">Am %1$s %2$s im %3$s</string>
-    <string name="repeat_yearly_selected_months">Am %s der ausgewählten Monate</string>
+    <string name="repeat_yearly_selected_months">Am %s der ausgewÃ¤hlten Monate</string>
     <string name="base_date_label">Basisdatum</string>
-    <string name="select_dates_hint">Tage des Monats zur Wiederholung auswählen:</string>
-    <string name="select_months_hint">Monate zur Wiederholung am %s auswählen:</string>
+    <string name="select_dates_hint">Tage des Monats zur Wiederholung auswÃ¤hlen:</string>
+    <string name="select_months_hint">Monate zur Wiederholung am %s auswÃ¤hlen:</string>
     <string name="sched_monthly_prefix">MONATLICH</string>
-    <string name="sched_yearly_prefix">JÄHRLICH</string>
+    <string name="sched_yearly_prefix">JÃ„HRLICH</string>
     <string name="cyclic_config_section">Zyklische Konfiguration</string>
     <string name="repeat_on_days_section">An Tagen wiederholen</string>
     <string name="every_word">Alle</string>
     <string name="days_word">Tage</string>
     <string name="start_date">Startdatum</string>
     <string name="snooze_duration_section">Schlummerdauer</string>
-    <string name="snooze_duration_hint">Schlummerdauer in Minuten auswählen oder eingeben</string>
+    <string name="snooze_duration_hint">Schlummerdauer in Minuten auswÃ¤hlen oder eingeben</string>
     <string name="custom_colon">Eigener Wert:</string>
     <string name="minutes_word">Minuten</string>
     <string name="alarm_sound_section">Weckton</string>
     <string name="custom_track">Eigene Audiodatei</string>
     <string name="custom_track_sub">Eigener Musiktitel</string>
-    <string name="pick_from_device">Vom Gerät wählen</string>
-    <string name="change_track">Titel ändern</string>
-    <string name="volume_vibration_section">Lautstärke &amp; Vibration</string>
+    <string name="pick_from_device">Vom GerÃ¤t wÃ¤hlen</string>
+    <string name="change_track">Titel Ã¤ndern</string>
+    <string name="volume_vibration_section">LautstÃ¤rke &amp; Vibration</string>
     <string name="vibrate">Vibration</string>
     <string name="save_alarm">Wecker speichern</string>
 
@@ -157,8 +157,8 @@
     <string name="day_su">So</string>
 
     <string name="sched_one_off">EINMALIG</string>
-    <string name="sched_daily">TÄGLICH</string>
-    <string name="sched_mon_fri">MO – FR</string>
+    <string name="sched_daily">TÃ„GLICH</string>
+    <string name="sched_mon_fri">MO â€“ FR</string>
     <string name="sched_weekends">WOCHENENDE</string>
     <string name="sched_cyclic_prefix">ALLE %d TAGE</string>
 
@@ -168,8 +168,8 @@
     <string name="no_history_desc">Beendete und schlummernde Wecker werden hier angezeigt.</string>
 
     <!-- About Subpage -->
-    <string name="about_release_notes_header">ÜBER &amp; VERSIONSNOTIZEN</string>
-    <string name="hero_tagline">Smarte Wecker-App für Schichtdienst, Dienstpläne &amp; wiederkehrende Zyklen</string>
+    <string name="about_release_notes_header">ÃœBER &amp; VERSIONSNOTIZEN</string>
+    <string name="hero_tagline">Smarte Wecker-App fÃ¼r Schichtdienst, DienstplÃ¤ne &amp; wiederkehrende Zyklen</string>
     <string name="support_community_header">SUPPORT &amp; COMMUNITY</string>
     <string name="support_email_title">Feedback, Anregungen oder Fehlerberichte</string>
     <string name="release_history_title">Versionshistorie &amp; Notizen</string>
@@ -177,8 +177,8 @@
     <string name="badge_latest">Neueste</string>
     <string name="badge_current">Aktuelle Version</string>
     <string name="creator_ack_header">ENTWICKLER &amp; DANKSAGUNG</string>
-    <string name="creator_ack_body1">Entwickelt für Schichtarbeiter, Einsatzpersonal und alle, die Wecker mit flexiblen Intervallen jenseits klassischer Wochenmuster benötigen.</string>
-    <string name="creator_ack_body2" formatted="false">100% KI-unterstützte Entwicklung. Keine Tracker. Keine Werbung. 100% kostenlos.</string>
+    <string name="creator_ack_body1">Entwickelt fÃ¼r Schichtarbeiter, Einsatzpersonal und alle, die Wecker mit flexiblen Intervallen jenseits klassischer Wochenmuster benÃ¶tigen.</string>
+    <string name="creator_ack_body2" formatted="false">100% KI-unterstÃ¼tzte Entwicklung. Keine Tracker. Keine Werbung. 100% kostenlos.</string>
 
     <!-- Ringing Screen & Snooze Details -->
     <string name="alarm_ringing_title">WECKER KLINGELT</string>
@@ -189,23 +189,23 @@
     <string name="ringing_btn_snooze">Schlummern</string>
     <string name="ringing_btn_dismiss">Ausschalten</string>
     <string name="ringing_snoozed_info">Geschlummert um %s</string>
-    <string name="ringing_snoozed_subinfo">Geschlummert für %1$dm • Geplant: %2$s</string>
+    <string name="ringing_snoozed_subinfo">Geschlummert fÃ¼r %1$dm â€¢ Geplant: %2$s</string>
     <string name="ringing_original_time">Geplant: %s</string>
     <string name="ringing_snoozed_notif_title">Wecker (Geschlummert): %s</string>
-    <string name="ringing_snoozed_notif_text">Klingelt jetzt • Geschlummert um %1$s für %2$dm</string>
+    <string name="ringing_snoozed_notif_text">Klingelt jetzt â€¢ Geschlummert um %1$s fÃ¼r %2$dm</string>
 
     <!-- Snooze Active Notification -->
     <string name="snooze_notif_title">Wecker geschlummert: %s</string>
-    <string name="snooze_notif_content">Geschlummert um %1$s für %2$dm • Klingelt um %3$s</string>
+    <string name="snooze_notif_content">Geschlummert um %1$s fÃ¼r %2$dm â€¢ Klingelt um %3$s</string>
     <string name="snooze_notif_subtext">Schlummern (%dm)</string>
-    <string name="snooze_notif_big_text">Geschlummert um %1$s für %2$d Min.\nKlingelt um %3$s</string>
+    <string name="snooze_notif_big_text">Geschlummert um %1$s fÃ¼r %2$d Min.\nKlingelt um %3$s</string>
 
     <!-- Conflict Detection Strings -->
     <string name="conflict_dialog_title">Wecker zur gleichen Zeit</string>
-    <string name="conflict_dialog_msg">Ein Wecker für %1$s ist am %2$s%3$s bereits eingerichtet. Trotzdem speichern?</string>
-    <string name="conflict_warning_banner">Hinweis: Ein Wecker existiert bereits für %1$s am %2$s</string>
+    <string name="conflict_dialog_msg">Ein Wecker fÃ¼r %1$s ist am %2$s%3$s bereits eingerichtet. Trotzdem speichern?</string>
+    <string name="conflict_warning_banner">Hinweis: Ein Wecker existiert bereits fÃ¼r %1$s am %2$s</string>
     <string name="btn_save_anyway">Trotzdem speichern</string>
-    <string name="btn_change_time">Zeit ändern</string>
+    <string name="btn_change_time">Zeit Ã¤ndern</string>
 
     <!-- Release Notes Titles -->
     <string name="rel_v1_8_3_title">Versionshinweise v1.8.3</string>
@@ -219,34 +219,34 @@
     <string name="rel_v1_6_5_title">v1.6.5 Versionshinweise</string>
 
         <!-- Release Notes Items v1.8.3 -->
-    <string name="rel_v1_8_3_item1">Zeitkonflikt-Prüfung — Erkennt automatisch, wenn ein Wecker zur gleichen Zeit am selben Tag geplant ist, mit Echtzeit-Warnung und Bestätigungsdialog</string>
-    <string name="rel_v1_8_3_item2">Maximale Bildschirmfläche — App-Titel im Header entfernt und Anzeige des nächsten Weckers in einen ultrakompakten Chip umgewandelt</string>
-    <string name="rel_v1_8_3_item3">Karten- &amp; Listenansicht — Nahtloser Wechsel zwischen kompakten Karten und einer platzsparenden Listenansicht</string>
-    <string name="rel_v1_8_3_item4">Professionelles transparentes Icon — Dunkler quadratischer Hintergrund entfernt, einheitliche Skalierung im Dateimanager, Installer und Launcher</string>
+    <string name="rel_v1_8_3_item1">Zeitkonflikt-PrÃ¼fung â€” Erkennt automatisch, wenn ein Wecker zur gleichen Zeit am selben Tag geplant ist, mit Echtzeit-Warnung und BestÃ¤tigungsdialog</string>
+    <string name="rel_v1_8_3_item2">Maximale BildschirmflÃ¤che â€” App-Titel im Header entfernt und Anzeige des nÃ¤chsten Weckers in einen ultrakompakten Chip umgewandelt</string>
+    <string name="rel_v1_8_3_item3">Karten- &amp; Listenansicht â€” Nahtloser Wechsel zwischen kompakten Karten und einer platzsparenden Listenansicht</string>
+    <string name="rel_v1_8_3_item4">Professionelles transparentes Icon â€” Dunkler quadratischer Hintergrund entfernt, einheitliche Skalierung im Dateimanager, Installer und Launcher</string>
 
     <!-- Release Notes Items v1.8.2 -->
-    <string name="rel_v1_8_2_item1">F-Droid Auto-Update-Kompatibilität — Versionscode auf 10-stelliges Format aktualisiert für nahtlose automatische Updates via F-Droid Bot</string>
-    <string name="rel_v1_8_2_item2">Stabilität &amp; Wartung — interne Stabilitätsverbesserungen und Bereinigung der Release-Pipeline</string>
+    <string name="rel_v1_8_2_item1">F-Droid Auto-Update-KompatibilitÃ¤t â€” Versionscode auf 10-stelliges Format aktualisiert fÃ¼r nahtlose automatische Updates via F-Droid Bot</string>
+    <string name="rel_v1_8_2_item2">StabilitÃ¤t &amp; Wartung â€” interne StabilitÃ¤tsverbesserungen und Bereinigung der Release-Pipeline</string>
 
     <!-- Release Notes Items v1.8.1 -->
-    <string name="rel_v1_8_1_item1">Sauberer Startbildschirm-Header — Markenname, Live-Uhr und Datum durch den klaren App-Titel \"Cyclic Alarms\" ersetzt</string>
-    <string name="rel_v1_8_1_item2">Leistungsoptimierung — Kontinuierlichen Hintergrund-Uhrenticker entfernt, um Akku und CPU zu schonen</string>
+    <string name="rel_v1_8_1_item1">Sauberer Startbildschirm-Header â€” Markenname, Live-Uhr und Datum durch den klaren App-Titel \"Cyclic Alarms\" ersetzt</string>
+    <string name="rel_v1_8_1_item2">Leistungsoptimierung â€” Kontinuierlichen Hintergrund-Uhrenticker entfernt, um Akku und CPU zu schonen</string>
 
         <!-- Release Notes Items v1.8 -->
-    <string name="rel_v1_8_item1">Wecker duplizieren — Bestehende Wecker zeitsparend kopieren und vor dem Speichern beliebige Einstellungen anpassen</string>
-    <string name="rel_v1_8_item2">Nahtloses Edge-to-Edge-Layout — Das leere Farbband über der Navigationsleiste wurde entfernt für ein klares, randloses Design</string>
+    <string name="rel_v1_8_item1">Wecker duplizieren â€” Bestehende Wecker zeitsparend kopieren und vor dem Speichern beliebige Einstellungen anpassen</string>
+    <string name="rel_v1_8_item2">Nahtloses Edge-to-Edge-Layout â€” Das leere Farbband Ã¼ber der Navigationsleiste wurde entfernt fÃ¼r ein klares, randloses Design</string>
 
     <!-- Release Notes Items v1.7.3 -->
-    <string name="rel_v1_7_3_item1">Einmalige Alarm-Option — Wecker ganz einfach so einstellen, dass er nur einmal klingelt und sich nach dem Auslösen automatisch ausschaltet</string>
-    <string name="rel_v1_7_3_item2">Timer-Behebungen — %d-Anzeigefehler behoben und automatische sequenzielle Neunummerierung verbleibender Timer beim Löschen</string>
+    <string name="rel_v1_7_3_item1">Einmalige Alarm-Option â€” Wecker ganz einfach so einstellen, dass er nur einmal klingelt und sich nach dem AuslÃ¶sen automatisch ausschaltet</string>
+    <string name="rel_v1_7_3_item2">Timer-Behebungen â€” %d-Anzeigefehler behoben und automatische sequenzielle Neunummerierung verbleibender Timer beim LÃ¶schen</string>
 
         <!-- Release Notes Items v1.7.2 -->
-    <string name="rel_v1_7_2_item1">Timer-Sperrbildschirm-Korrektur — Das Stoppen eines klingelnden Timers stellt den ursprünglichen Sperrbildschirm sofort wieder her</string>
-    <string name="rel_v1_7_2_item2">Keine doppelten Benachrichtigungen — Redundante Benachrichtigungsbanner werden unterdrückt, während der Vollbild-Timer aktiv ist</string>
+    <string name="rel_v1_7_2_item1">Timer-Sperrbildschirm-Korrektur â€” Das Stoppen eines klingelnden Timers stellt den ursprÃ¼nglichen Sperrbildschirm sofort wieder her</string>
+    <string name="rel_v1_7_2_item2">Keine doppelten Benachrichtigungen â€” Redundante Benachrichtigungsbanner werden unterdrÃ¼ckt, wÃ¤hrend der Vollbild-Timer aktiv ist</string>
 
     <!-- Release Notes Items v1.7.1 -->
-    <string name="rel_v1_7_1_item1">Konsistentes 12h-/24h-Zeitformat — Alarmzeiten in Dashboard-Liste, Dialogen, Vorschau und Benachrichtigungen folgen strikt dem gewählten Zeitformat</string>
-    <string name="rel_v1_7_1_item2">Flexible Wiederholungs-Engine — Unterstützung für tägliche, wöchentliche, monatliche (z. B. am 20., 3. Dienstag, ausgewählte Tage) und jährliche Zyklen (z. B. 20. Okt, 3. Dienstag im Okt, ausgewählte Monate)</string>
+    <string name="rel_v1_7_1_item1">Konsistentes 12h-/24h-Zeitformat â€” Alarmzeiten in Dashboard-Liste, Dialogen, Vorschau und Benachrichtigungen folgen strikt dem gewÃ¤hlten Zeitformat</string>
+    <string name="rel_v1_7_1_item2">Flexible Wiederholungs-Engine â€” UnterstÃ¼tzung fÃ¼r tÃ¤gliche, wÃ¶chentliche, monatliche (z. B. am 20., 3. Dienstag, ausgewÃ¤hlte Tage) und jÃ¤hrliche Zyklen (z. B. 20. Okt, 3. Dienstag im Okt, ausgewÃ¤hlte Monate)</string>
     <string name="rel_v1_6_4_title">Versionshinweise v1.6.4</string>
     <string name="rel_v1_6_3_title">Versionshinweise v1.6.3</string>
     <string name="rel_v1_6_2_title">Versionshinweise v1.6.2</string>
@@ -257,112 +257,112 @@
     <string name="rel_v1_3_title">Versionshinweise v1.3</string>
     <string name="rel_v1_2_title">Versionshinweise v1.2</string>
     <string name="rel_v1_1_title">Versionshinweise v1.1</string>
-    <string name="rel_v1_0_title">Erste Veröffentlichung v1.0</string>
+    <string name="rel_v1_0_title">Erste VerÃ¶ffentlichung v1.0</string>
 
     <!-- Release Notes Items v1.7 -->
-    <string name="rel_v1_7_item1">Live-Schlummerbenachrichtigung — Live-Countdown der verbleibenden Zeit, Schlummerzeitpunkt und Dauer mit Direkt-Verwerfen</string>
-    <string name="rel_v1_7_item2">Erweiterter Weckbildschirm — Vollbildanzeige zeigt aktuelle Uhrzeit und genauen Schlummerzeitpunkt</string>
+    <string name="rel_v1_7_item1">Live-Schlummerbenachrichtigung â€” Live-Countdown der verbleibenden Zeit, Schlummerzeitpunkt und Dauer mit Direkt-Verwerfen</string>
+    <string name="rel_v1_7_item2">Erweiterter Weckbildschirm â€” Vollbildanzeige zeigt aktuelle Uhrzeit und genauen Schlummerzeitpunkt</string>
 
     <!-- Release Notes Items v1.6.5 -->
-    <string name="rel_v1_6_5_item1">Korrektur für einmalige Wecker — einmalige Wecker deaktivieren sich nun nach dem Klingeln und Ausschalten automatisch, wodurch unerwünschtes tägliches Klingeln verhindert wird</string>
+    <string name="rel_v1_6_5_item1">Korrektur fÃ¼r einmalige Wecker â€” einmalige Wecker deaktivieren sich nun nach dem Klingeln und Ausschalten automatisch, wodurch unerwÃ¼nschtes tÃ¤gliches Klingeln verhindert wird</string>
 
     <!-- Release Notes Items v1.6.4 -->
-    <string name="rel_v1_6_4_item1">Vollständige Offline-Lokalisierung — komplette Übersetzung über alle Ansichten, Registerkarten, Dialoge, Timer, Stoppuhr, Einstellungen, Versionshinweise und Klingelansicht in 11 Sprachen</string>
-    <string name="rel_v1_6_4_item2">Prioritäre Sprachauswahl beim Start — Dialog wird sofort vor den Systemberechtigungen angezeigt</string>
-    <string name="rel_v1_6_4_item3">Einheitliche Standardziffern — Zahlen bleiben in allen Übersetzungen strikt 1, 2, 3 für optimale Lesbarkeit</string>
+    <string name="rel_v1_6_4_item1">VollstÃ¤ndige Offline-Lokalisierung â€” komplette Ãœbersetzung Ã¼ber alle Ansichten, Registerkarten, Dialoge, Timer, Stoppuhr, Einstellungen, Versionshinweise und Klingelansicht in 11 Sprachen</string>
+    <string name="rel_v1_6_4_item2">PrioritÃ¤re Sprachauswahl beim Start â€” Dialog wird sofort vor den Systemberechtigungen angezeigt</string>
+    <string name="rel_v1_6_4_item3">Einheitliche Standardziffern â€” Zahlen bleiben in allen Ãœbersetzungen strikt 1, 2, 3 fÃ¼r optimale Lesbarkeit</string>
 
     <!-- Release Notes Items v1.6.3 -->
-    <string name="rel_v1_6_3_item1">Mehrsprachige Grundlage — Sprachwähler in der App und 11 Offline-Sprachpakete</string>
-    <string name="rel_v1_6_3_item2">Ersteinrichtungs-Dialog — bevorzugte Sprache und Design direkt bei der Installation wählen</string>
-    <string name="rel_v1_6_3_item3">In-App-Spracheinstellungen — Anzeige-Sprache jederzeit flexibel in den Einstellungen anpassen</string>
+    <string name="rel_v1_6_3_item1">Mehrsprachige Grundlage â€” SprachwÃ¤hler in der App und 11 Offline-Sprachpakete</string>
+    <string name="rel_v1_6_3_item2">Ersteinrichtungs-Dialog â€” bevorzugte Sprache und Design direkt bei der Installation wÃ¤hlen</string>
+    <string name="rel_v1_6_3_item3">In-App-Spracheinstellungen â€” Anzeige-Sprache jederzeit flexibel in den Einstellungen anpassen</string>
 
     <!-- Release Notes Items v1.6.2 -->
-    <string name="rel_v1_6_2_item1">Android 9-Kompatibilität — Behebung unerwarteter Schließungen auf Android 9 und älteren Versionen</string>
-    <string name="rel_v1_6_2_item2">Hintergrunddienst-Schutz — abgesicherte Vordergrundbenachrichtigungen für unterbrechungsfreie Zeitmessung</string>
-    <string name="rel_v1_6_2_item3">Sofortiger Timer-Alarmstopp — Tippen auf Löschen oder Zurücksetzen beendet den Klingelton sofort</string>
-    <string name="rel_v1_6_2_item4">Intelligente Benachrichtigungsnavigation — Titel zeigt Timer oder Stoppuhr und öffnet die aktive Registerkarte</string>
-    <string name="rel_v1_6_2_item5">Sicherer Alarmlebenszyklus — sofortiges Schließen und Rückkehr zum Sperrbildschirm</string>
+    <string name="rel_v1_6_2_item1">Android 9-KompatibilitÃ¤t â€” Behebung unerwarteter SchlieÃŸungen auf Android 9 und Ã¤lteren Versionen</string>
+    <string name="rel_v1_6_2_item2">Hintergrunddienst-Schutz â€” abgesicherte Vordergrundbenachrichtigungen fÃ¼r unterbrechungsfreie Zeitmessung</string>
+    <string name="rel_v1_6_2_item3">Sofortiger Timer-Alarmstopp â€” Tippen auf LÃ¶schen oder ZurÃ¼cksetzen beendet den Klingelton sofort</string>
+    <string name="rel_v1_6_2_item4">Intelligente Benachrichtigungsnavigation â€” Titel zeigt Timer oder Stoppuhr und Ã¶ffnet die aktive Registerkarte</string>
+    <string name="rel_v1_6_2_item5">Sicherer Alarmlebenszyklus â€” sofortiges SchlieÃŸen und RÃ¼ckkehr zum Sperrbildschirm</string>
 
     <!-- Release Notes Items v1.6.1 -->
-    <string name="rel_v1_6_1_item1">F-Droid-Konformität — saubere Open-Source-Metadaten, Apache-2.0-Lizenz, ohne Netzwerk-Prüfungen</string>
-    <string name="rel_v1_6_1_item2">Berechtigungsübersicht — vereinfachte Schnittstelle für Systemberechtigungen</string>
+    <string name="rel_v1_6_1_item1">F-Droid-KonformitÃ¤t â€” saubere Open-Source-Metadaten, Apache-2.0-Lizenz, ohne Netzwerk-PrÃ¼fungen</string>
+    <string name="rel_v1_6_1_item2">BerechtigungsÃ¼bersicht â€” vereinfachte Schnittstelle fÃ¼r Systemberechtigungen</string>
 
     <!-- Release Notes Items v1.6 -->
-    <string name="rel_v1_6_item1">Dauerhafte Hintergrundbenachrichtigung — Benachrichtigung kann während des Laufs nicht weggewischt werden, mit \'Alles stoppen\'-Button</string>
-    <string name="rel_v1_6_item2">Kontrast im Hell-Modus — Weckzeiten mit kräftigen, kontrastreichen Farben</string>
-    <string name="rel_v1_6_item3">Abgestimmte Tönung im Hell-Modus — grau-blauer Hintergrund für effektivere Helligkeitsregelung</string>
+    <string name="rel_v1_6_item1">Dauerhafte Hintergrundbenachrichtigung â€” Benachrichtigung kann wÃ¤hrend des Laufs nicht weggewischt werden, mit \'Alles stoppen\'-Button</string>
+    <string name="rel_v1_6_item2">Kontrast im Hell-Modus â€” Weckzeiten mit krÃ¤ftigen, kontrastreichen Farben</string>
+    <string name="rel_v1_6_item3">Abgestimmte TÃ¶nung im Hell-Modus â€” grau-blauer Hintergrund fÃ¼r effektivere Helligkeitsregelung</string>
 
     <!-- Release Notes Items v1.5 -->
-    <string name="rel_v1_5_item1">Gespeicherter Lieblingstitel — zuletzt gewählte Musikdatei wird automatisch für neue Alarme übernommen</string>
-    <string name="rel_v1_5_item2">Mehrere Timer — bis zu 5 unabhängige Countdown-Timer gleichzeitig ausführen</string>
-    <string name="rel_v1_5_item3">Pure Dark-Modus — echtes AMOLED-Schwarz für maximale Energieeinsparung auf OLED-Displays</string>
-    <string name="rel_v1_5_item4">Helligkeitsregler im Hell-Modus — Hintergrund von getönt bis reinweiß stufenlos anpassen</string>
-    <string name="rel_v1_5_item5">Hintergrund-Timer &amp; Stoppuhr — laufen dank Vordergrunddienst zuverlässig weiter</string>
-    <string name="rel_v1_5_item6">Klingeln bei Stumm &amp; Nicht stören — Alarme umgehen die Ruftonlautstärke</string>
+    <string name="rel_v1_5_item1">Gespeicherter Lieblingstitel â€” zuletzt gewÃ¤hlte Musikdatei wird automatisch fÃ¼r neue Alarme Ã¼bernommen</string>
+    <string name="rel_v1_5_item2">Mehrere Timer â€” bis zu 5 unabhÃ¤ngige Countdown-Timer gleichzeitig ausfÃ¼hren</string>
+    <string name="rel_v1_5_item3">Pure Dark-Modus â€” echtes AMOLED-Schwarz fÃ¼r maximale Energieeinsparung auf OLED-Displays</string>
+    <string name="rel_v1_5_item4">Helligkeitsregler im Hell-Modus â€” Hintergrund von getÃ¶nt bis reinweiÃŸ stufenlos anpassen</string>
+    <string name="rel_v1_5_item5">Hintergrund-Timer &amp; Stoppuhr â€” laufen dank Vordergrunddienst zuverlÃ¤ssig weiter</string>
+    <string name="rel_v1_5_item6">Klingeln bei Stumm &amp; Nicht stÃ¶ren â€” Alarme umgehen die RuftonlautstÃ¤rke</string>
 
     <!-- Release Notes Items v1.4 -->
-    <string name="rel_v1_4_item1">Offizieller Paketname — aktualisiert auf com.beemasfincon.cyclicalarms</string>
-    <string name="rel_v1_4_item2">Zuverlässigkeitsverbesserungen — optimierte Weckzeitplanung und Lifecycle-Verwaltung</string>
+    <string name="rel_v1_4_item1">Offizieller Paketname â€” aktualisiert auf com.beemasfincon.cyclicalarms</string>
+    <string name="rel_v1_4_item2">ZuverlÃ¤ssigkeitsverbesserungen â€” optimierte Weckzeitplanung und Lifecycle-Verwaltung</string>
 
     <!-- Release Notes Items v1.3 -->
-    <string name="rel_v1_3_item1">Timer — Countdown mit Fortschrittsring, Schnellwahltasten (1m–30m) und Ton-/Vibrationsalarm</string>
-    <string name="rel_v1_3_item2">Stoppuhr — Zeitmessung mit Runden, Hervorhebung der schnellsten/langsamsten Runden und Tastentönen</string>
-    <string name="rel_v1_3_item3">Strikte Sperrbildschirm-Privatsphäre — Anzeige über der Bildschirmsperre nur bei aktivem Klingeln</string>
-    <string name="rel_v1_3_item4">Navigation mit 4 Registerkarten — Alarme, Timer, Stoppuhr, Einstellungen mit Über-Seite</string>
-    <string name="rel_v1_3_item5">Zyklisch als Standard — neue Alarme öffnen direkt die Registerkarte Zyklische Tage</string>
-    <string name="rel_v1_3_item6">Symbolanpassung — App-Icon wird auf dem Launcher nicht mehr beschnitten dargestellt</string>
+    <string name="rel_v1_3_item1">Timer â€” Countdown mit Fortschrittsring, Schnellwahltasten (1mâ€“30m) und Ton-/Vibrationsalarm</string>
+    <string name="rel_v1_3_item2">Stoppuhr â€” Zeitmessung mit Runden, Hervorhebung der schnellsten/langsamsten Runden und TastentÃ¶nen</string>
+    <string name="rel_v1_3_item3">Strikte Sperrbildschirm-PrivatsphÃ¤re â€” Anzeige Ã¼ber der Bildschirmsperre nur bei aktivem Klingeln</string>
+    <string name="rel_v1_3_item4">Navigation mit 4 Registerkarten â€” Alarme, Timer, Stoppuhr, Einstellungen mit Ãœber-Seite</string>
+    <string name="rel_v1_3_item5">Zyklisch als Standard â€” neue Alarme Ã¶ffnen direkt die Registerkarte Zyklische Tage</string>
+    <string name="rel_v1_3_item6">Symbolanpassung â€” App-Icon wird auf dem Launcher nicht mehr beschnitten dargestellt</string>
 
     <!-- Release Notes Items v1.2 -->
-    <string name="rel_v1_2_item1">Spiral-Skizzen-Symbol — symmetrischer Bleistiftskizzen-Wecker als App-Icon</string>
-    <string name="rel_v1_2_item2">Individuelle Schlummerdauer — Schlummerzeit für jeden Wecker separat festlegen</string>
-    <string name="rel_v1_2_item3">Natives Klingeln auf Sperrbildschirm — saubere Alarmierung ohne vorherige PIN-Eingabe</string>
-    <string name="rel_v1_2_item4">Strukturierte Navigation — übersichtliches 4-Reiter-Layout</string>
-    <string name="rel_v1_2_item5">12h / 24h Uhrzeitformat — wählen Sie Ihr bevorzugtes Format mit AM/PM</string>
-    <string name="rel_v1_2_item6">Jahresanzeige im Datum — Startbildschirm zeigt das vollständige Jahr (z.B. Sa, 5. Sep 2026)</string>
-    <string name="rel_v1_2_item7">Designauswahl beim ersten Start — optimale Sichtbarkeit der Statusleistensymbole</string>
-    <string name="rel_v1_2_item8">In-App-Berechtigungsmanager — direkte Kontrolle aller wichtigen Systemzugriffe</string>
-    <string name="rel_v1_2_item9">Support &amp; Community-Karte — direkter Draht für Feedback und Fehlerberichte</string>
+    <string name="rel_v1_2_item1">Spiral-Skizzen-Symbol â€” symmetrischer Bleistiftskizzen-Wecker als App-Icon</string>
+    <string name="rel_v1_2_item2">Individuelle Schlummerdauer â€” Schlummerzeit fÃ¼r jeden Wecker separat festlegen</string>
+    <string name="rel_v1_2_item3">Natives Klingeln auf Sperrbildschirm â€” saubere Alarmierung ohne vorherige PIN-Eingabe</string>
+    <string name="rel_v1_2_item4">Strukturierte Navigation â€” Ã¼bersichtliches 4-Reiter-Layout</string>
+    <string name="rel_v1_2_item5">12h / 24h Uhrzeitformat â€” wÃ¤hlen Sie Ihr bevorzugtes Format mit AM/PM</string>
+    <string name="rel_v1_2_item6">Jahresanzeige im Datum â€” Startbildschirm zeigt das vollstÃ¤ndige Jahr (z.B. Sa, 5. Sep 2026)</string>
+    <string name="rel_v1_2_item7">Designauswahl beim ersten Start â€” optimale Sichtbarkeit der Statusleistensymbole</string>
+    <string name="rel_v1_2_item8">In-App-Berechtigungsmanager â€” direkte Kontrolle aller wichtigen Systemzugriffe</string>
+    <string name="rel_v1_2_item9">Support &amp; Community-Karte â€” direkter Draht fÃ¼r Feedback und Fehlerberichte</string>
 
     <!-- Release Notes Items v1.1 -->
     <string name="rel_v1_1_item1">Dunkel / Hell / System-Design in den Einstellungen</string>
     <string name="rel_v1_1_item2">Weckereditor startet mit der aktuellen Uhrzeit</string>
     <string name="rel_v1_1_item3">Minutenauswahl dauerhaft sichtbar</string>
-    <string name="rel_v1_1_item4">Neuer hoher Alarmton — lauter Zweiton-Weckruf</string>
-    <string name="rel_v1_1_item5">Standardlautstärke für neue Wecker auf Maximum</string>
+    <string name="rel_v1_1_item4">Neuer hoher Alarmton â€” lauter Zweiton-Weckruf</string>
+    <string name="rel_v1_1_item5">StandardlautstÃ¤rke fÃ¼r neue Wecker auf Maximum</string>
     <string name="rel_v1_1_item6">Beema\'s FINCON-Signatur auf dem Startbildschirm</string>
 
     <!-- Release Notes Items v1.0 -->
-    <string name="rel_v1_0_item1">Zyklische Alarme — Wecken alle N Tage ab einem Startdatum</string>
-    <string name="rel_v1_0_item2">Wöchentliche Alarme — beliebige Wochentage frei kombinierbar</string>
-    <string name="rel_v1_0_item3">7 integrierte Synthesizer-Sounds und Unterstützung eigener Audiodateien</string>
+    <string name="rel_v1_0_item1">Zyklische Alarme â€” Wecken alle N Tage ab einem Startdatum</string>
+    <string name="rel_v1_0_item2">WÃ¶chentliche Alarme â€” beliebige Wochentage frei kombinierbar</string>
+    <string name="rel_v1_0_item3">7 integrierte Synthesizer-Sounds und UnterstÃ¼tzung eigener Audiodateien</string>
     <string name="rel_v1_0_item4">Einstellbares Schlummern und Vibration</string>
-    <string name="rel_v1_0_item5">Alarmverlauf mit Löschfunktion</string>
+    <string name="rel_v1_0_item5">Alarmverlauf mit LÃ¶schfunktion</string>
 
     <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
     <string name="rename_timer_title">Timer umbenennen</string>
     <string name="widget_name">Cyclic Alarms Widget</string>
-    <string name="widget_description">Zeigt den nächsten Wecker sowie Schnellzugriffe für Timer und Stoppuhr</string>
-    <string name="widget_next_alarm_label">Nächster Wecker</string>
+    <string name="widget_description">Zeigt den nÃ¤chsten Wecker sowie Schnellzugriffe fÃ¼r Timer und Stoppuhr</string>
+    <string name="widget_next_alarm_label">NÃ¤chster Wecker</string>
     <string name="widget_tap_to_manage">Tippen zum Verwalten</string>
     <string name="widget_refresh">Aktualisieren</string>
-    <string name="tile_next_alarm">Nächster Wecker</string>
+    <string name="tile_next_alarm">NÃ¤chster Wecker</string>
     <string name="tile_no_alarm">Kein Wecker</string>
-    <string name="tile_tap_to_open">Tippen zum Öffnen</string>
-    <string name="tile_running">Läuft</string>
+    <string name="tile_tap_to_open">Tippen zum Ã–ffnen</string>
+    <string name="tile_running">LÃ¤uft</string>
     <string name="tile_paused">Pausiert</string>
     <string name="rel_v1_8_4_title">Versionshinweise v1.8.4</string>
-    <string name="rel_v1_8_4_item1">Startbildschirm-Widget — zeigt den nächsten Wecker mit Schnellzugriffen auf Wecker, Timer &amp; Stoppuhr</string>
-    <string name="rel_v1_8_4_item2">Schnelleinstellungen-Kacheln — Kacheln in der Benachrichtigungsleiste für Wecker, Timer und Stoppuhr</string>
-    <string name="rel_v1_8_4_item3">Timer umbenennen — tippe auf jeden Timer-Namen für eine eigene Bezeichnung</string>
-    <string name="rel_v1_8_4_item4">Benachrichtigungs- &amp; Audio-Fix — kein Standard-Benachrichtigungston bei klingelndem Timer und keine verbleibenden Inaktiv-Meldungen</string>
-    <string name="setting_timer_auto_open_title">App bei Timer-Ende automatisch öffnen</string>
+    <string name="rel_v1_8_4_item1">Startbildschirm-Widget â€” zeigt den nÃ¤chsten Wecker mit Schnellzugriffen auf Wecker, Timer &amp; Stoppuhr</string>
+    <string name="rel_v1_8_4_item2">Schnelleinstellungen-Kacheln â€” Kacheln in der Benachrichtigungsleiste fÃ¼r Wecker, Timer und Stoppuhr</string>
+    <string name="rel_v1_8_4_item3">Timer umbenennen â€” tippe auf jeden Timer-Namen fÃ¼r eine eigene Bezeichnung</string>
+    <string name="rel_v1_8_4_item4">Benachrichtigungs- &amp; Audio-Fix â€” kein Standard-Benachrichtigungston bei klingelndem Timer und keine verbleibenden Inaktiv-Meldungen</string>
+    <string name="setting_timer_auto_open_title">App bei Timer-Ende automatisch Ã¶ffnen</string>
     <string name="setting_timer_auto_open_subtitle">Beim Ablauf eines Timers automatisch zur App wechseln; sonst nur klingeln mit klickbarer Benachrichtigung</string>
 
     <!-- v2.0 UI & UX Polish -->
     <string name="rel_v2_0_title">Versionshinweise v2.0</string>
-    <string name="rel_v2_0_item1">Schwebende Navigationsleiste — kompakte Icon-Insel unten ohne Textbeschriftung</string>
-    <string name="rel_v2_0_item2">Sanfter Scroll-Fade — weicher Übergang am unteren Rand zeigt an, dass weiterer Inhalt folgt</string>
-    <string name="rel_v2_0_item3">Klarere Intervall-Anzeige — \'ZYKLISCH · ALLE 3 TAGE\' zu \'ALLE 3 TAGE\' vereinfacht</string>
+    <string name="rel_v2_0_item1">Schwebende Navigationsleiste â€” kompakte Icon-Insel unten ohne Textbeschriftung</string>
+    <string name="rel_v2_0_item2">Sanfter Scroll-Fade â€” weicher Ãœbergang am unteren Rand zeigt an, dass weiterer Inhalt folgt</string>
+    <string name="rel_v2_0_item3">Klarere Intervall-Anzeige â€” \'ZYKLISCH Â· ALLE 3 TAGE\' zu \'ALLE 3 TAGE\' vereinfacht</string>
 
     <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
     <string name="whats_new_title">Neuigkeiten in v2.1</string>
@@ -377,15 +377,15 @@
     <string name="setting_cat_general">ALLGEMEIN</string>
     <string name="setting_cat_appearance">DARSTELLUNG</string>
     <string name="setting_cat_behavior">TIMER &amp; HINWEISE</string>
-    <string name="setting_cat_about">ÜBER</string>
+    <string name="setting_cat_about">ÃœBER</string>
     <string name="rel_v2_1_title">v2.1</string>
-    <string name="rel_v2_1_item1">Neuigkeiten-Bildschirm — erscheint direkt nach Installation oder Update vor Berechtigungsanfragen</string>
-    <string name="rel_v2_1_item2">Alle N Wochen / Monate / Jahre — benutzerdefinierte Intervalle für wöchentliche, monatliche und jährliche Wecker</string>
-    <string name="rel_v2_1_item3">Gruppierte Einstellungen — logische Kategorien mit Über-Bereich ganz unten</string>
-    <string name="rel_v2_1_item4">F-Droid-Hinweis — Hinweis zu möglichen Verzögerungen beim Signieren und Veröffentlichen</string>
+    <string name="rel_v2_1_item1">Neuigkeiten-Bildschirm â€” erscheint direkt nach Installation oder Update vor Berechtigungsanfragen</string>
+    <string name="rel_v2_1_item2">Alle N Wochen / Monate / Jahre â€” benutzerdefinierte Intervalle fÃ¼r wÃ¶chentliche, monatliche und jÃ¤hrliche Wecker</string>
+    <string name="rel_v2_1_item3">Gruppierte Einstellungen â€” logische Kategorien mit Ãœber-Bereich ganz unten</string>
+    <string name="rel_v2_1_item4">F-Droid-Hinweis â€” Hinweis zu mÃ¶glichen VerzÃ¶gerungen beim Signieren und VerÃ¶ffentlichen</string>
     <string name="setting_desc_general">App-Sprache &amp; Offline-Lokalisierung</string>
     <string name="setting_desc_appearance">Design, Helligkeit, 12/24-Std.-Format &amp; Startbildschirm-Uhr</string>
-    <string name="setting_desc_behavior">Auto-Öffnen-Verhalten bei abgelaufenem Timer</string>
+    <string name="setting_desc_behavior">Auto-Ã–ffnen-Verhalten bei abgelaufenem Timer</string>
     <string name="setting_desc_permissions">Benachrichtigungen, exakte Wecker, Vollbild &amp; Einblendung</string>
     <string name="recurrence_section_title">Wiederholung</string>
     <string name="recurrence_repeat">Wiederholen</string>
@@ -400,22 +400,22 @@
     <string name="check_for_updates_title">Nach Updates suchen</string>
     <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
     <string name="btn_check_updates">Nach Updates suchen</string>
-    <string name="update_checking">Suche auf F-Droid…</string>
+    <string name="update_checking">Suche auf F-Droidâ€¦</string>
     <string name="update_up_to_date">Du nutzt die neueste Version.</string>
-    <string name="update_available_title">Update verfügbar</string>
+    <string name="update_available_title">Update verfÃ¼gbar</string>
     <string name="update_available_msg">Version %s is available on F-Droid.</string>
     <string name="update_ready_title">Update bereit zur Installation</string>
     <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
-    <string name="update_downloading">Downloading APK from F-Droid…</string>
+    <string name="update_downloading">Downloading APK from F-Droidâ€¦</string>
     <string name="btn_download">Herunterladen</string>
     <string name="btn_install_now">Jetzt installieren</string>
-    <string name="btn_later">Später</string>
+    <string name="btn_later">SpÃ¤ter</string>
     <string name="setting_auto_check_updates_title">Beim Start nach Updates suchen</string>
     <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
     <string name="setting_auto_download_updates_title">Updates automatisch laden</string>
     <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
     <string name="rel_v2_3_title">v2.3 (Aktuelle Version)</string>
-    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
-    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
-    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker â€” check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download â€” automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish â€” distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
 </resources>

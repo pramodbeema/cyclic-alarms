@@ -49,10 +49,13 @@
   - **Yearly**: Recur annually on fixed calendar dates or ordinal weekday expressions.
 - ⚠️ **Duplicate Time Collision Detection**: Proactive 365-day projection checks to identify overlapping alarms on matching dates with non-blocking confirmation dialogs.
 - 📐 **Adaptive UI Density**: Seamless toggle between rich visual Cards and ultra-dense List view (~58dp) with SharedPreferences persistence.
-- ⏱️ **Multi-Timer & Stopwatch System**:
-  - Run up to 5 concurrent timers with individual progress tracking.
-  - Millisecond-precision stopwatch with lap delta analysis.
+- ⏱️ **Unlimited Multi-Timer & Multi-Stopwatch System**:
+  - Create unlimited concurrent timers with individual progress tracking and custom labels.
+  - Create unlimited named stopwatches with millisecond precision and independent lap delta analysis.
   - Background execution powered by persistent, non-dismissible Foreground Services.
+- 🌍 **Offline World Clock & Widgets**:
+  - Dedicated World Clock tab to view your home country and selected countries' live times offline with time differences and day offsets.
+  - Three home screen widgets: Home country only, Selected country only, and Dual (Home & Selected).
 - 🔔 **Snooze Engine & Dynamic Notifications**: Real-time ticking down countdown notifications with immediate action buttons.
 - 🎨 **Display & Theming**:
   - True AMOLED pure black theme (`#000000`) for maximum power efficiency on OLED panels.
@@ -248,6 +251,14 @@ Cyclic Alarms is built directly from source by the F-Droid build server using re
 ---
 
 ## 📝 Changelog
+
+### v2.9
+- 🌍 **World Clock Tab in Island**: Added a dedicated **World Clock** tab to the floating island to view your home country and selected countries' live times offline, complete with a searchable city/country catalog, time differences, and day indicators.
+- ⚙️ **Streamlined Settings Placement**: Moved **Settings** out of the floating island to the top bar across every tab so navigation remains clean and spacious.
+- 🧩 **Three World Clock Home Screen Widgets**: Choose from **Home Country only**, **Selected Country only**, or **Both Home & Selected** live home screen widgets powered by battery-free `TextClock`.
+- ➕ **Fixed Add Alarm Button**: Pinned the **Add Alarm** button at the top of the Alarms tab so it stays accessible while scrolling.
+- ♾️ **Unlimited Timers & Stopwatches**: Removed the 5-timer cap and added support for creating unlimited named stopwatches with independent lap tables.
+- 🧈 **Smooth Scrolling Fix**: Eliminated bottom-of-list jerking and upward repositioning by rendering the floating island as an overlay with stable scroll content padding.
 
 ### v2.8
 - 📁 **Alarm Group Isolation**: Alarms added to a group now appear only inside that group, keeping the main alarm list clean and clutter-free.
