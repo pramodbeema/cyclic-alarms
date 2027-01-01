@@ -9,9 +9,12 @@ import android.service.quicksettings.TileService
 import com.example.tile.NextAlarmTileService
 import com.example.tile.QuickTimerTileService
 import com.example.tile.StopwatchTileService
+import com.example.widget.ClockMinimalWidgetProvider
+import com.example.widget.ClockStackedWidgetProvider
 import com.example.widget.CyclicAlarmWidgetProvider
 import com.example.widget.WorldClockDualWidgetProvider
 import com.example.widget.WorldClockHomeWidgetProvider
+import com.example.widget.WorldClockMultiWidgetProvider
 import com.example.widget.WorldClockSelectedWidgetProvider
 
 /**
@@ -32,7 +35,10 @@ object WidgetTileSyncHelper {
                 CyclicAlarmWidgetProvider::class.java,
                 WorldClockHomeWidgetProvider::class.java,
                 WorldClockSelectedWidgetProvider::class.java,
-                WorldClockDualWidgetProvider::class.java
+                WorldClockDualWidgetProvider::class.java,
+                ClockMinimalWidgetProvider::class.java,
+                ClockStackedWidgetProvider::class.java,
+                WorldClockMultiWidgetProvider::class.java
             ).forEach { widgetCls ->
                 try {
                     val widgetComp = ComponentName(appContext, widgetCls)

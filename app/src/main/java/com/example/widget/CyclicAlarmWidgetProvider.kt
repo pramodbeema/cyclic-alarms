@@ -6,6 +6,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
+import android.util.TypedValue
 import android.widget.RemoteViews
 import com.example.MainActivity
 import com.example.R
@@ -24,8 +26,29 @@ class CyclicAlarmWidgetProvider : AppWidgetProvider() {
     companion object {
         const val ACTION_MANUAL_REFRESH = "com.example.widget.ACTION_MANUAL_REFRESH"
 
-        internal suspend fun buildRemoteViews(context: Context): RemoteViews {
+        internal suspend fun buildRemoteViews(
+            context: Context,
+            appWidgetManager: AppWidgetManager? = null,
+            appWidgetId: Int = AppWidgetManager.INVALID_APPWIDGET_ID,
+            overrideOptions: Bundle? = null
+        ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_cyclic_alarm)
+
+            val opts = overrideOptions ?: if (appWidgetManager != null && appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                try { appWidgetManager.getAppWidgetOptions(appWidgetId) } catch (_: Exception) { null }
+            } else null
+            val minW = opts?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) ?: 0
+            val minH = opts?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0) ?: 0
+            val w = if (minW > 0) minW else 250
+            val h = if (minH > 0) minH else 72
+            val (timeSp, subSp, hdrSp) = when {
+                w >= 280 && h >= 120 -> Triple(24f, 13f, 11f)
+                w >= 200 && h >= 76 -> Triple(19f, 11.5f, 10f)
+                else -> Triple(16f, 10f, 9f)
+            }
+            views.setTextViewTextSize(R.id.widget_alarm_time, TypedValue.COMPLEX_UNIT_SP, timeSp)
+            views.setTextViewTextSize(R.id.widget_alarm_subtitle, TypedValue.COMPLEX_UNIT_SP, subSp)
+            views.setTextViewTextSize(R.id.widget_header_label, TypedValue.COMPLEX_UNIT_SP, hdrSp)
 
             val prefs = context.getSharedPreferences("alarm_settings", Context.MODE_PRIVATE)
             val timeFormat = prefs.getString("time_format", "12H") ?: "12H"
@@ -101,10 +124,27 @@ class CyclicAlarmWidgetProvider : AppWidgetProvider() {
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val views = buildRemoteViews(context)
                 for (appWidgetId in appWidgetIds) {
+                    val views = buildRemoteViews(context, appWidgetManager, appWidgetId)
                     appWidgetManager.updateAppWidget(appWidgetId, views)
                 }
+            } finally {
+                pendingResult.finish()
+            }
+        }
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle
+    ) {
+        val pendingResult = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val views = buildRemoteViews(context, appWidgetManager, appWidgetId, newOptions)
+                appWidgetManager.updateAppWidget(appWidgetId, views)
             } finally {
                 pendingResult.finish()
             }
@@ -122,8 +162,8 @@ class CyclicAlarmWidgetProvider : AppWidgetProvider() {
                     val mgr = AppWidgetManager.getInstance(context)
                     val ids = mgr.getAppWidgetIds(ComponentName(context, CyclicAlarmWidgetProvider::class.java))
                     if (ids != null && ids.isNotEmpty()) {
-                        val views = buildRemoteViews(context)
                         for (id in ids) {
+                            val views = buildRemoteViews(context, mgr, id)
                             mgr.updateAppWidget(id, views)
                         }
                     }

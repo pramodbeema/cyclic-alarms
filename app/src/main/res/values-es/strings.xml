@@ -4,7 +4,7 @@
     <!-- Bottom Navigation -->
     <string name="nav_alarms">Alarmas</string>
     <string name="nav_timer">Temporizador</string>
-    <string name="nav_stopwatch">CronÃ³metro</string>
+    <string name="nav_stopwatch">Cronómetro</string>
     <string name="nav_settings">Ajustes</string>
 
     <!-- First Run Setup -->
@@ -16,17 +16,17 @@
 
     <!-- Settings Page -->
     <string name="settings_title">AJUSTES</string>
-    <string name="setting_language_title">Idioma de la aplicaciÃ³n</string>
-    <string name="setting_language_subtitle">Cambie el idioma completamente sin conexiÃ³n</string>
+    <string name="setting_language_title">Idioma de la aplicación</string>
+    <string name="setting_language_subtitle">Cambie el idioma completamente sin conexión</string>
     <string name="setting_theme_title">Tema</string>
     <string name="setting_clock_format_title">Formato del reloj</string>
-    <string name="setting_clock_format_subtitle">Elija cÃ³mo se muestra la hora en el reloj principal</string>
+    <string name="setting_clock_format_subtitle">Elija cómo se muestra la hora en el reloj principal</string>
     <string name="setting_show_home_clock_title">Mostrar reloj en inicio</string>
-    <string name="setting_show_home_clock_subtitle">Mostrar la hora en vivo y la fecha actual debajo del tÃ­tulo</string>
+    <string name="setting_show_home_clock_subtitle">Mostrar la hora en vivo y la fecha actual debajo del título</string>
     <string name="setting_permissions_title">Permisos y acceso del sistema</string>
     <string name="setting_permissions_subtitle">Administre el acceso necesario para alarmas fiables y avisos en pantalla de bloqueo</string>
     <string name="about_cyclic_alarms">Acerca de Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">VersiÃ³n %1$s â€¢ Notas de la versiÃ³n, soporte e info del creador</string>
+    <string name="about_cyclic_alarms_subtitle">Versión %1$s • Notas de la versión, soporte e info del creador</string>
     <string name="tinted">Matizado</string>
     <string name="pure_white">Blanco Puro</string>
 
@@ -43,14 +43,14 @@
     <!-- Permissions -->
     <string name="perm_notifications">Notificaciones</string>
     <string name="perm_notifications_sub">Requerido para activar sonidos fuertes de alarma y banners</string>
-    <string name="perm_exact_alarm">ProgramaciÃ³n de alarma exacta</string>
+    <string name="perm_exact_alarm">Programación de alarma exacta</string>
     <string name="perm_exact_alarm_sub">Permite que las alarmas suenen a la hora exacta configurada</string>
     <string name="perm_fullscreen">Alertas de alarma a pantalla completa</string>
     <string name="perm_fullscreen_sub">Muestra la pantalla de llamada sobre la pantalla de bloqueo</string>
     <string name="perm_overlay">Mostrar sobre otras aplicaciones</string>
     <string name="perm_overlay_sub">Necesario para la ventana emergente en pantalla de bloqueo</string>
-    <string name="badge_granted">âœ“ Concedido</string>
-    <string name="badge_disabled">âš  Desactivado</string>
+    <string name="badge_granted">✓ Concedido</string>
+    <string name="badge_disabled">⚠ Desactivado</string>
     <string name="btn_fix">Corregir</string>
     <string name="btn_fix_now">Corregir ahora</string>
     <string name="btn_manage">Gestionar</string>
@@ -58,16 +58,16 @@
 
     <!-- Permission Gate Screen -->
     <string name="perm_gate_title">Permisos requeridos</string>
-    <string name="perm_gate_desc">Cyclic Alarms necesita estos permisos del sistema para sonar con fiabilidad. Por favor concÃ©dalos todos para continuar.</string>
+    <string name="perm_gate_desc">Cyclic Alarms necesita estos permisos del sistema para sonar con fiabilidad. Por favor concédalos todos para continuar.</string>
 
     <!-- Common Actions & Alerts -->
-    <string name="next_alarm_prefix">PrÃ³xima:</string>
+    <string name="next_alarm_prefix">Próxima:</string>
     <string name="no_active_alarms">Sin alarmas activas</string>
-    <string name="calculating">Calculandoâ€¦</string>
-    <string name="no_alarms_yet">AÃºn no hay alarmas</string>
-    <string name="no_alarms_hint">Toque + para crear su primera alarma cÃ­clica o semanal.</string>
-    <string name="notif_off_warning">âš  Notificaciones desactivadas â€” las alarmas no sonarÃ¡n</string>
-    <string name="silent_banner_text">âš¡ Las alarmas suenan incluso en modo Silencio y No molestar. Nota: si el telÃ©fono estÃ¡ apagado, las alarmas no pueden sonar.</string>
+    <string name="calculating">Calculando…</string>
+    <string name="no_alarms_yet">Aún no hay alarmas</string>
+    <string name="no_alarms_hint">Toque + para crear su primera alarma cíclica o semanal.</string>
+    <string name="notif_off_warning">⚠ Notificaciones desactivadas — las alarmas no sonarán</string>
+    <string name="silent_banner_text">⚡ Las alarmas suenan incluso en modo Silencio y No molestar. Nota: si el teléfono está apagado, las alarmas no pueden sonar.</string>
     <string name="delete">Eliminar</string>
     <string name="duplicate">Duplicar</string>
     <string name="edit">Editar</string>
@@ -83,18 +83,18 @@
 
     <!-- Timer tab -->
     <string name="timers_header">TEMPORIZADORES (%d)</string>
-    <string name="add_timer">AÃ±adir temporizador</string>
+    <string name="add_timer">Añadir temporizador</string>
     <string name="timer_default_name">Temporizador %d</string>
     <string name="unit_hh">HH</string>
     <string name="unit_mm">MM</string>
     <string name="unit_ss">SS</string>
-    <string name="times_up">Â¡Tiempo agotado!</string>
+    <string name="times_up">¡Tiempo agotado!</string>
     <string name="reset">Reiniciar</string>
     <string name="start">Iniciar</string>
     <string name="pause">Pausar</string>
 
     <!-- Stopwatch tab -->
-    <string name="stopwatch_title">CRONÃ“METRO</string>
+    <string name="stopwatch_title">CRONÓMETRO</string>
     <string name="lap">Vuelta</string>
     <string name="stop">Detener</string>
     <string name="lap_prefix">Vuelta %d:</string>
@@ -109,33 +109,33 @@
     <string name="alarm_label_optional">Etiqueta (opcional)</string>
     <string name="alarm_label_placeholder">ej. Turno de trabajo</string>
     <string name="tab_once">Una vez</string>
-    <string name="alarm_once_desc">Suena una vez a la hora fijada y se apaga automÃ¡ticamente</string>
+    <string name="alarm_once_desc">Suena una vez a la hora fijada y se apaga automáticamente</string>
     <string name="tab_daily">Diario</string>
     <string name="tab_weekly">Semanal</string>
     <string name="tab_monthly">Mensual</string>
     <string name="tab_yearly">Anual</string>
-    <string name="tab_cyclic_days">DÃ­as cÃ­clicos</string>
-    <string name="tab_weekly_days">DÃ­as semanales</string>
-    <string name="repeat_daily_everyday">Todos los dÃ­as</string>
-    <string name="repeat_daily_interval">Intervalo (Cada N dÃ­as)</string>
-    <string name="repeat_monthly_date">El dÃ­a %s</string>
+    <string name="tab_cyclic_days">Días cíclicos</string>
+    <string name="tab_weekly_days">Días semanales</string>
+    <string name="repeat_daily_everyday">Todos los días</string>
+    <string name="repeat_daily_interval">Intervalo (Cada N días)</string>
+    <string name="repeat_monthly_date">El día %s</string>
     <string name="repeat_monthly_day_of_week">El %1$s %2$s</string>
     <string name="repeat_monthly_selected_dates">Fechas seleccionadas</string>
     <string name="repeat_yearly_date">El %1$s de %2$s</string>
     <string name="repeat_yearly_day_of_week">El %1$s %2$s de %3$s</string>
     <string name="repeat_yearly_selected_months">El %s de los meses seleccionados</string>
     <string name="base_date_label">Fecha base</string>
-    <string name="select_dates_hint">Seleccione los dÃ­as del mes para repetir:</string>
-    <string name="select_months_hint">Seleccione los meses para repetir el dÃ­a %s:</string>
+    <string name="select_dates_hint">Seleccione los días del mes para repetir:</string>
+    <string name="select_months_hint">Seleccione los meses para repetir el día %s:</string>
     <string name="sched_monthly_prefix">MENSUAL</string>
     <string name="sched_yearly_prefix">ANUAL</string>
-    <string name="cyclic_config_section">ConfiguraciÃ³n cÃ­clica</string>
-    <string name="repeat_on_days_section">Repetir en dÃ­as</string>
+    <string name="cyclic_config_section">Configuración cíclica</string>
+    <string name="repeat_on_days_section">Repetir en días</string>
     <string name="every_word">Cada</string>
-    <string name="days_word">dÃ­as</string>
+    <string name="days_word">días</string>
     <string name="start_date">Fecha de inicio</string>
-    <string name="snooze_duration_section">DuraciÃ³n de posposiciÃ³n</string>
-    <string name="snooze_duration_hint">Seleccione o introduzca minutos de posposiciÃ³n</string>
+    <string name="snooze_duration_section">Duración de posposición</string>
+    <string name="snooze_duration_hint">Seleccione o introduzca minutos de posposición</string>
     <string name="custom_colon">Personalizado:</string>
     <string name="minutes_word">minutos</string>
     <string name="alarm_sound_section">Sonido de alarma</string>
@@ -143,8 +143,8 @@
     <string name="custom_track_sub">Pista de audio personalizada</string>
     <string name="pick_from_device">Elegir del dispositivo</string>
     <string name="change_track">Cambiar pista</string>
-    <string name="volume_vibration_section">Volumen y vibraciÃ³n</string>
-    <string name="vibrate">VibraciÃ³n</string>
+    <string name="volume_vibration_section">Volumen y vibración</string>
+    <string name="vibrate">Vibración</string>
     <string name="save_alarm">Guardar alarma</string>
 
     <!-- Weekday abbreviations -->
@@ -153,271 +153,271 @@
     <string name="day_we">Mi</string>
     <string name="day_th">Ju</string>
     <string name="day_fr">Vi</string>
-    <string name="day_sa">SÃ¡</string>
+    <string name="day_sa">Sá</string>
     <string name="day_su">Do</string>
 
-    <string name="sched_one_off">ÃšNICA</string>
+    <string name="sched_one_off">ÚNICA</string>
     <string name="sched_daily">DIARIA</string>
-    <string name="sched_mon_fri">LUN â€“ VIE</string>
+    <string name="sched_mon_fri">LUN – VIE</string>
     <string name="sched_weekends">FINES DE SEMANA</string>
     <string name="sched_cyclic_prefix">CADA %dD</string>
 
     <!-- Alarm History -->
     <string name="alarm_history_title">Historial de alarmas</string>
     <string name="no_history_title">Sin historial</string>
-    <string name="no_history_desc">Las alarmas descartadas y pospuestas aparecerÃ¡n aquÃ­.</string>
+    <string name="no_history_desc">Las alarmas descartadas y pospuestas aparecerán aquí.</string>
 
     <!-- About Subpage -->
-    <string name="about_release_notes_header">ACERCA DE Y NOTAS DE LA VERSIÃ“N</string>
+    <string name="about_release_notes_header">ACERCA DE Y NOTAS DE LA VERSIÓN</string>
     <string name="hero_tagline">App inteligente para turnos, guardias y ciclos repetitivos</string>
     <string name="support_community_header">SOPORTE Y COMUNIDAD</string>
     <string name="support_email_title">Comentarios, sugerencias o reporte de errores</string>
     <string name="release_history_title">Historial y notas de versiones</string>
-    <string name="release_history_subtitle">Toque cualquier versiÃ³n para expandir o contraer notas</string>
-    <string name="badge_latest">Ãšltima</string>
-    <string name="badge_current">VersiÃ³n actual</string>
+    <string name="release_history_subtitle">Toque cualquier versión para expandir o contraer notas</string>
+    <string name="badge_latest">Última</string>
+    <string name="badge_current">Versión actual</string>
     <string name="creator_ack_header">CREADOR Y AGRADECIMIENTOS</string>
-    <string name="creator_ack_body1">Creado para trabajadores por turnos, personal de guardias y cualquiera que necesite alarmas periÃ³dicas mÃ¡s allÃ¡ del esquema semanal estÃ¡ndar.</string>
+    <string name="creator_ack_body1">Creado para trabajadores por turnos, personal de guardias y cualquiera que necesite alarmas periódicas más allá del esquema semanal estándar.</string>
     <string name="creator_ack_body2" formatted="false">Desarrollo 100% asistido por IA. Cero rastreo. Cero anuncios. 100% gratis.</string>
 
     <!-- Ringing Screen & Snooze Details -->
     <string name="alarm_ringing_title">ALARMA SONANDO</string>
     <string name="snoozed_alarm_ringing_title">ALARMA POSPUESTA SONANDO</string>
     <string name="current_time_label">Hora actual</string>
-    <string name="ringing_default_label">Alarma CÃ­clica</string>
-    <string name="ringing_snooze_duration">DuraciÃ³n de posposiciÃ³n</string>
+    <string name="ringing_default_label">Alarma Cíclica</string>
+    <string name="ringing_snooze_duration">Duración de posposición</string>
     <string name="ringing_btn_snooze">Posponer</string>
     <string name="ringing_btn_dismiss">Descartar</string>
     <string name="ringing_snoozed_info">Pospuesta a las %s</string>
-    <string name="ringing_snoozed_subinfo">Pospuesta por %1$dm â€¢ Programada: %2$s</string>
+    <string name="ringing_snoozed_subinfo">Pospuesta por %1$dm • Programada: %2$s</string>
     <string name="ringing_original_time">Programada: %s</string>
     <string name="ringing_snoozed_notif_title">Alarma (Pospuesta): %s</string>
-    <string name="ringing_snoozed_notif_text">Sonando ahora â€¢ Pospuesta a las %1$s por %2$dm</string>
+    <string name="ringing_snoozed_notif_text">Sonando ahora • Pospuesta a las %1$s por %2$dm</string>
 
     <!-- Snooze Active Notification -->
     <string name="snooze_notif_title">Alarma pospuesta: %s</string>
-    <string name="snooze_notif_content">Pospuesta a las %1$s por %2$dm â€¢ SonarÃ¡ a las %3$s</string>
+    <string name="snooze_notif_content">Pospuesta a las %1$s por %2$dm • Sonará a las %3$s</string>
     <string name="snooze_notif_subtext">Pospuesta (%dm)</string>
-    <string name="snooze_notif_big_text">Pospuesta a las %1$s por %2$d min\nSonarÃ¡ a las %3$s</string>
+    <string name="snooze_notif_big_text">Pospuesta a las %1$s por %2$d min\nSonará a las %3$s</string>
 
     <!-- Conflict Detection Strings -->
     <string name="conflict_dialog_title">Alarma a la misma hora</string>
-    <string name="conflict_dialog_msg">Ya existe una alarma programada para las %1$s el %2$s%3$s. Â¿Deseas guardar de todos modos?</string>
+    <string name="conflict_dialog_msg">Ya existe una alarma programada para las %1$s el %2$s%3$s. ¿Deseas guardar de todos modos?</string>
     <string name="conflict_warning_banner">Aviso: Ya existe una alarma a las %1$s el %2$s</string>
     <string name="btn_save_anyway">Guardar de todos modos</string>
     <string name="btn_change_time">Cambiar hora</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">Notas de la versiÃ³n v1.8.3</string>
-    <string name="rel_v1_8_2_title">Notas de la versiÃ³n v1.8.2</string>
-    <string name="rel_v1_8_1_title">Notas de la versiÃ³n v1.8.1</string>
-    <string name="rel_v1_8_title">Notas de la versiÃ³n v1.8</string>
-    <string name="rel_v1_7_3_title">Notas de la versiÃ³n v1.7.3</string>
-    <string name="rel_v1_7_2_title">Notas de la versiÃ³n v1.7.2</string>
-    <string name="rel_v1_7_1_title">Notas de la versiÃ³n v1.7.1</string>
-    <string name="rel_v1_7_title">Notas de la versiÃ³n v1.7</string>
-    <string name="rel_v1_6_5_title">Notas de la versiÃ³n v1.6.5</string>
+    <string name="rel_v1_8_3_title">Notas de la versión v1.8.3</string>
+    <string name="rel_v1_8_2_title">Notas de la versión v1.8.2</string>
+    <string name="rel_v1_8_1_title">Notas de la versión v1.8.1</string>
+    <string name="rel_v1_8_title">Notas de la versión v1.8</string>
+    <string name="rel_v1_7_3_title">Notas de la versión v1.7.3</string>
+    <string name="rel_v1_7_2_title">Notas de la versión v1.7.2</string>
+    <string name="rel_v1_7_1_title">Notas de la versión v1.7.1</string>
+    <string name="rel_v1_7_title">Notas de la versión v1.7</string>
+    <string name="rel_v1_6_5_title">Notas de la versión v1.6.5</string>
 
         <!-- Release Notes Items v1.8.3 -->
-    <string name="rel_v1_8_3_item1">ComprobaciÃ³n de conflicto de hora â€” Detecta automÃ¡ticamente alarmas a la misma hora en el mismo dÃ­a con aviso en tiempo real y confirmaciÃ³n</string>
-    <string name="rel_v1_8_3_item2">Espacio de pantalla maximizado â€” Se eliminÃ³ el tÃ­tulo superior y se rediseÃ±Ã³ la prÃ³xima alarma en una pastilla ultra compacta</string>
-    <string name="rel_v1_8_3_item3">Modos de vista Tarjetas y Lista â€” Cambia fÃ¡cilmente entre tarjetas compactas y una vista de lista de alta densidad</string>
-    <string name="rel_v1_8_3_item4">Icono transparente profesional â€” Fondo cuadrado oscuro eliminado, escala unificada en administrador de archivos, instalador y lanzador</string>
+    <string name="rel_v1_8_3_item1">Comprobación de conflicto de hora — Detecta automáticamente alarmas a la misma hora en el mismo día con aviso en tiempo real y confirmación</string>
+    <string name="rel_v1_8_3_item2">Espacio de pantalla maximizado — Se eliminó el título superior y se rediseñó la próxima alarma en una pastilla ultra compacta</string>
+    <string name="rel_v1_8_3_item3">Modos de vista Tarjetas y Lista — Cambia fácilmente entre tarjetas compactas y una vista de lista de alta densidad</string>
+    <string name="rel_v1_8_3_item4">Icono transparente profesional — Fondo cuadrado oscuro eliminado, escala unificada en administrador de archivos, instalador y lanzador</string>
 
     <!-- Release Notes Items v1.8.2 -->
-    <string name="rel_v1_8_2_item1">Compatibilidad con actualizaciÃ³n automÃ¡tica de F-Droid â€” cÃ³digo de versiÃ³n actualizado a 10 dÃ­gitos para actualizaciones automÃ¡ticas fluidas con F-Droid Bot</string>
-    <string name="rel_v1_8_2_item2">Estabilidad y mantenimiento â€” mejoras de estabilidad interna y alineaciÃ³n de lanzamiento</string>
+    <string name="rel_v1_8_2_item1">Compatibilidad con actualización automática de F-Droid — código de versión actualizado a 10 dígitos para actualizaciones automáticas fluidas con F-Droid Bot</string>
+    <string name="rel_v1_8_2_item2">Estabilidad y mantenimiento — mejoras de estabilidad interna y alineación de lanzamiento</string>
 
     <!-- Release Notes Items v1.8.1 -->
-    <string name="rel_v1_8_1_item1">Encabezado limpio de pantalla principal â€” reemplazados la marca, el reloj en vivo y la fecha con el tÃ­tulo limpio \"Cyclic Alarms\"</string>
-    <string name="rel_v1_8_1_item2">OptimizaciÃ³n de rendimiento â€” eliminado el reloj continuo en segundo plano para ahorrar baterÃ­a y CPU</string>
+    <string name="rel_v1_8_1_item1">Encabezado limpio de pantalla principal — reemplazados la marca, el reloj en vivo y la fecha con el título limpio \"Cyclic Alarms\"</string>
+    <string name="rel_v1_8_1_item2">Optimización de rendimiento — eliminado el reloj continuo en segundo plano para ahorrar batería y CPU</string>
 
         <!-- Release Notes Items v1.8 -->
-    <string name="rel_v1_8_item1">OpciÃ³n de duplicar alarma â€” duplique cualquier alarma existente para ahorrar tiempo, pudiendo modificar cualquier ajuste antes de guardar</string>
-    <string name="rel_v1_8_item2">DiseÃ±o inmersivo borde a borde â€” se eliminÃ³ la franja vacÃ­a sobre la barra de navegaciÃ³n para una vista completa y limpia</string>
+    <string name="rel_v1_8_item1">Opción de duplicar alarma — duplique cualquier alarma existente para ahorrar tiempo, pudiendo modificar cualquier ajuste antes de guardar</string>
+    <string name="rel_v1_8_item2">Diseño inmersivo borde a borde — se eliminó la franja vacía sobre la barra de navegación para una vista completa y limpia</string>
 
     <!-- Release Notes Items v1.7.3 -->
-    <string name="rel_v1_7_3_item1">OpciÃ³n de alarma de una sola vez â€” configure alarmas para que suenen una sola vez y se apaguen automÃ¡ticamente tras sonar o descartarse</string>
-    <string name="rel_v1_7_3_item2">CorrecciÃ³n de temporizadores â€” se eliminÃ³ el artefacto %d y se renumeran automÃ¡ticamente los temporizadores restantes en secuencia</string>
+    <string name="rel_v1_7_3_item1">Opción de alarma de una sola vez — configure alarmas para que suenen una sola vez y se apaguen automáticamente tras sonar o descartarse</string>
+    <string name="rel_v1_7_3_item2">Corrección de temporizadores — se eliminó el artefacto %d y se renumeran automáticamente los temporizadores restantes en secuencia</string>
 
         <!-- Release Notes Items v1.7.2 -->
-    <string name="rel_v1_7_2_item1">CorrecciÃ³n de temporizador en pantalla de bloqueo â€” detener un temporizador restaura de inmediato el estado previo de bloqueo</string>
-    <string name="rel_v1_7_2_item2">Sin notificaciones duplicadas â€” se suprimen avisos redundantes mientras la pantalla completa de alerta del temporizador estÃ¡ visible</string>
+    <string name="rel_v1_7_2_item1">Corrección de temporizador en pantalla de bloqueo — detener un temporizador restaura de inmediato el estado previo de bloqueo</string>
+    <string name="rel_v1_7_2_item2">Sin notificaciones duplicadas — se suprimen avisos redundantes mientras la pantalla completa de alerta del temporizador está visible</string>
 
     <!-- Release Notes Items v1.7.1 -->
-    <string name="rel_v1_7_1_item1">Consistencia de formato 12h / 24h â€” las horas de las alarmas en la lista del panel, diÃ¡logos, vista previa y notificaciones ahora siguen estrictamente su formato seleccionado</string>
-    <string name="rel_v1_7_1_item2">Motor de recurrencia flexible â€” soporte para ciclos diarios, semanales, mensuales (ej. el dÃ­a 20, 3er martes, fechas seleccionadas) y anuales (ej. 20 de oct, 3er martes de oct, meses seleccionados)</string>
-    <string name="rel_v1_6_4_title">Notas de la versiÃ³n v1.6.4</string>
-    <string name="rel_v1_6_3_title">Notas de la versiÃ³n v1.6.3</string>
-    <string name="rel_v1_6_2_title">Notas de la versiÃ³n v1.6.2</string>
-    <string name="rel_v1_6_1_title">Notas de la versiÃ³n v1.6.1</string>
-    <string name="rel_v1_6_title">Notas de la versiÃ³n v1.6</string>
-    <string name="rel_v1_5_title">Notas de la versiÃ³n v1.5</string>
-    <string name="rel_v1_4_title">Notas de la versiÃ³n v1.4</string>
-    <string name="rel_v1_3_title">Notas de la versiÃ³n v1.3</string>
-    <string name="rel_v1_2_title">Notas de la versiÃ³n v1.2</string>
-    <string name="rel_v1_1_title">Notas de la versiÃ³n v1.1</string>
+    <string name="rel_v1_7_1_item1">Consistencia de formato 12h / 24h — las horas de las alarmas en la lista del panel, diálogos, vista previa y notificaciones ahora siguen estrictamente su formato seleccionado</string>
+    <string name="rel_v1_7_1_item2">Motor de recurrencia flexible — soporte para ciclos diarios, semanales, mensuales (ej. el día 20, 3er martes, fechas seleccionadas) y anuales (ej. 20 de oct, 3er martes de oct, meses seleccionados)</string>
+    <string name="rel_v1_6_4_title">Notas de la versión v1.6.4</string>
+    <string name="rel_v1_6_3_title">Notas de la versión v1.6.3</string>
+    <string name="rel_v1_6_2_title">Notas de la versión v1.6.2</string>
+    <string name="rel_v1_6_1_title">Notas de la versión v1.6.1</string>
+    <string name="rel_v1_6_title">Notas de la versión v1.6</string>
+    <string name="rel_v1_5_title">Notas de la versión v1.5</string>
+    <string name="rel_v1_4_title">Notas de la versión v1.4</string>
+    <string name="rel_v1_3_title">Notas de la versión v1.3</string>
+    <string name="rel_v1_2_title">Notas de la versión v1.2</string>
+    <string name="rel_v1_1_title">Notas de la versión v1.1</string>
     <string name="rel_v1_0_title">Lanzamiento inicial v1.0</string>
 
     <!-- Release Notes Items v1.7 -->
-    <string name="rel_v1_7_item1">NotificaciÃ³n de posposiciÃ³n en vivo â€” muestra cuenta regresiva en vivo, hora exacta de posposiciÃ³n y duraciÃ³n con descarte directo</string>
-    <string name="rel_v1_7_item2">Pantalla de timbre mejorada â€” la pantalla completa muestra la hora actual y la hora en que fue pospuesta la alarma</string>
+    <string name="rel_v1_7_item1">Notificación de posposición en vivo — muestra cuenta regresiva en vivo, hora exacta de posposición y duración con descarte directo</string>
+    <string name="rel_v1_7_item2">Pantalla de timbre mejorada — la pantalla completa muestra la hora actual y la hora en que fue pospuesta la alarma</string>
 
     <!-- Release Notes Items v1.6.5 -->
-    <string name="rel_v1_6_5_item1">CorrecciÃ³n de alarma Ãºnica â€” las alarmas de una sola vez ahora se desactivan automÃ¡ticamente al sonar y descartarse, evitando repeticiones diarias no deseadas</string>
+    <string name="rel_v1_6_5_item1">Corrección de alarma única — las alarmas de una sola vez ahora se desactivan automáticamente al sonar y descartarse, evitando repeticiones diarias no deseadas</string>
 
     <!-- Release Notes Items v1.6.4 -->
-    <string name="rel_v1_6_4_item1">LocalizaciÃ³n integral sin conexiÃ³n â€” traducciÃ³n completa en todas las pantallas, pestaÃ±as, diÃ¡logos, temporizadores, cronÃ³metro, ajustes, notas de versiÃ³n y pantalla de timbre en 11 idiomas</string>
-    <string name="rel_v1_6_4_item2">Selector de idioma prioritario al inicio â€” el cuadro de selecciÃ³n de idioma se muestra inmediatamente antes de los permisos del sistema</string>
-    <string name="rel_v1_6_4_item3">DÃ­gitos estÃ¡ndar universales â€” los nÃºmeros se mantienen estrictamente en 1, 2, 3 en todas las vistas traducidas para mÃ¡xima legibilidad</string>
+    <string name="rel_v1_6_4_item1">Localización integral sin conexión — traducción completa en todas las pantallas, pestañas, diálogos, temporizadores, cronómetro, ajustes, notas de versión y pantalla de timbre en 11 idiomas</string>
+    <string name="rel_v1_6_4_item2">Selector de idioma prioritario al inicio — el cuadro de selección de idioma se muestra inmediatamente antes de los permisos del sistema</string>
+    <string name="rel_v1_6_4_item3">Dígitos estándar universales — los números se mantienen estrictamente en 1, 2, 3 en todas las vistas traducidas para máxima legibilidad</string>
 
     <!-- Release Notes Items v1.6.3 -->
-    <string name="rel_v1_6_3_item1">Base de soporte multilingÃ¼e â€” selector de idioma en la app y 11 paquetes de traducciÃ³n sin conexiÃ³n</string>
-    <string name="rel_v1_6_3_item2">DiÃ¡logo de configuraciÃ³n inicial â€” elija su idioma y tema preferido al instalar</string>
-    <string name="rel_v1_6_3_item3">Ajustes de idioma en la app â€” cambie el idioma fÃ¡cilmente en cualquier momento desde Ajustes</string>
+    <string name="rel_v1_6_3_item1">Base de soporte multilingüe — selector de idioma en la app y 11 paquetes de traducción sin conexión</string>
+    <string name="rel_v1_6_3_item2">Diálogo de configuración inicial — elija su idioma y tema preferido al instalar</string>
+    <string name="rel_v1_6_3_item3">Ajustes de idioma en la app — cambie el idioma fácilmente en cualquier momento desde Ajustes</string>
 
     <!-- Release Notes Items v1.6.2 -->
-    <string name="rel_v1_6_2_item1">Compatibilidad con Android 9 â€” solucionados los cierres inesperados en Android 9 y versiones anteriores</string>
-    <string name="rel_v1_6_2_item2">ProtecciÃ³n de servicio en segundo plano â€” optimizadas las notificaciones en primer plano para un seguimiento perfecto</string>
-    <string name="rel_v1_6_2_item3">Silenciado inmediato de temporizador â€” tocar Borrar o Reiniciar detiene al instante el sonido de alerta</string>
-    <string name="rel_v1_6_2_item4">NavegaciÃ³n inteligente por notificaciones â€” el tÃ­tulo refleja Temporizador o CronÃ³metro y abre la pestaÃ±a correspondiente</string>
-    <string name="rel_v1_6_2_item5">Ciclo de vida limpio de alarma â€” cierre inmediato y retorno a la pantalla de bloqueo sin fugas del panel</string>
+    <string name="rel_v1_6_2_item1">Compatibilidad con Android 9 — solucionados los cierres inesperados en Android 9 y versiones anteriores</string>
+    <string name="rel_v1_6_2_item2">Protección de servicio en segundo plano — optimizadas las notificaciones en primer plano para un seguimiento perfecto</string>
+    <string name="rel_v1_6_2_item3">Silenciado inmediato de temporizador — tocar Borrar o Reiniciar detiene al instante el sonido de alerta</string>
+    <string name="rel_v1_6_2_item4">Navegación inteligente por notificaciones — el título refleja Temporizador o Cronómetro y abre la pestaña correspondiente</string>
+    <string name="rel_v1_6_2_item5">Ciclo de vida limpio de alarma — cierre inmediato y retorno a la pantalla de bloqueo sin fugas del panel</string>
 
     <!-- Release Notes Items v1.6.1 -->
-    <string name="rel_v1_6_1_item1">Cumplimiento con F-Droid â€” metadatos limpios de cÃ³digo abierto, licencia Apache-2.0 y sin comprobadores de red</string>
-    <string name="rel_v1_6_1_item2">OptimizaciÃ³n de permisos â€” interfaz simplificada para la gestiÃ³n de permisos en Android moderno y clÃ¡sico</string>
+    <string name="rel_v1_6_1_item1">Cumplimiento con F-Droid — metadatos limpios de código abierto, licencia Apache-2.0 y sin comprobadores de red</string>
+    <string name="rel_v1_6_1_item2">Optimización de permisos — interfaz simplificada para la gestión de permisos en Android moderno y clásico</string>
 
     <!-- Release Notes Items v1.6 -->
-    <string name="rel_v1_6_item1">NotificaciÃ³n fija en segundo plano â€” la notificaciÃ³n de temporizador y cronÃ³metro no se puede deslizar mientras corre, con botÃ³n \'Detener todo\'</string>
-    <string name="rel_v1_6_item2">CorrecciÃ³n de color en modo claro â€” las horas de alarma ahora usan colores de alto contraste bien legibles</string>
-    <string name="rel_v1_6_item3">Tinte mÃ¡s equilibrado en modo claro â€” fondo gris azulado para que el control de brillo blanco sea mÃ¡s efectivo</string>
+    <string name="rel_v1_6_item1">Notificación fija en segundo plano — la notificación de temporizador y cronómetro no se puede deslizar mientras corre, con botón \'Detener todo\'</string>
+    <string name="rel_v1_6_item2">Corrección de color en modo claro — las horas de alarma ahora usan colores de alto contraste bien legibles</string>
+    <string name="rel_v1_6_item3">Tinte más equilibrado en modo claro — fondo gris azulado para que el control de brillo blanco sea más efectivo</string>
 
     <!-- Release Notes Items v1.5 -->
-    <string name="rel_v1_5_item1">Pista personalizada persistente â€” el Ãºltimo archivo de mÃºsica se aplica automÃ¡ticamente a las nuevas alarmas</string>
-    <string name="rel_v1_5_item2">MÃºltiples temporizadores â€” ejecute hasta 5 temporizadores independientes de forma simultÃ¡nea</string>
-    <string name="rel_v1_5_item3">Modo Pure Dark â€” tema negro puro AMOLED para mayor ahorro de baterÃ­a en pantallas OLED</string>
-    <string name="rel_v1_5_item4">Control deslizante de brillo en modo claro â€” ajuste el fondo desde gris tintado hasta blanco puro</string>
-    <string name="rel_v1_5_item5">Temporizador y cronÃ³metro en segundo plano â€” continÃºan ejecutÃ¡ndose con servicio en primer plano</string>
-    <string name="rel_v1_5_item6">Suena en modo silencioso y no molestar â€” las alarmas omiten el volumen del timbre para evitar pÃ©rdidas</string>
+    <string name="rel_v1_5_item1">Pista personalizada persistente — el último archivo de música se aplica automáticamente a las nuevas alarmas</string>
+    <string name="rel_v1_5_item2">Múltiples temporizadores — ejecute hasta 5 temporizadores independientes de forma simultánea</string>
+    <string name="rel_v1_5_item3">Modo Pure Dark — tema negro puro AMOLED para mayor ahorro de batería en pantallas OLED</string>
+    <string name="rel_v1_5_item4">Control deslizante de brillo en modo claro — ajuste el fondo desde gris tintado hasta blanco puro</string>
+    <string name="rel_v1_5_item5">Temporizador y cronómetro en segundo plano — continúan ejecutándose con servicio en primer plano</string>
+    <string name="rel_v1_5_item6">Suena en modo silencioso y no molestar — las alarmas omiten el volumen del timbre para evitar pérdidas</string>
 
     <!-- Release Notes Items v1.4 -->
-    <string name="rel_v1_4_item1">Cambio de identidad del paquete â€” paquete actualizado a com.beemasfincon.cyclicalarms</string>
-    <string name="rel_v1_4_item2">Mejoras de fiabilidad â€” programaciÃ³n de alarmas y gestiÃ³n del ciclo de vida optimizadas</string>
+    <string name="rel_v1_4_item1">Cambio de identidad del paquete — paquete actualizado a com.beemasfincon.cyclicalarms</string>
+    <string name="rel_v1_4_item2">Mejoras de fiabilidad — programación de alarmas y gestión del ciclo de vida optimizadas</string>
 
     <!-- Release Notes Items v1.3 -->
-    <string name="rel_v1_3_item1">Temporizador â€” cuenta regresiva integrada con anillo de progreso, preajustes (1mâ€“30m) y alerta sonora con vibraciÃ³n</string>
-    <string name="rel_v1_3_item2">CronÃ³metro â€” registro de tiempo con vueltas, resaltado de vuelta mÃ¡s rÃ¡pida/lenta y tonos tÃ¡ctiles</string>
-    <string name="rel_v1_3_item3">Privacidad estricta en pantalla de bloqueo â€” solo se muestra sobre el bloqueo mientras suena la alarma</string>
-    <string name="rel_v1_3_item4">NavegaciÃ³n de 4 pestaÃ±as â€” Alarmas, Temporizador, CronÃ³metro y Ajustes con pÃ¡gina Acerca de</string>
-    <string name="rel_v1_3_item5">PestaÃ±a cÃ­clica por defecto â€” las nuevas alarmas se abren en la pestaÃ±a DÃ­as CÃ­clicos</string>
-    <string name="rel_v1_3_item6">Ajuste de icono â€” el icono de la app ya no se recorta en el iniciador</string>
+    <string name="rel_v1_3_item1">Temporizador — cuenta regresiva integrada con anillo de progreso, preajustes (1m–30m) y alerta sonora con vibración</string>
+    <string name="rel_v1_3_item2">Cronómetro — registro de tiempo con vueltas, resaltado de vuelta más rápida/lenta y tonos táctiles</string>
+    <string name="rel_v1_3_item3">Privacidad estricta en pantalla de bloqueo — solo se muestra sobre el bloqueo mientras suena la alarma</string>
+    <string name="rel_v1_3_item4">Navegación de 4 pestañas — Alarmas, Temporizador, Cronómetro y Ajustes con página Acerca de</string>
+    <string name="rel_v1_3_item5">Pestaña cíclica por defecto — las nuevas alarmas se abren en la pestaña Días Cíclicos</string>
+    <string name="rel_v1_3_item6">Ajuste de icono — el icono de la app ya no se recorta en el iniciador</string>
 
     <!-- Release Notes Items v1.2 -->
-    <string name="rel_v1_2_item1">Icono de boceto espiral â€” diseÃ±o simÃ©trico de reloj despertador en boceto a lÃ¡piz</string>
-    <string name="rel_v1_2_item2">PosposiciÃ³n personalizada por alarma â€” configure minutos de posposiciÃ³n para cada alarma</string>
-    <string name="rel_v1_2_item3">Alarma nativa sobre bloqueo â€” suena limpiamente sobre la pantalla de bloqueo sin pedir PIN</string>
-    <string name="rel_v1_2_item4">NavegaciÃ³n dedicada â€” interfaz limpia con 4 pestaÃ±as</string>
-    <string name="rel_v1_2_item5">Selector 12H / 24H â€” elija formato de 12 horas (con AM/PM) o 24 horas</string>
-    <string name="rel_v1_2_item6">AÃ±o visible en la fecha â€” el reloj muestra el aÃ±o completo (ej. SÃ¡b, 5 de sep de 2026)</string>
-    <string name="rel_v1_2_item7">Aviso de tema al inicio â€” correcta visibilidad de los iconos de la barra de estado</string>
-    <string name="rel_v1_2_item8">Gestor de permisos en la app â€” vea y administre notificaciones, alarmas exactas y superposiciÃ³n</string>
-    <string name="rel_v1_2_item9">Tarjeta de soporte y comunidad â€” canal directo para comentarios y reporte de errores</string>
+    <string name="rel_v1_2_item1">Icono de boceto espiral — diseño simétrico de reloj despertador en boceto a lápiz</string>
+    <string name="rel_v1_2_item2">Posposición personalizada por alarma — configure minutos de posposición para cada alarma</string>
+    <string name="rel_v1_2_item3">Alarma nativa sobre bloqueo — suena limpiamente sobre la pantalla de bloqueo sin pedir PIN</string>
+    <string name="rel_v1_2_item4">Navegación dedicada — interfaz limpia con 4 pestañas</string>
+    <string name="rel_v1_2_item5">Selector 12H / 24H — elija formato de 12 horas (con AM/PM) o 24 horas</string>
+    <string name="rel_v1_2_item6">Año visible en la fecha — el reloj muestra el año completo (ej. Sáb, 5 de sep de 2026)</string>
+    <string name="rel_v1_2_item7">Aviso de tema al inicio — correcta visibilidad de los iconos de la barra de estado</string>
+    <string name="rel_v1_2_item8">Gestor de permisos en la app — vea y administre notificaciones, alarmas exactas y superposición</string>
+    <string name="rel_v1_2_item9">Tarjeta de soporte y comunidad — canal directo para comentarios y reporte de errores</string>
 
     <!-- Release Notes Items v1.1 -->
     <string name="rel_v1_1_item1">Selector de tema Oscuro / Claro / Sistema en Ajustes</string>
     <string name="rel_v1_1_item2">El editor de alarmas ahora parte de la hora actual</string>
     <string name="rel_v1_1_item3">Selector de minutos siempre visible</string>
-    <string name="rel_v1_1_item4">Nuevo sonido Agudo â€” alerta estridente de dos tonos</string>
-    <string name="rel_v1_1_item5">El volumen se establece al mÃ¡ximo por defecto para nuevas alarmas</string>
+    <string name="rel_v1_1_item4">Nuevo sonido Agudo — alerta estridente de dos tonos</string>
+    <string name="rel_v1_1_item5">El volumen se establece al máximo por defecto para nuevas alarmas</string>
     <string name="rel_v1_1_item6">Identidad visual Beema\'s FINCON en la pantalla principal</string>
 
     <!-- Release Notes Items v1.0 -->
-    <string name="rel_v1_0_item1">Alarmas cÃ­clicas â€” repeticiÃ³n cada N dÃ­as a partir de una fecha</string>
-    <string name="rel_v1_0_item2">Alarmas semanales â€” seleccione cualquier combinaciÃ³n de dÃ­as</string>
+    <string name="rel_v1_0_item1">Alarmas cíclicas — repetición cada N días a partir de una fecha</string>
+    <string name="rel_v1_0_item2">Alarmas semanales — seleccione cualquier combinación de días</string>
     <string name="rel_v1_0_item3">7 sonidos sintetizados integrados y compatibilidad con pistas personalizadas</string>
-    <string name="rel_v1_0_item4">PosposiciÃ³n configurable y alternancia de vibraciÃ³n</string>
-    <string name="rel_v1_0_item5">Registro de historial de alarmas con opciÃ³n para vaciar</string>
+    <string name="rel_v1_0_item4">Posposición configurable y alternancia de vibración</string>
+    <string name="rel_v1_0_item5">Registro de historial de alarmas con opción para vaciar</string>
 
     <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
     <string name="rename_timer_title">Renombrar Temporizador</string>
     <string name="widget_name">Widget de Cyclic Alarms</string>
-    <string name="widget_description">Muestra la prÃ³xima alarma y accesos directos al temporizador y cronÃ³metro</string>
-    <string name="widget_next_alarm_label">PrÃ³xima alarma</string>
+    <string name="widget_description">Muestra la próxima alarma y accesos directos al temporizador y cronómetro</string>
+    <string name="widget_next_alarm_label">Próxima alarma</string>
     <string name="widget_tap_to_manage">Toca para gestionar alarmas</string>
     <string name="widget_refresh">Actualizar</string>
-    <string name="tile_next_alarm">PrÃ³xima alarma</string>
+    <string name="tile_next_alarm">Próxima alarma</string>
     <string name="tile_no_alarm">Sin alarma</string>
     <string name="tile_tap_to_open">Toca para abrir</string>
     <string name="tile_running">En curso</string>
     <string name="tile_paused">En pausa</string>
-    <string name="rel_v1_8_4_title">Notas de la versiÃ³n v1.8.4</string>
-    <string name="rel_v1_8_4_item1">Widget de inicio â€” muestra tu prÃ³xima alarma con accesos rÃ¡pidos a Alarmas, Temporizador y CronÃ³metro</string>
-    <string name="rel_v1_8_4_item2">Mosaicos de Ajustes RÃ¡pidos â€” mosaicos en la barra de notificaciones para Alarma, Temporizador y CronÃ³metro</string>
-    <string name="rel_v1_8_4_item3">Renombrar temporizadores â€” toca el nombre de cualquier temporizador para personalizarlo</string>
-    <string name="rel_v1_8_4_item4">CorrecciÃ³n de sonido y notificaciones â€” eliminado el timbre de notificaciÃ³n en temporizadores y las notificaciones residuales al pausar o descartar</string>
+    <string name="rel_v1_8_4_title">Notas de la versión v1.8.4</string>
+    <string name="rel_v1_8_4_item1">Widget de inicio — muestra tu próxima alarma con accesos rápidos a Alarmas, Temporizador y Cronómetro</string>
+    <string name="rel_v1_8_4_item2">Mosaicos de Ajustes Rápidos — mosaicos en la barra de notificaciones para Alarma, Temporizador y Cronómetro</string>
+    <string name="rel_v1_8_4_item3">Renombrar temporizadores — toca el nombre de cualquier temporizador para personalizarlo</string>
+    <string name="rel_v1_8_4_item4">Corrección de sonido y notificaciones — eliminado el timbre de notificación en temporizadores y las notificaciones residuales al pausar o descartar</string>
     <string name="setting_timer_auto_open_title">Abrir app al finalizar temporizador</string>
-    <string name="setting_timer_auto_open_subtitle">Cambiar a la app automÃ¡ticamente al terminar; si estÃ¡ desactivado, sonarÃ¡ con una notificaciÃ³n pulsable</string>
+    <string name="setting_timer_auto_open_subtitle">Cambiar a la app automáticamente al terminar; si está desactivado, sonará con una notificación pulsable</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">Notas de la versiÃ³n v2.0</string>
-    <string name="rel_v2_0_item1">Barra de navegaciÃ³n flotante â€” diseÃ±o tipo isla solo con iconos en la parte inferior</string>
-    <string name="rel_v2_0_item2">Desenfoque suave al desplazar â€” degradado inferior sutil cuando hay mÃ¡s contenido abajo</string>
-    <string name="rel_v2_0_item3">Etiqueta mÃ¡s limpia â€” simplificado de \'CÃCLICA Â· CADA 3D\' a \'CADA 3D\'</string>
+    <string name="rel_v2_0_title">Notas de la versión v2.0</string>
+    <string name="rel_v2_0_item1">Barra de navegación flotante — diseño tipo isla solo con iconos en la parte inferior</string>
+    <string name="rel_v2_0_item2">Desenfoque suave al desplazar — degradado inferior sutil cuando hay más contenido abajo</string>
+    <string name="rel_v2_0_item3">Etiqueta más limpia — simplificado de \'CÍCLICA · CADA 3D\' a \'CADA 3D\'</string>
 
     <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
     <string name="whats_new_title">Novedades en v2.1</string>
-    <string name="whats_new_subtitle">Esto es lo nuevo en esta actualizaciÃ³n</string>
+    <string name="whats_new_subtitle">Esto es lo nuevo en esta actualización</string>
     <string name="btn_continue">Continuar</string>
     <string name="weeks_word">semanas</string>
     <string name="months_word">meses</string>
-    <string name="years_word">aÃ±os</string>
+    <string name="years_word">años</string>
     <string name="every_n_weeks_badge">CADA %dSEM</string>
     <string name="every_n_months_badge">CADA %dMES</string>
-    <string name="every_n_years_badge">CADA %dAÃ‘O</string>
+    <string name="every_n_years_badge">CADA %dAÑO</string>
     <string name="setting_cat_general">GENERAL</string>
     <string name="setting_cat_appearance">APARIENCIA</string>
     <string name="setting_cat_behavior">TEMPORIZADORES Y ALERTAS</string>
     <string name="setting_cat_about">ACERCA DE</string>
     <string name="rel_v2_1_title">v2.1</string>
-    <string name="rel_v2_1_item1">Pantalla de Novedades â€” se muestra tras instalar o actualizar antes de solicitar permisos</string>
-    <string name="rel_v2_1_item2">Cada N semanas / meses / aÃ±os â€” intervalos personalizados para alarmas semanales, mensuales y anuales</string>
-    <string name="rel_v2_1_item3">Ajustes agrupados â€” categorÃ­as ordenadas con la secciÃ³n Acerca de al final</string>
-    <string name="rel_v2_1_item4">Nota sobre F-Droid â€” informaciÃ³n sobre posibles retrasos por firma y publicaciÃ³n</string>
-    <string name="setting_desc_general">Idioma de la app y traducciÃ³n sin conexiÃ³n</string>
+    <string name="rel_v2_1_item1">Pantalla de Novedades — se muestra tras instalar o actualizar antes de solicitar permisos</string>
+    <string name="rel_v2_1_item2">Cada N semanas / meses / años — intervalos personalizados para alarmas semanales, mensuales y anuales</string>
+    <string name="rel_v2_1_item3">Ajustes agrupados — categorías ordenadas con la sección Acerca de al final</string>
+    <string name="rel_v2_1_item4">Nota sobre F-Droid — información sobre posibles retrasos por firma y publicación</string>
+    <string name="setting_desc_general">Idioma de la app y traducción sin conexión</string>
     <string name="setting_desc_appearance">Tema, brillo, formato 12H/24H y reloj en inicio</string>
-    <string name="setting_desc_behavior">Apertura automÃ¡tica al finalizar un temporizador</string>
-    <string name="setting_desc_permissions">Notificaciones, alarmas exactas, pantalla completa y superposiciÃ³n</string>
-    <string name="recurrence_section_title">RepeticiÃ³n</string>
+    <string name="setting_desc_behavior">Apertura automática al finalizar un temporizador</string>
+    <string name="setting_desc_permissions">Notificaciones, alarmas exactas, pantalla completa y superposición</string>
+    <string name="recurrence_section_title">Repetición</string>
     <string name="recurrence_repeat">Repetir</string>
-    <string name="unit_days_cap">DÃ­as</string>
+    <string name="unit_days_cap">Días</string>
     <string name="unit_weeks_cap">Semanas</string>
     <string name="unit_months_cap">Meses</string>
-    <string name="unit_years_cap">AÃ±os</string>
+    <string name="unit_years_cap">Años</string>
 
     <!-- v2.3 F-Droid Update Checker -->
     <string name="setting_cat_updates">Actualizaciones</string>
-    <string name="setting_desc_updates">Buscar nuevas versiones en F-Droid y descarga automÃ¡tica</string>
+    <string name="setting_desc_updates">Buscar nuevas versiones en F-Droid y descarga automática</string>
     <string name="check_for_updates_title">Buscar actualizaciones</string>
     <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
     <string name="btn_check_updates">Buscar actualizaciones</string>
-    <string name="update_checking">Consultando F-Droidâ€¦</string>
-    <string name="update_up_to_date">Tienes la Ãºltima versiÃ³n.</string>
-    <string name="update_available_title">ActualizaciÃ³n disponible</string>
+    <string name="update_checking">Consultando F-Droid…</string>
+    <string name="update_up_to_date">Tienes la última versión.</string>
+    <string name="update_available_title">Actualización disponible</string>
     <string name="update_available_msg">Version %s is available on F-Droid.</string>
     <string name="update_ready_title">Lista para instalar</string>
     <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
-    <string name="update_downloading">Downloading APK from F-Droidâ€¦</string>
+    <string name="update_downloading">Downloading APK from F-Droid…</string>
     <string name="btn_download">Descargar</string>
     <string name="btn_install_now">Instalar ahora</string>
-    <string name="btn_later">MÃ¡s tarde</string>
+    <string name="btn_later">Más tarde</string>
     <string name="setting_auto_check_updates_title">Comprobar al abrir</string>
     <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
-    <string name="setting_auto_download_updates_title">Descargar automÃ¡ticamente</string>
+    <string name="setting_auto_download_updates_title">Descargar automáticamente</string>
     <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
-    <string name="rel_v2_3_title">v2.3 (VersiÃ³n actual)</string>
-    <string name="rel_v2_3_item1">F-Droid Update Checker â€” check for updates in Settings or automatically on launch</string>
-    <string name="rel_v2_3_item2">Optional Auto-Download â€” automatically fetch new F-Droid APKs and prompt to install</string>
-    <string name="rel_v2_3_item3">Card &amp; Navigation Polish â€” distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
+    <string name="rel_v2_3_title">v2.3 (Versión actual)</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
     <!-- v2.9.2 Wake-Up Assurance Mode -->
     <string name="wakeup_section_title">SEGURIDAD AL DESPERTAR</string>
     <string name="wakeup_toggle_title">Activar seguridad al despertar</string>
@@ -492,7 +492,7 @@
     <string name="world_clock_no_results">No se encontraron zonas horarias</string>
     <string name="world_clock_widget_no_selected">Ningún país seleccionado</string>
     <string name="world_clock_widget_tap_select">Toca para añadir</string>
-    <string name="widget_world_home_name">Reloj mundial: Local</string>
+    <string name="widget_world_home_name">Reloj: Casa</string>
     <string name="widget_world_home_desc">Muestra la hora en vivo de tu país local</string>
     <string name="widget_world_selected_name">Reloj mundial: País seleccionado</string>
     <string name="widget_world_selected_desc">Muestra la hora en vivo del país seleccionado</string>
@@ -503,4 +503,11 @@
     <string name="world_clock_converter_preview">VISTA PREVIA</string>
     <string name="world_clock_converter_reset">Volver a ahora</string>
     <string name="world_clock_converter_hint">Desliza para comparar horas entre países</string>
+
+    <string name="widget_clock_minimal_name">Reloj: Mínimo</string>
+    <string name="widget_clock_minimal_desc">Reloj digital adaptable centrado con fecha</string>
+    <string name="widget_clock_stacked_name">Reloj: Apilado</string>
+    <string name="widget_clock_stacked_desc">Reloj de dos líneas con barra de acento y fecha</string>
+    <string name="widget_world_multi_name">Reloj mundial: Trío</string>
+    <string name="widget_world_multi_desc">País de origen y hasta dos países seleccionados</string>
 </resources>

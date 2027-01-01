@@ -21,20 +21,32 @@ object ReleaseNotes {
         return try {
             val pkg = context.packageManager.getPackageInfo(context.packageName, 0)
             AppVersionInfo(
-                versionName = pkg.versionName ?: "2.9.2",
+                versionName = pkg.versionName ?: "2.9.3",
                 versionCode = PackageInfoCompat.getLongVersionCode(pkg)
             )
         } catch (_: Exception) {
-            AppVersionInfo(versionName = "2.9.2", versionCode = 2026123003L)
+            AppVersionInfo(versionName = "2.9.3", versionCode = 2027010101L)
         }
     }
 
     val all: List<ReleaseNoteEntry> = listOf(
         ReleaseNoteEntry(
+            versionName = "2.9.3",
+            versionCode = 2027010101L,
+            title = "v2.9.3",
+            badge = "Latest",
+            items = listOf(
+                "🔤" to "Character Encoding Fix — repaired corrupted UTF-8 characters (bullets, dashes, checkmarks, and non-Latin text) across all 11 languages, including the About description",
+                "🎚️" to "Dedicated World Clock Slider Page — opened from a button inside the World Clock tab with a pinned -12h to +12h slider, custom Date & Time picker, quick-jump chips, Day/Night pills, and simultaneous date & day-change previews across all selected countries",
+                "🧩" to "Modern Adaptive Clock Widgets — fixed dynamic text scaling on resize, renamed 'World Clock: Home' to 'Clock: Home', added stacked Dual layout switching, and introduced 3 new widgets: Clock: Minimal, Clock: Stacked, and World Clock: Trio",
+                "📝" to "README Changelog — moved the Changelog to the very top of the README with the latest v2.9.3 release notes"
+            )
+        ),
+        ReleaseNoteEntry(
             versionName = "2.9.2",
             versionCode = 2026123003L,
             title = "v2.9.2",
-            badge = "Latest",
+            badge = "v2.9.2",
             items = listOf(
                 "🛡️" to "Wake-Up Assurance Mode — optional per-alarm mode (off by default) that ensures you wake up completely before completing an alarm",
                 "💤" to "Configurable Snooze Cap & Interval — set max snoozes (0–10) and snooze interval per alarm; snoozes stay inside the original alarm session",

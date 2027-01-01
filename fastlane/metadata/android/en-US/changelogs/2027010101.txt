@@ -1,0 +1,4 @@
+- Fixed corrupted UTF-8 character encoding across all 11 languages, including About descriptions.
+- Added a dedicated, modern World Clock Time Slider page opened from inside the World Clock tab with a custom Date & Time picker to preview time, date, and day changes across all selected countries simultaneously.
+- Upgraded all clock widgets with responsive text scaling across compact, medium, and large sizes; renamed "World Clock: Home" to "Clock: Home"; added Clock: Minimal, Clock: Stacked, and World Clock: Trio widgets.
+- Moved the Changelog to the top of README.md.

@@ -3,13 +3,13 @@
 
     <!-- Bottom Navigation -->
     <string name="nav_alarms">Alarmlar</string>
-    <string name="nav_timer">ZamanlayÄ±cÄ±</string>
+    <string name="nav_timer">Zamanlayıcı</string>
     <string name="nav_stopwatch">Kronometre</string>
     <string name="nav_settings">Ayarlar</string>
 
     <!-- First Run Setup -->
-    <string name="welcome_title">Cyclic Alarms\'a HoÅŸ Geldiniz</string>
-    <string name="first_run_subtitle">BaÅŸlamak iÃ§in dil ve tema seÃ§in. BunlarÄ± daha sonra Ayarlar\'dan deÄŸiÅŸtirebilirsiniz.</string>
+    <string name="welcome_title">Cyclic Alarms\'a Hoş Geldiniz</string>
+    <string name="first_run_subtitle">Başlamak için dil ve tema seçin. Bunları daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="select_language">Dil</string>
     <string name="select_theme">Tema</string>
     <string name="save_and_continue">Kaydet ve Devam Et</string>
@@ -17,80 +17,80 @@
     <!-- Settings Page -->
     <string name="settings_title">AYARLAR</string>
     <string name="setting_language_title">Uygulama Dili</string>
-    <string name="setting_language_subtitle">Uygulama dilini tamamen Ã§evrimdÄ±ÅŸÄ± deÄŸiÅŸtirin</string>
+    <string name="setting_language_subtitle">Uygulama dilini tamamen çevrimdışı değiştirin</string>
     <string name="setting_theme_title">Tema</string>
-    <string name="setting_clock_format_title">Saat GÃ¶rÃ¼ntÃ¼leme BiÃ§imi</string>
-    <string name="setting_clock_format_subtitle">Ana ekranda saatin nasÄ±l gÃ¶rÃ¼ntÃ¼leneceÄŸini seÃ§in</string>
-    <string name="setting_show_home_clock_title">Ana Ekranda CanlÄ± Saati GÃ¶ster</string>
-    <string name="setting_show_home_clock_subtitle">Uygulama baÅŸlÄ±ÄŸÄ±nÄ±n altÄ±nda canlÄ± saati ve geÃ§erli tarihi gÃ¶ster</string>
-    <string name="setting_permissions_title">Ä°zinler ve Sistem EriÅŸimi</string>
-    <string name="setting_permissions_subtitle">GÃ¼venilir alarm Ã§almasÄ± ve kilit ekranÄ± pencereleri iÃ§in gereken izinleri yÃ¶netin</string>
-    <string name="about_cyclic_alarms">Cyclic Alarms HakkÄ±nda</string>
-    <string name="about_cyclic_alarms_subtitle">SÃ¼rÃ¼m %1$s â€¢ SÃ¼rÃ¼m notlarÄ±, destek ve yapÄ±mcÄ± bilgisi</string>
+    <string name="setting_clock_format_title">Saat Görüntüleme Biçimi</string>
+    <string name="setting_clock_format_subtitle">Ana ekranda saatin nasıl görüntüleneceğini seçin</string>
+    <string name="setting_show_home_clock_title">Ana Ekranda Canlı Saati Göster</string>
+    <string name="setting_show_home_clock_subtitle">Uygulama başlığının altında canlı saati ve geçerli tarihi göster</string>
+    <string name="setting_permissions_title">İzinler ve Sistem Erişimi</string>
+    <string name="setting_permissions_subtitle">Güvenilir alarm çalması ve kilit ekranı pencereleri için gereken izinleri yönetin</string>
+    <string name="about_cyclic_alarms">Cyclic Alarms Hakkında</string>
+    <string name="about_cyclic_alarms_subtitle">Sürüm %1$s • Sürüm notları, destek ve yapımcı bilgisi</string>
     <string name="tinted">Tonlu</string>
     <string name="pure_white">Saf Beyaz</string>
 
     <!-- Theme options -->
-    <string name="theme_pure_dark">Tam KaranlÄ±k</string>
-    <string name="theme_dark">KaranlÄ±k</string>
+    <string name="theme_pure_dark">Tam Karanlık</string>
+    <string name="theme_dark">Karanlık</string>
     <string name="theme_system">Sistem</string>
-    <string name="theme_light">AydÄ±nlÄ±k</string>
-    <string name="background_brightness">Arka Plan ParlaklÄ±ÄŸÄ±</string>
+    <string name="theme_light">Aydınlık</string>
+    <string name="background_brightness">Arka Plan Parlaklığı</string>
 
-    <string name="time_format_12h">12-Saat (Ã–Ã–/Ã–S)</string>
+    <string name="time_format_12h">12-Saat (ÖÖ/ÖS)</string>
     <string name="time_format_24h">24-Saat</string>
 
     <!-- Permissions -->
     <string name="perm_notifications">Bildirimler</string>
-    <string name="perm_notifications_sub">YÃ¼ksek sesli alarm ve baÅŸlÄ±klar iÃ§in gereklidir</string>
-    <string name="perm_exact_alarm">Tam ZamanlÄ± Alarm Planlama</string>
-    <string name="perm_exact_alarm_sub">AlarmlarÄ±n ayarladÄ±ÄŸÄ±nÄ±z tam saatte Ã§almasÄ±nÄ± saÄŸlar</string>
-    <string name="perm_fullscreen">Tam Ekran Alarm UyarÄ±larÄ±</string>
-    <string name="perm_fullscreen_sub">Kilit ekranÄ±nÄ±zÄ±n Ã¼zerinde Ã§alan ekranÄ± gÃ¶sterir</string>
-    <string name="perm_overlay">DiÄŸer UygulamalarÄ±n Ãœzerinde GÃ¶ster</string>
-    <string name="perm_overlay_sub">Kilit ekranÄ± alarm aÃ§Ä±lÄ±r penceresi iÃ§in gereklidir</string>
-    <string name="badge_granted">âœ“ Verildi</string>
-    <string name="badge_disabled">âš  Devre DÄ±ÅŸÄ±</string>
-    <string name="btn_fix">DÃ¼zelt</string>
-    <string name="btn_fix_now">Åžimdi DÃ¼zelt</string>
-    <string name="btn_manage">YÃ¶net</string>
-    <string name="btn_grant">Ä°zin Ver</string>
+    <string name="perm_notifications_sub">Yüksek sesli alarm ve başlıklar için gereklidir</string>
+    <string name="perm_exact_alarm">Tam Zamanlı Alarm Planlama</string>
+    <string name="perm_exact_alarm_sub">Alarmların ayarladığınız tam saatte çalmasını sağlar</string>
+    <string name="perm_fullscreen">Tam Ekran Alarm Uyarıları</string>
+    <string name="perm_fullscreen_sub">Kilit ekranınızın üzerinde çalan ekranı gösterir</string>
+    <string name="perm_overlay">Diğer Uygulamaların Üzerinde Göster</string>
+    <string name="perm_overlay_sub">Kilit ekranı alarm açılır penceresi için gereklidir</string>
+    <string name="badge_granted">✓ Verildi</string>
+    <string name="badge_disabled">⚠ Devre Dışı</string>
+    <string name="btn_fix">Düzelt</string>
+    <string name="btn_fix_now">Şimdi Düzelt</string>
+    <string name="btn_manage">Yönet</string>
+    <string name="btn_grant">İzin Ver</string>
 
     <!-- Permission Gate Screen -->
-    <string name="perm_gate_title">Ä°zinler Gerekli</string>
-    <string name="perm_gate_desc">Cyclic Alarms alarmlarÄ± gÃ¼venilir ÅŸekilde Ã§almak iÃ§in bu sistem izinlerine ihtiyaÃ§ duyar. Devam etmek iÃ§in lÃ¼tfen tÃ¼mÃ¼nÃ¼ verin.</string>
+    <string name="perm_gate_title">İzinler Gerekli</string>
+    <string name="perm_gate_desc">Cyclic Alarms alarmları güvenilir şekilde çalmak için bu sistem izinlerine ihtiyaç duyar. Devam etmek için lütfen tümünü verin.</string>
 
     <!-- Common Actions & Alerts -->
     <string name="next_alarm_prefix">Sonraki:</string>
     <string name="no_active_alarms">Aktif alarm yok</string>
-    <string name="calculating">HesaplanÄ±yorâ€¦</string>
-    <string name="no_alarms_yet">HenÃ¼z Alarm Yok</string>
-    <string name="no_alarms_hint">Ä°lk dÃ¶ngÃ¼sel veya haftalÄ±k alarmÄ±nÄ±zÄ± oluÅŸturmak iÃ§in + simgesine dokunun.</string>
-    <string name="notif_off_warning">âš  Bildirimler kapalÄ± â€” alarmlar Ã§almayacak</string>
-    <string name="silent_banner_text">âš¡ Alarmlar Sessiz ve RahatsÄ±z Etmeyin modunda bile Ã§alar. Not: Telefon kapalÄ±ysa alarmlar Ã§alamaz.</string>
+    <string name="calculating">Hesaplanıyor…</string>
+    <string name="no_alarms_yet">Henüz Alarm Yok</string>
+    <string name="no_alarms_hint">İlk döngüsel veya haftalık alarmınızı oluşturmak için + simgesine dokunun.</string>
+    <string name="notif_off_warning">⚠ Bildirimler kapalı — alarmlar çalmayacak</string>
+    <string name="silent_banner_text">⚡ Alarmlar Sessiz ve Rahatsız Etmeyin modunda bile çalar. Not: Telefon kapalıysa alarmlar çalamaz.</string>
     <string name="delete">Sil</string>
-    <string name="duplicate">Ã‡oÄŸalt</string>
-    <string name="edit">DÃ¼zenle</string>
-    <string name="cancel">Ä°ptal</string>
+    <string name="duplicate">Çoğalt</string>
+    <string name="edit">Düzenle</string>
+    <string name="cancel">İptal</string>
     <string name="save">Kaydet</string>
     <string name="clear">Temizle</string>
     <string name="ok">Tamam</string>
     <string name="close">Kapat</string>
-    <string name="select_all">TÃ¼mÃ¼</string>
-    <string name="select_none">HiÃ§biri</string>
-    <string name="selected_count">%d seÃ§ildi</string>
-    <string name="back_to_settings">Ayarlara Geri DÃ¶n</string>
+    <string name="select_all">Tümü</string>
+    <string name="select_none">Hiçbiri</string>
+    <string name="selected_count">%d seçildi</string>
+    <string name="back_to_settings">Ayarlara Geri Dön</string>
 
     <!-- Timer tab -->
     <string name="timers_header">ZAMANLAYICILAR (%d)</string>
-    <string name="add_timer">ZamanlayÄ±cÄ± Ekle</string>
-    <string name="timer_default_name">ZamanlayÄ±cÄ± %d</string>
+    <string name="add_timer">Zamanlayıcı Ekle</string>
+    <string name="timer_default_name">Zamanlayıcı %d</string>
     <string name="unit_hh">SA</string>
     <string name="unit_mm">DK</string>
     <string name="unit_ss">SN</string>
-    <string name="times_up">SÃ¼re Doldu!</string>
-    <string name="reset">SÄ±fÄ±rla</string>
-    <string name="start">BaÅŸlat</string>
+    <string name="times_up">Süre Doldu!</string>
+    <string name="reset">Sıfırla</string>
+    <string name="start">Başlat</string>
     <string name="pause">Duraklat</string>
 
     <!-- Stopwatch tab -->
@@ -99,325 +99,325 @@
     <string name="stop">Durdur</string>
     <string name="lap_prefix">Tur %d:</string>
     <string name="table_lap">TUR</string>
-    <string name="table_lap_time">TUR SÃœRESÄ°</string>
+    <string name="table_lap_time">TUR SÜRESİ</string>
     <string name="table_overall">TOPLAM</string>
 
     <!-- Add/Edit Alarm Dialog -->
     <string name="dialog_new_alarm">Yeni Alarm</string>
-    <string name="dialog_edit_alarm">AlarmÄ± DÃ¼zenle</string>
+    <string name="dialog_edit_alarm">Alarmı Düzenle</string>
     <string name="alarm_time_section">Alarm Saati</string>
-    <string name="alarm_label_optional">Etiket (isteÄŸe baÄŸlÄ±)</string>
-    <string name="alarm_label_placeholder">Ã¶rn. Vardiya</string>
+    <string name="alarm_label_optional">Etiket (isteğe bağlı)</string>
+    <string name="alarm_label_placeholder">örn. Vardiya</string>
     <string name="tab_once">Bir kez</string>
-    <string name="alarm_once_desc">Belirlenen saatte bir kez Ã§alar ve ardÄ±ndan otomatik olarak kapanÄ±r</string>
-    <string name="tab_daily">GÃ¼nlÃ¼k</string>
-    <string name="tab_weekly">HaftalÄ±k</string>
-    <string name="tab_monthly">AylÄ±k</string>
-    <string name="tab_yearly">YÄ±llÄ±k</string>
-    <string name="tab_cyclic_days">DÃ¶ngÃ¼sel GÃ¼nler</string>
-    <string name="tab_weekly_days">HaftalÄ±k GÃ¼nler</string>
-    <string name="repeat_daily_everyday">Her gÃ¼n</string>
-    <string name="repeat_daily_interval">AralÄ±k (Her N gÃ¼nde bir)</string>
-    <string name="repeat_monthly_date">Her ayÄ±n %s gÃ¼nÃ¼</string>
-    <string name="repeat_monthly_day_of_week">Her ayÄ±n %1$s %2$s gÃ¼nÃ¼</string>
-    <string name="repeat_monthly_selected_dates">SeÃ§ilen tarihler</string>
+    <string name="alarm_once_desc">Belirlenen saatte bir kez çalar ve ardından otomatik olarak kapanır</string>
+    <string name="tab_daily">Günlük</string>
+    <string name="tab_weekly">Haftalık</string>
+    <string name="tab_monthly">Aylık</string>
+    <string name="tab_yearly">Yıllık</string>
+    <string name="tab_cyclic_days">Döngüsel Günler</string>
+    <string name="tab_weekly_days">Haftalık Günler</string>
+    <string name="repeat_daily_everyday">Her gün</string>
+    <string name="repeat_daily_interval">Aralık (Her N günde bir)</string>
+    <string name="repeat_monthly_date">Her ayın %s günü</string>
+    <string name="repeat_monthly_day_of_week">Her ayın %1$s %2$s günü</string>
+    <string name="repeat_monthly_selected_dates">Seçilen tarihler</string>
     <string name="repeat_yearly_date">%1$s %2$s tarihinde</string>
-    <string name="repeat_yearly_day_of_week">%3$s ayÄ±nÄ±n %1$s %2$s gÃ¼nÃ¼</string>
-    <string name="repeat_yearly_selected_months">SeÃ§ilen aylarÄ±n %s gÃ¼nÃ¼nde</string>
-    <string name="base_date_label">BaÅŸlangÄ±Ã§ Tarihi</string>
-    <string name="select_dates_hint">Tekrarlanacak ay gÃ¼nlerini seÃ§in:</string>
-    <string name="select_months_hint">%s gÃ¼nÃ¼nde tekrarlanacak aylarÄ± seÃ§in:</string>
+    <string name="repeat_yearly_day_of_week">%3$s ayının %1$s %2$s günü</string>
+    <string name="repeat_yearly_selected_months">Seçilen ayların %s gününde</string>
+    <string name="base_date_label">Başlangıç Tarihi</string>
+    <string name="select_dates_hint">Tekrarlanacak ay günlerini seçin:</string>
+    <string name="select_months_hint">%s gününde tekrarlanacak ayları seçin:</string>
     <string name="sched_monthly_prefix">AYLIK</string>
     <string name="sched_yearly_prefix">YILLIK</string>
-    <string name="cyclic_config_section">DÃ¶ngÃ¼sel YapÄ±landÄ±rma</string>
-    <string name="repeat_on_days_section">GÃ¼nlerde Tekrarla</string>
+    <string name="cyclic_config_section">Döngüsel Yapılandırma</string>
+    <string name="repeat_on_days_section">Günlerde Tekrarla</string>
     <string name="every_word">Her</string>
-    <string name="days_word">gÃ¼nde bir</string>
-    <string name="start_date">BaÅŸlangÄ±Ã§ Tarihi</string>
-    <string name="snooze_duration_section">Erteleme SÃ¼resi</string>
-    <string name="snooze_duration_hint">Dakika cinsinden erteleme sÃ¼resi seÃ§in veya girin</string>
-    <string name="custom_colon">Ã–zel:</string>
+    <string name="days_word">günde bir</string>
+    <string name="start_date">Başlangıç Tarihi</string>
+    <string name="snooze_duration_section">Erteleme Süresi</string>
+    <string name="snooze_duration_hint">Dakika cinsinden erteleme süresi seçin veya girin</string>
+    <string name="custom_colon">Özel:</string>
     <string name="minutes_word">dakika</string>
     <string name="alarm_sound_section">Alarm Sesi</string>
-    <string name="custom_track">Ã–zel ParÃ§a</string>
-    <string name="custom_track_sub">Ã–zel ses parÃ§asÄ±</string>
-    <string name="pick_from_device">Cihazdan seÃ§</string>
-    <string name="change_track">ParÃ§ayÄ± deÄŸiÅŸtir</string>
-    <string name="volume_vibration_section">Ses DÃ¼zeyi ve TitreÅŸim</string>
-    <string name="vibrate">TitreÅŸim</string>
-    <string name="save_alarm">AlarmÄ± Kaydet</string>
+    <string name="custom_track">Özel Parça</string>
+    <string name="custom_track_sub">Özel ses parçası</string>
+    <string name="pick_from_device">Cihazdan seç</string>
+    <string name="change_track">Parçayı değiştir</string>
+    <string name="volume_vibration_section">Ses Düzeyi ve Titreşim</string>
+    <string name="vibrate">Titreşim</string>
+    <string name="save_alarm">Alarmı Kaydet</string>
 
     <!-- Weekday abbreviations -->
     <string name="day_mo">Pt</string>
     <string name="day_tu">Sa</string>
-    <string name="day_we">Ã‡a</string>
+    <string name="day_we">Ça</string>
     <string name="day_th">Pe</string>
     <string name="day_fr">Cu</string>
     <string name="day_sa">Ct</string>
     <string name="day_su">Pz</string>
 
-    <string name="sched_one_off">TEK SEFERLÄ°K</string>
-    <string name="sched_daily">GÃœNLÃœK</string>
-    <string name="sched_mon_fri">PZT â€“ CUM</string>
+    <string name="sched_one_off">TEK SEFERLİK</string>
+    <string name="sched_daily">GÜNLÜK</string>
+    <string name="sched_mon_fri">PZT – CUM</string>
     <string name="sched_weekends">HAFTA SONU</string>
-    <string name="sched_cyclic_prefix">HER %d GÃœNDE</string>
+    <string name="sched_cyclic_prefix">HER %d GÜNDE</string>
 
     <!-- Alarm History -->
-    <string name="alarm_history_title">Alarm GeÃ§miÅŸi</string>
-    <string name="no_history_title">GeÃ§miÅŸ Yok</string>
-    <string name="no_history_desc">KapatÄ±lan ve ertelenen alarmlar burada gÃ¶rÃ¼nÃ¼r.</string>
+    <string name="alarm_history_title">Alarm Geçmişi</string>
+    <string name="no_history_title">Geçmiş Yok</string>
+    <string name="no_history_desc">Kapatılan ve ertelenen alarmlar burada görünür.</string>
 
     <!-- About Subpage -->
-    <string name="about_release_notes_header">HAKKINDA VE SÃœRÃœM NOTLARI</string>
-    <string name="hero_tagline">Vardiya ve tekrarlayan dÃ¶ngÃ¼ alarmlarÄ± iÃ§in akÄ±llÄ± uygulama</string>
+    <string name="about_release_notes_header">HAKKINDA VE SÜRÜM NOTLARI</string>
+    <string name="hero_tagline">Vardiya ve tekrarlayan döngü alarmları için akıllı uygulama</string>
     <string name="support_community_header">DESTEK VE TOPLULUK</string>
-    <string name="support_email_title">Geri Bildirimler, Ã–neriler veya Hata Bildirimi</string>
-    <string name="release_history_title">SÃ¼rÃ¼m GeÃ§miÅŸi ve Notlar</string>
-    <string name="release_history_subtitle">NotlarÄ± geniÅŸletmek veya daraltmak iÃ§in herhangi bir sÃ¼rÃ¼me dokunun</string>
+    <string name="support_email_title">Geri Bildirimler, Öneriler veya Hata Bildirimi</string>
+    <string name="release_history_title">Sürüm Geçmişi ve Notlar</string>
+    <string name="release_history_subtitle">Notları genişletmek veya daraltmak için herhangi bir sürüme dokunun</string>
     <string name="badge_latest">En Yeni</string>
-    <string name="badge_current">GeÃ§erli SÃ¼rÃ¼m</string>
-    <string name="creator_ack_header">GELÄ°ÅžTÄ°RÄ°CÄ° VE TEÅžEKKÃœRLER</string>
-    <string name="creator_ack_body1">VardiyalÄ± Ã§alÄ±ÅŸanlar ve standart haftalÄ±k programlarÄ±n Ã¶tesinde tekrarlayan aralÄ±klÄ± alarmlara ihtiyaÃ§ duyan herkes iÃ§in Ã¼retildi.</string>
-    <string name="creator_ack_body2" formatted="false">%100 yapay zeka destekli geliÅŸtirme. SÄ±fÄ±r takip. SÄ±fÄ±r reklam. %100 Ã¼cretsiz.</string>
+    <string name="badge_current">Geçerli Sürüm</string>
+    <string name="creator_ack_header">GELİŞTİRİCİ VE TEŞEKKÜRLER</string>
+    <string name="creator_ack_body1">Vardiyalı çalışanlar ve standart haftalık programların ötesinde tekrarlayan aralıklı alarmlara ihtiyaç duyan herkes için üretildi.</string>
+    <string name="creator_ack_body2" formatted="false">%100 yapay zeka destekli geliştirme. Sıfır takip. Sıfır reklam. %100 ücretsiz.</string>
 
     <!-- Ringing Screen & Snooze Details -->
-    <string name="alarm_ringing_title">ALARM Ã‡ALIYOR</string>
-    <string name="snoozed_alarm_ringing_title">ERTELENEN ALARM Ã‡ALIYOR</string>
-    <string name="current_time_label">GeÃ§erli Saat</string>
-    <string name="ringing_default_label">DÃ¶ngÃ¼sel Alarm</string>
-    <string name="ringing_snooze_duration">Erteleme SÃ¼resi</string>
+    <string name="alarm_ringing_title">ALARM ÇALIYOR</string>
+    <string name="snoozed_alarm_ringing_title">ERTELENEN ALARM ÇALIYOR</string>
+    <string name="current_time_label">Geçerli Saat</string>
+    <string name="ringing_default_label">Döngüsel Alarm</string>
+    <string name="ringing_snooze_duration">Erteleme Süresi</string>
     <string name="ringing_btn_snooze">Ertele</string>
     <string name="ringing_btn_dismiss">Kapat</string>
-    <string name="ringing_snoozed_info">%s zamanÄ±nda ertelendi</string>
-    <string name="ringing_snoozed_subinfo">%1$dd ertelendi â€¢ Planlanan: %2$s</string>
+    <string name="ringing_snoozed_info">%s zamanında ertelendi</string>
+    <string name="ringing_snoozed_subinfo">%1$dd ertelendi • Planlanan: %2$s</string>
     <string name="ringing_original_time">Planlanan: %s</string>
     <string name="ringing_snoozed_notif_title">Alarm (Ertelendi): %s</string>
-    <string name="ringing_snoozed_notif_text">Åžimdi Ã§alÄ±yor â€¢ %1$s zamanÄ±nda %2$dd ertelendi</string>
+    <string name="ringing_snoozed_notif_text">Şimdi çalıyor • %1$s zamanında %2$dd ertelendi</string>
 
     <!-- Snooze Active Notification -->
     <string name="snooze_notif_title">Alarm Ertelendi: %s</string>
-    <string name="snooze_notif_content">%1$s zamanÄ±nda %2$dd ertelendi â€¢ Ã‡alma zamanÄ±: %3$s</string>
+    <string name="snooze_notif_content">%1$s zamanında %2$dd ertelendi • Çalma zamanı: %3$s</string>
     <string name="snooze_notif_subtext">Ertelendi (%dd)</string>
-    <string name="snooze_notif_big_text">%1$s zamanÄ±nda %2$d dk ertelendi\nÃ‡alma zamanÄ±: %3$s</string>
+    <string name="snooze_notif_big_text">%1$s zamanında %2$d dk ertelendi\nÇalma zamanı: %3$s</string>
 
     <!-- Conflict Detection Strings -->
-    <string name="conflict_dialog_title">AynÄ± Saatte Alarm</string>
-    <string name="conflict_dialog_msg">%2$s gÃ¼nÃ¼ saat %1$s iÃ§in zaten bir alarm planlanmÄ±ÅŸ%3$s. Yine de kaydedilsin mi?</string>
-    <string name="conflict_warning_banner">UyarÄ±: %2$s gÃ¼nÃ¼ saat %1$s iÃ§in zaten bir alarm mevcut</string>
+    <string name="conflict_dialog_title">Aynı Saatte Alarm</string>
+    <string name="conflict_dialog_msg">%2$s günü saat %1$s için zaten bir alarm planlanmış%3$s. Yine de kaydedilsin mi?</string>
+    <string name="conflict_warning_banner">Uyarı: %2$s günü saat %1$s için zaten bir alarm mevcut</string>
     <string name="btn_save_anyway">Yine de Kaydet</string>
-    <string name="btn_change_time">Saati DeÄŸiÅŸtir</string>
+    <string name="btn_change_time">Saati Değiştir</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">v1.8.3 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_8_2_title">v1.8.2 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_8_1_title">v1.8.1 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_8_title">v1.8 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_7_3_title">v1.7.3 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_7_2_title">v1.7.2 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_7_1_title">v1.7.1 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_7_title">v1.7 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_6_5_title">v1.6.5 SÃ¼rÃ¼m NotlarÄ±</string>
+    <string name="rel_v1_8_3_title">v1.8.3 Sürüm Notları</string>
+    <string name="rel_v1_8_2_title">v1.8.2 Sürüm Notları</string>
+    <string name="rel_v1_8_1_title">v1.8.1 Sürüm Notları</string>
+    <string name="rel_v1_8_title">v1.8 Sürüm Notları</string>
+    <string name="rel_v1_7_3_title">v1.7.3 Sürüm Notları</string>
+    <string name="rel_v1_7_2_title">v1.7.2 Sürüm Notları</string>
+    <string name="rel_v1_7_1_title">v1.7.1 Sürüm Notları</string>
+    <string name="rel_v1_7_title">v1.7 Sürüm Notları</string>
+    <string name="rel_v1_6_5_title">v1.6.5 Sürüm Notları</string>
 
         <!-- Release Notes Items v1.8.3 -->
-    <string name="rel_v1_8_3_item1">Zaman Ã‡akÄ±ÅŸmasÄ± KontrolÃ¼ â€” AynÄ± gÃ¼n ve aynÄ± saatteki alarmlarÄ± otomatik tespit ederek gerÃ§ek zamanlÄ± uyarÄ± ve onay penceresi sunar</string>
-    <string name="rel_v1_8_3_item2">Maksimum Ekran AlanÄ± â€” Ãœst baÅŸlÄ±k kaldÄ±rÄ±larak bir sonraki alarm gÃ¶stergesi ultra kompakt bir Ã§ipe dÃ¶nÃ¼ÅŸtÃ¼rÃ¼ldÃ¼</string>
-    <string name="rel_v1_8_3_item3">Kart ve Liste GÃ¶rÃ¼nÃ¼m ModlarÄ± â€” Kompakt kartlar ile yÃ¼ksek yoÄŸunluklu liste gÃ¶rÃ¼nÃ¼mÃ¼ arasÄ±nda kolayca geÃ§iÅŸ yapÄ±n</string>
-    <string name="rel_v1_8_3_item4">Profesyonel Åžeffaf Simge â€” Koyu kare arka plan kaldÄ±rÄ±ldÄ±, dosya yÃ¶neticisi, yÃ¼kleyici ve baÅŸlatÄ±cÄ±da Ã¶lÃ§ek eÅŸitlendi</string>
+    <string name="rel_v1_8_3_item1">Zaman Çakışması Kontrolü — Aynı gün ve aynı saatteki alarmları otomatik tespit ederek gerçek zamanlı uyarı ve onay penceresi sunar</string>
+    <string name="rel_v1_8_3_item2">Maksimum Ekran Alanı — Üst başlık kaldırılarak bir sonraki alarm göstergesi ultra kompakt bir çipe dönüştürüldü</string>
+    <string name="rel_v1_8_3_item3">Kart ve Liste Görünüm Modları — Kompakt kartlar ile yüksek yoğunluklu liste görünümü arasında kolayca geçiş yapın</string>
+    <string name="rel_v1_8_3_item4">Profesyonel Şeffaf Simge — Koyu kare arka plan kaldırıldı, dosya yöneticisi, yükleyici ve başlatıcıda ölçek eşitlendi</string>
 
     <!-- Release Notes Items v1.8.2 -->
-    <string name="rel_v1_8_2_item1">F-Droid Otomatik GÃ¼ncelleme UyumluluÄŸu â€” F-Droid Bot ile sorunsuz otomatik gÃ¼ncellemeler iÃ§in sÃ¼rÃ¼m kodu 10 basamaklÄ± formata yÃ¼kseltildi</string>
-    <string name="rel_v1_8_2_item2">KararlÄ±lÄ±k ve BakÄ±m â€” dahili kararlÄ±lÄ±k iyileÅŸtirmeleri ve sÃ¼rÃ¼m bilgisi eÅŸitlemesi</string>
+    <string name="rel_v1_8_2_item1">F-Droid Otomatik Güncelleme Uyumluluğu — F-Droid Bot ile sorunsuz otomatik güncellemeler için sürüm kodu 10 basamaklı formata yükseltildi</string>
+    <string name="rel_v1_8_2_item2">Kararlılık ve Bakım — dahili kararlılık iyileştirmeleri ve sürüm bilgisi eşitlemesi</string>
 
     <!-- Release Notes Items v1.8.1 -->
-    <string name="rel_v1_8_1_item1">Temiz Ana Ekran BaÅŸlÄ±ÄŸÄ± â€” marka adÄ±, canlÄ± saat ve tarih kaldÄ±rÄ±larak sade \"Cyclic Alarms\" baÅŸlÄ±ÄŸÄ± eklendi</string>
-    <string name="rel_v1_8_1_item2">Performans Optimizasyonu â€” pil ve iÅŸlemci tasarrufu iÃ§in arka plandaki saat dÃ¶ngÃ¼sÃ¼ kaldÄ±rÄ±ldÄ±</string>
+    <string name="rel_v1_8_1_item1">Temiz Ana Ekran Başlığı — marka adı, canlı saat ve tarih kaldırılarak sade \"Cyclic Alarms\" başlığı eklendi</string>
+    <string name="rel_v1_8_1_item2">Performans Optimizasyonu — pil ve işlemci tasarrufu için arka plandaki saat döngüsü kaldırıldı</string>
 
         <!-- Release Notes Items v1.8 -->
-    <string name="rel_v1_8_item1">Alarm Ã‡oÄŸaltma SeÃ§eneÄŸi â€” mevcut bir alarmÄ± kolayca Ã§oÄŸaltarak zaman kazanÄ±n ve kaydetmeden Ã¶nce ayarlarÄ± dÃ¼zenleyin</string>
-    <string name="rel_v1_8_item2">Kusursuz Kenardan Kenara DÃ¼zen â€” gezinme Ã§ubuÄŸunun Ã¼zerindeki boÅŸ ÅŸerit kaldÄ±rÄ±larak temiz bir liste deneyimi saÄŸlandÄ±</string>
+    <string name="rel_v1_8_item1">Alarm Çoğaltma Seçeneği — mevcut bir alarmı kolayca çoğaltarak zaman kazanın ve kaydetmeden önce ayarları düzenleyin</string>
+    <string name="rel_v1_8_item2">Kusursuz Kenardan Kenara Düzen — gezinme çubuğunun üzerindeki boş şerit kaldırılarak temiz bir liste deneyimi sağlandı</string>
 
     <!-- Release Notes Items v1.7.3 -->
-    <string name="rel_v1_7_3_item1">Tek Seferlik Alarm SeÃ§eneÄŸi â€” yalnÄ±zca bir kez Ã§alan ve Ã§aldÄ±ktan sonra otomatik kapanan alarmlarÄ± kolayca kurun</string>
-    <string name="rel_v1_7_3_item2">ZamanlayÄ±cÄ± DÃ¼zeltmesi â€” %d gÃ¶rÃ¼ntÃ¼leme sorunu giderildi ve silinen sayaÃ§larÄ±n ardÄ±ndan kalanlar sÄ±ralÄ± yeniden numaralandÄ±rÄ±ldÄ±</string>
+    <string name="rel_v1_7_3_item1">Tek Seferlik Alarm Seçeneği — yalnızca bir kez çalan ve çaldıktan sonra otomatik kapanan alarmları kolayca kurun</string>
+    <string name="rel_v1_7_3_item2">Zamanlayıcı Düzeltmesi — %d görüntüleme sorunu giderildi ve silinen sayaçların ardından kalanlar sıralı yeniden numaralandırıldı</string>
 
         <!-- Release Notes Items v1.7.2 -->
-    <string name="rel_v1_7_2_item1">ZamanlayÄ±cÄ± Kilit EkranÄ± DÃ¼zeltmesi â€” Ã§alan zamanlayÄ±cÄ±yÄ± durdurmak veya sÄ±fÄ±rlamak telefonu hemen Ã¶nceki kilit ekranÄ± durumuna dÃ¶ndÃ¼rÃ¼r</string>
-    <string name="rel_v1_7_2_item2">Yinelenen Bildirim Yok â€” tam ekran zamanlayÄ±cÄ± uyarÄ±sÄ± sÄ±rasÄ±nda gereksiz baÅŸ Ã¼stÃ¼ bildirim bannerlarÄ± engellendi</string>
+    <string name="rel_v1_7_2_item1">Zamanlayıcı Kilit Ekranı Düzeltmesi — çalan zamanlayıcıyı durdurmak veya sıfırlamak telefonu hemen önceki kilit ekranı durumuna döndürür</string>
+    <string name="rel_v1_7_2_item2">Yinelenen Bildirim Yok — tam ekran zamanlayıcı uyarısı sırasında gereksiz baş üstü bildirim bannerları engellendi</string>
 
     <!-- Release Notes Items v1.7.1 -->
-    <string name="rel_v1_7_1_item1">12s / 24s Saat BiÃ§imi TutarlÄ±lÄ±ÄŸÄ± â€” alarm listesi, diyaloglar, Ã¶nizleme ve bildirimlerdeki tÃ¼m saatler seÃ§tiÄŸiniz biÃ§ime tam uyar</string>
-    <string name="rel_v1_7_1_item2">Esnek Tekrarlama Motoru â€” gÃ¼nlÃ¼k, haftalÄ±k, aylÄ±k (Ã¶r. ayÄ±n 20\'si, 3. salÄ±, seÃ§ilen gÃ¼nler) ve yÄ±llÄ±k dÃ¶ngÃ¼ler (Ã¶r. 20 Ekim, Ekim\'in 3. salÄ±sÄ±, seÃ§ilen aylar) desteÄŸi</string>
-    <string name="rel_v1_6_4_title">v1.6.4 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_6_3_title">v1.6.3 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_6_2_title">v1.6.2 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_6_1_title">v1.6.1 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_6_title">v1.6 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_5_title">v1.5 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_4_title">v1.4 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_3_title">v1.3 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_2_title">v1.2 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_1_title">v1.1 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_0_title">v1.0 Ä°lk SÃ¼rÃ¼m</string>
+    <string name="rel_v1_7_1_item1">12s / 24s Saat Biçimi Tutarlılığı — alarm listesi, diyaloglar, önizleme ve bildirimlerdeki tüm saatler seçtiğiniz biçime tam uyar</string>
+    <string name="rel_v1_7_1_item2">Esnek Tekrarlama Motoru — günlük, haftalık, aylık (ör. ayın 20\'si, 3. salı, seçilen günler) ve yıllık döngüler (ör. 20 Ekim, Ekim\'in 3. salısı, seçilen aylar) desteği</string>
+    <string name="rel_v1_6_4_title">v1.6.4 Sürüm Notları</string>
+    <string name="rel_v1_6_3_title">v1.6.3 Sürüm Notları</string>
+    <string name="rel_v1_6_2_title">v1.6.2 Sürüm Notları</string>
+    <string name="rel_v1_6_1_title">v1.6.1 Sürüm Notları</string>
+    <string name="rel_v1_6_title">v1.6 Sürüm Notları</string>
+    <string name="rel_v1_5_title">v1.5 Sürüm Notları</string>
+    <string name="rel_v1_4_title">v1.4 Sürüm Notları</string>
+    <string name="rel_v1_3_title">v1.3 Sürüm Notları</string>
+    <string name="rel_v1_2_title">v1.2 Sürüm Notları</string>
+    <string name="rel_v1_1_title">v1.1 Sürüm Notları</string>
+    <string name="rel_v1_0_title">v1.0 İlk Sürüm</string>
 
     <!-- Release Notes Items v1.7 -->
-    <string name="rel_v1_7_item1">CanlÄ± Erteleme Bildirimi â€” canlÄ± geri sayÄ±m, tam erteleme zamanÄ± ve sÃ¼resi ile hÄ±zlÄ± kapatma</string>
-    <string name="rel_v1_7_item2">GeliÅŸmiÅŸ Ã‡alma EkranÄ± â€” tam ekranda geÃ§erli saat ve alarmÄ±n ne zaman ertelendiÄŸi bilgisi</string>
+    <string name="rel_v1_7_item1">Canlı Erteleme Bildirimi — canlı geri sayım, tam erteleme zamanı ve süresi ile hızlı kapatma</string>
+    <string name="rel_v1_7_item2">Gelişmiş Çalma Ekranı — tam ekranda geçerli saat ve alarmın ne zaman ertelendiği bilgisi</string>
 
     <!-- Release Notes Items v1.6.5 -->
-    <string name="rel_v1_6_5_item1">Tek Seferlik Alarm DÃ¼zeltmesi â€” tek seferlik alarmlar artÄ±k Ã§aldÄ±ktan ve kapatÄ±ldÄ±ktan sonra otomatik olarak devre dÄ±ÅŸÄ± kalÄ±r, istenmeyen gÃ¼nlÃ¼k tekrarlar Ã¶nlenir</string>
+    <string name="rel_v1_6_5_item1">Tek Seferlik Alarm Düzeltmesi — tek seferlik alarmlar artık çaldıktan ve kapatıldıktan sonra otomatik olarak devre dışı kalır, istenmeyen günlük tekrarlar önlenir</string>
 
     <!-- Release Notes Items v1.6.4 -->
-    <string name="rel_v1_6_4_item1">KapsamlÄ± Ã‡evrimdÄ±ÅŸÄ± YerelleÅŸtirme â€” tÃ¼m ekranlar, sekmeler, iletiÅŸim pencereleri, sayaÃ§lar, kronometre, ayarlar, sÃ¼rÃ¼m notlarÄ± ve Ã§alma arayÃ¼zÃ¼ 11 dilde eksiksiz Ã§evrildi</string>
-    <string name="rel_v1_6_4_item2">Ä°lk AÃ§Ä±lÄ±ÅŸta Ã–ncelikli Dil SeÃ§imi â€” dil seÃ§ici penceresi sistem izinlerinden Ã¶nce doÄŸrudan gÃ¶sterilir</string>
-    <string name="rel_v1_6_4_item3">Evrensel Standart Rakamlar â€” sayÄ±lar net ve kolay okunabilirlik iÃ§in kesinlikle 1, 2, 3 olarak korunur</string>
+    <string name="rel_v1_6_4_item1">Kapsamlı Çevrimdışı Yerelleştirme — tüm ekranlar, sekmeler, iletişim pencereleri, sayaçlar, kronometre, ayarlar, sürüm notları ve çalma arayüzü 11 dilde eksiksiz çevrildi</string>
+    <string name="rel_v1_6_4_item2">İlk Açılışta Öncelikli Dil Seçimi — dil seçici penceresi sistem izinlerinden önce doğrudan gösterilir</string>
+    <string name="rel_v1_6_4_item3">Evrensel Standart Rakamlar — sayılar net ve kolay okunabilirlik için kesinlikle 1, 2, 3 olarak korunur</string>
 
     <!-- Release Notes Items v1.6.3 -->
-    <string name="rel_v1_6_3_item1">Ã‡ok Dilli Destek Temeli â€” uygulama iÃ§i dil seÃ§ici ve 11 Ã§evrimdÄ±ÅŸÄ± dil paketi</string>
-    <string name="rel_v1_6_3_item2">Ä°lk Kurulum DiyaloÄŸu â€” ilk aÃ§Ä±lÄ±ÅŸta tercih edilen dil ve temayÄ± seÃ§me imkanÄ±</string>
-    <string name="rel_v1_6_3_item3">Uygulama Ä°Ã§i Dil AyarlarÄ± â€” Ayarlar sayfasÄ±ndan ekran dilini dilediÄŸiniz an deÄŸiÅŸtirme</string>
+    <string name="rel_v1_6_3_item1">Çok Dilli Destek Temeli — uygulama içi dil seçici ve 11 çevrimdışı dil paketi</string>
+    <string name="rel_v1_6_3_item2">İlk Kurulum Diyaloğu — ilk açılışta tercih edilen dil ve temayı seçme imkanı</string>
+    <string name="rel_v1_6_3_item3">Uygulama İçi Dil Ayarları — Ayarlar sayfasından ekran dilini dilediğiniz an değiştirme</string>
 
     <!-- Release Notes Items v1.6.2 -->
-    <string name="rel_v1_6_2_item1">Android 9 Uyumluluk DÃ¼zeltmesi â€” Android 9 ve eski sÃ¼rÃ¼mlerdeki ani kapanmalar giderildi</string>
-    <string name="rel_v1_6_2_item2">Ã–n Plan Servisi KorumasÄ± â€” arka planda kesintisiz sayaÃ§ takibi saÄŸlandÄ±</string>
-    <string name="rel_v1_6_2_item3">SayaÃ§ UyarÄ±sÄ±nÄ± AnÄ±nda Susturma â€” Temizle veya SÄ±fÄ±rla ses Ã§almayÄ± anÄ±nda durdurur</string>
-    <string name="rel_v1_6_2_item4">AkÄ±llÄ± Bildirim YÃ¶nlendirmesi â€” bildirim baÅŸlÄ±ÄŸÄ± SayaÃ§/Kronometre durumunu gÃ¶sterir ve ilgili sekmeyi aÃ§ar</string>
-    <string name="rel_v1_6_2_item5">Temiz Alarm DÃ¶ngÃ¼sÃ¼ â€” arka plana sÄ±zmadan anÄ±nda kapatma ve kilit ekranÄ±na dÃ¶nÃ¼ÅŸ</string>
+    <string name="rel_v1_6_2_item1">Android 9 Uyumluluk Düzeltmesi — Android 9 ve eski sürümlerdeki ani kapanmalar giderildi</string>
+    <string name="rel_v1_6_2_item2">Ön Plan Servisi Koruması — arka planda kesintisiz sayaç takibi sağlandı</string>
+    <string name="rel_v1_6_2_item3">Sayaç Uyarısını Anında Susturma — Temizle veya Sıfırla ses çalmayı anında durdurur</string>
+    <string name="rel_v1_6_2_item4">Akıllı Bildirim Yönlendirmesi — bildirim başlığı Sayaç/Kronometre durumunu gösterir ve ilgili sekmeyi açar</string>
+    <string name="rel_v1_6_2_item5">Temiz Alarm Döngüsü — arka plana sızmadan anında kapatma ve kilit ekranına dönüş</string>
 
     <!-- Release Notes Items v1.6.1 -->
-    <string name="rel_v1_6_1_item1">F-Droid UyumluluÄŸu â€” temiz aÃ§Ä±k kaynak meta verileri, Apache-2.0 lisansÄ±, aÄŸ denetleyicisi kaldÄ±rÄ±ldÄ±</string>
-    <string name="rel_v1_6_1_item2">Ä°zin AkÄ±ÅŸÄ± SadeleÅŸtirmesi â€” modern ve eski Android sÃ¼rÃ¼mleri iÃ§in basitleÅŸtirilmiÅŸ izin yÃ¶netimi</string>
+    <string name="rel_v1_6_1_item1">F-Droid Uyumluluğu — temiz açık kaynak meta verileri, Apache-2.0 lisansı, ağ denetleyicisi kaldırıldı</string>
+    <string name="rel_v1_6_1_item2">İzin Akışı Sadeleştirmesi — modern ve eski Android sürümleri için basitleştirilmiş izin yönetimi</string>
 
     <!-- Release Notes Items v1.6 -->
-    <string name="rel_v1_6_item1">KapatÄ±lamayan Arka Plan Bildirimi â€” sayaÃ§ ve kronometre Ã§alÄ±ÅŸÄ±rken bildirim kaydÄ±rÄ±lamaz, \'TÃ¼mÃ¼nÃ¼ Durdur\' butonu eklendi</string>
-    <string name="rel_v1_6_item2">AÃ§Ä±k Mod Alarm Saati KontrastÄ± â€” alarm saatleri iÃ§in yÃ¼ksek kontrastlÄ± net renkler</string>
-    <string name="rel_v1_6_item3">AÃ§Ä±k Mod Arka Plan Dengesi â€” parlaklÄ±k kaydÄ±rÄ±cÄ±sÄ±nÄ±n daha iÅŸlevsel olmasÄ± iÃ§in ideal zemin tonu</string>
+    <string name="rel_v1_6_item1">Kapatılamayan Arka Plan Bildirimi — sayaç ve kronometre çalışırken bildirim kaydırılamaz, \'Tümünü Durdur\' butonu eklendi</string>
+    <string name="rel_v1_6_item2">Açık Mod Alarm Saati Kontrastı — alarm saatleri için yüksek kontrastlı net renkler</string>
+    <string name="rel_v1_6_item3">Açık Mod Arka Plan Dengesi — parlaklık kaydırıcısının daha işlevsel olması için ideal zemin tonu</string>
 
     <!-- Release Notes Items v1.5 -->
-    <string name="rel_v1_5_item1">KalÄ±cÄ± Ã–zel ParÃ§a â€” en son seÃ§ilen mÃ¼zik dosyasÄ± yeni alarmlara otomatik uygulanÄ±r</string>
-    <string name="rel_v1_5_item2">Ã‡oklu SayaÃ§lar â€” aynÄ± anda 5 adede kadar baÄŸÄ±msÄ±z geri sayÄ±m sayacÄ± Ã§alÄ±ÅŸtÄ±rÄ±n</string>
-    <string name="rel_v1_5_item3">Pure Dark Modu â€” OLED ekranlarda pil tasarrufu saÄŸlayan gerÃ§ek AMOLED siyah tema</string>
-    <string name="rel_v1_5_item4">AÃ§Ä±k Mod ParlaklÄ±k AyarÄ± â€” arka planÄ± griden saf beyaza kadar ayarlayÄ±n</string>
-    <string name="rel_v1_5_item5">Arka Plan SayaÃ§ ve Kronometre â€” uygulama arka plandayken Ã¶n plan servisiyle Ã§alÄ±ÅŸmaya devam eder</string>
-    <string name="rel_v1_5_item6">Sessiz ve RahatsÄ±z Etmeyin Modunda Ã‡alar â€” alarmlar zil sesi seviyesini aÅŸarak mutlaka Ã§alar</string>
+    <string name="rel_v1_5_item1">Kalıcı Özel Parça — en son seçilen müzik dosyası yeni alarmlara otomatik uygulanır</string>
+    <string name="rel_v1_5_item2">Çoklu Sayaçlar — aynı anda 5 adede kadar bağımsız geri sayım sayacı çalıştırın</string>
+    <string name="rel_v1_5_item3">Pure Dark Modu — OLED ekranlarda pil tasarrufu sağlayan gerçek AMOLED siyah tema</string>
+    <string name="rel_v1_5_item4">Açık Mod Parlaklık Ayarı — arka planı griden saf beyaza kadar ayarlayın</string>
+    <string name="rel_v1_5_item5">Arka Plan Sayaç ve Kronometre — uygulama arka plandayken ön plan servisiyle çalışmaya devam eder</string>
+    <string name="rel_v1_5_item6">Sessiz ve Rahatsız Etmeyin Modunda Çalar — alarmlar zil sesi seviyesini aşarak mutlaka çalar</string>
 
     <!-- Release Notes Items v1.4 -->
-    <string name="rel_v1_4_item1">Resmi Paket AdÄ± â€” paket kimliÄŸi com.beemasfincon.cyclicalarms olarak gÃ¼ncellendi</string>
-    <string name="rel_v1_4_item2">GÃ¼venilirlik Ä°yileÅŸtirmeleri â€” alarm zamanlama ve servis yaÅŸam dÃ¶ngÃ¼sÃ¼ gÃ¼Ã§lendirildi</string>
+    <string name="rel_v1_4_item1">Resmi Paket Adı — paket kimliği com.beemasfincon.cyclicalarms olarak güncellendi</string>
+    <string name="rel_v1_4_item2">Güvenilirlik İyileştirmeleri — alarm zamanlama ve servis yaşam döngüsü güçlendirildi</string>
 
     <!-- Release Notes Items v1.3 -->
-    <string name="rel_v1_3_item1">SayaÃ§ â€” ilerleme halkalÄ± geri sayÄ±m sayacÄ±, hÄ±zlÄ± Ã¶n ayarlar (1dkâ€“30dk), ses ve titreÅŸim uyarÄ±sÄ±</string>
-    <string name="rel_v1_3_item2">Kronometre â€” tur kayÄ±tlÄ± zaman takibi, en hÄ±zlÄ±/yavaÅŸ tur vurgularÄ± ve sesli dokunma geri bildirimi</string>
-    <string name="rel_v1_3_item3">SÄ±kÄ± Kilit EkranÄ± GizliliÄŸi â€” kilit ekranÄ± Ã¼zerinde yalnÄ±zca alarm aktif Ã§alarken gÃ¶rÃ¼nÃ¼r</string>
-    <string name="rel_v1_3_item4">4 Sekmeli Gezinme â€” Alarmlar, SayaÃ§, Kronometre ve HakkÄ±nda sayfasÄ± iÃ§eren Ayarlar</string>
-    <string name="rel_v1_3_item5">VarsayÄ±lan DÃ¶ngÃ¼sel Sekme â€” yeni alarmlar doÄŸrudan DÃ¶ngÃ¼sel GÃ¼nler sekmesinde aÃ§Ä±lÄ±r</string>
-    <string name="rel_v1_3_item6">Simge UyumluluÄŸu â€” uygulama simgesi baÅŸlatÄ±cÄ±da tam ve dÃ¼zgÃ¼n gÃ¶rÃ¼nÃ¼r</string>
+    <string name="rel_v1_3_item1">Sayaç — ilerleme halkalı geri sayım sayacı, hızlı ön ayarlar (1dk–30dk), ses ve titreşim uyarısı</string>
+    <string name="rel_v1_3_item2">Kronometre — tur kayıtlı zaman takibi, en hızlı/yavaş tur vurguları ve sesli dokunma geri bildirimi</string>
+    <string name="rel_v1_3_item3">Sıkı Kilit Ekranı Gizliliği — kilit ekranı üzerinde yalnızca alarm aktif çalarken görünür</string>
+    <string name="rel_v1_3_item4">4 Sekmeli Gezinme — Alarmlar, Sayaç, Kronometre ve Hakkında sayfası içeren Ayarlar</string>
+    <string name="rel_v1_3_item5">Varsayılan Döngüsel Sekme — yeni alarmlar doğrudan Döngüsel Günler sekmesinde açılır</string>
+    <string name="rel_v1_3_item6">Simge Uyumluluğu — uygulama simgesi başlatıcıda tam ve düzgün görünür</string>
 
     <!-- Release Notes Items v1.2 -->
-    <string name="rel_v1_2_item1">Spiral Ã‡izim Simgesi â€” simetrik kalem Ã§izimi Ã§alar saat baÅŸlatÄ±cÄ± simgesi</string>
-    <string name="rel_v1_2_item2">Her Alarma Ã–zel Erteleme â€” her alarm iÃ§in ayrÄ± erteleme sÃ¼resi belirleme</string>
-    <string name="rel_v1_2_item3">Yerel Kilit EkranÄ± Ã‡alma â€” kilit Ã¼zerinde PIN istemeden doÄŸrudan Ã§alar</string>
-    <string name="rel_v1_2_item4">Ã–zel Sayfa DÃ¼zeni â€” 4 sekmeli temiz arayÃ¼z</string>
-    <string name="rel_v1_2_item5">12S / 24S Saat FormatÄ± â€” bÃ¼yÃ¼k harfli AM/PM veya 24 saat seÃ§eneÄŸi</string>
-    <string name="rel_v1_2_item6">Tarihte YÄ±l GÃ¶sterimi â€” ana ekranda tam yÄ±l gÃ¶sterimi (Ã¶rn. Cts, 5 Eyl 2026)</string>
-    <string name="rel_v1_2_item7">Ä°lk AÃ§Ä±lÄ±ÅŸ Tema UyarÄ±sÄ± â€” durum Ã§ubuÄŸu simgelerinin kusursuz gÃ¶rÃ¼nÃ¼rlÃ¼ÄŸÃ¼</string>
-    <string name="rel_v1_2_item8">Uygulama Ä°Ã§i Ä°zin YÃ¶neticisi â€” bildirim, kesin alarm ve pencere izinlerini yÃ¶netme</string>
-    <string name="rel_v1_2_item9">Destek ve Topluluk KartÄ± â€” geri bildirim ve hata bildirimi iÃ§in doÄŸrudan iletiÅŸim</string>
+    <string name="rel_v1_2_item1">Spiral Çizim Simgesi — simetrik kalem çizimi çalar saat başlatıcı simgesi</string>
+    <string name="rel_v1_2_item2">Her Alarma Özel Erteleme — her alarm için ayrı erteleme süresi belirleme</string>
+    <string name="rel_v1_2_item3">Yerel Kilit Ekranı Çalma — kilit üzerinde PIN istemeden doğrudan çalar</string>
+    <string name="rel_v1_2_item4">Özel Sayfa Düzeni — 4 sekmeli temiz arayüz</string>
+    <string name="rel_v1_2_item5">12S / 24S Saat Formatı — büyük harfli AM/PM veya 24 saat seçeneği</string>
+    <string name="rel_v1_2_item6">Tarihte Yıl Gösterimi — ana ekranda tam yıl gösterimi (örn. Cts, 5 Eyl 2026)</string>
+    <string name="rel_v1_2_item7">İlk Açılış Tema Uyarısı — durum çubuğu simgelerinin kusursuz görünürlüğü</string>
+    <string name="rel_v1_2_item8">Uygulama İçi İzin Yöneticisi — bildirim, kesin alarm ve pencere izinlerini yönetme</string>
+    <string name="rel_v1_2_item9">Destek ve Topluluk Kartı — geri bildirim ve hata bildirimi için doğrudan iletişim</string>
 
     <!-- Release Notes Items v1.1 -->
-    <string name="rel_v1_1_item1">Ayarlarda Koyu / AÃ§Ä±k / Sistem temasÄ± seÃ§ici</string>
-    <string name="rel_v1_1_item2">Alarm dÃ¼zenleyici mevcut saatle baÅŸlar</string>
-    <string name="rel_v1_1_item3">Dakika seÃ§ici daima gÃ¶rÃ¼nÃ¼r</string>
-    <string name="rel_v1_1_item4">Yeni YÃ¼ksek Tonlu alarm sesi â€” iki tonlu uyarÄ± sesi</string>
-    <string name="rel_v1_1_item5">Yeni alarmlar iÃ§in ses seviyesi varsayÄ±lan olarak maksimumda</string>
-    <string name="rel_v1_1_item6">Ana ekranda Beema\'s FINCON imzasÄ±</string>
+    <string name="rel_v1_1_item1">Ayarlarda Koyu / Açık / Sistem teması seçici</string>
+    <string name="rel_v1_1_item2">Alarm düzenleyici mevcut saatle başlar</string>
+    <string name="rel_v1_1_item3">Dakika seçici daima görünür</string>
+    <string name="rel_v1_1_item4">Yeni Yüksek Tonlu alarm sesi — iki tonlu uyarı sesi</string>
+    <string name="rel_v1_1_item5">Yeni alarmlar için ses seviyesi varsayılan olarak maksimumda</string>
+    <string name="rel_v1_1_item6">Ana ekranda Beema\'s FINCON imzası</string>
 
     <!-- Release Notes Items v1.0 -->
-    <string name="rel_v1_0_item1">DÃ¶ngÃ¼sel alarmlar â€” baÅŸlangÄ±Ã§ tarihinden itibaren her N gÃ¼nde bir tekrar</string>
-    <string name="rel_v1_0_item2">HaftalÄ±k alarmlar â€” haftanÄ±n gÃ¼nlerini serbestÃ§e seÃ§in</string>
-    <string name="rel_v1_0_item3">7 dahili ses ve Ã¶zel ses dosyasÄ± desteÄŸi</string>
-    <string name="rel_v1_0_item4">Ayarlanabilir erteleme ve titreÅŸim</string>
-    <string name="rel_v1_0_item5">Temizlenebilir alarm geÃ§miÅŸi kaydÄ±</string>
+    <string name="rel_v1_0_item1">Döngüsel alarmlar — başlangıç tarihinden itibaren her N günde bir tekrar</string>
+    <string name="rel_v1_0_item2">Haftalık alarmlar — haftanın günlerini serbestçe seçin</string>
+    <string name="rel_v1_0_item3">7 dahili ses ve özel ses dosyası desteği</string>
+    <string name="rel_v1_0_item4">Ayarlanabilir erteleme ve titreşim</string>
+    <string name="rel_v1_0_item5">Temizlenebilir alarm geçmişi kaydı</string>
 
     <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
-    <string name="rename_timer_title">SayacÄ± Yeniden AdlandÄ±r</string>
+    <string name="rename_timer_title">Sayacı Yeniden Adlandır</string>
     <string name="widget_name">Cyclic Alarms Widget</string>
-    <string name="widget_description">Sonraki alarmÄ± ve SayaÃ§ ile Kronometre kÄ±sayollarÄ±nÄ± gÃ¶sterir</string>
+    <string name="widget_description">Sonraki alarmı ve Sayaç ile Kronometre kısayollarını gösterir</string>
     <string name="widget_next_alarm_label">Sonraki Alarm</string>
-    <string name="widget_tap_to_manage">AlarmlarÄ± yÃ¶netmek iÃ§in dokunun</string>
+    <string name="widget_tap_to_manage">Alarmları yönetmek için dokunun</string>
     <string name="widget_refresh">Yenile</string>
     <string name="tile_next_alarm">Sonraki Alarm</string>
     <string name="tile_no_alarm">Alarm Yok</string>
-    <string name="tile_tap_to_open">AÃ§mak iÃ§in dokunun</string>
-    <string name="tile_running">Ã‡alÄ±ÅŸÄ±yor</string>
-    <string name="tile_paused">DuraklatÄ±ldÄ±</string>
-    <string name="rel_v1_8_4_title">v1.8.4 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v1_8_4_item1">Ana Ekran Widget\'Ä± â€” sonraki alarmÄ± ve SayaÃ§ ile Kronometre kÄ±sayollarÄ±nÄ± gÃ¶sterir</string>
-    <string name="rel_v1_8_4_item2">HÄ±zlÄ± Ayarlar Bildirim KutucuklarÄ± â€” Sonraki Alarm, SayaÃ§ ve Kronometre iÃ§in hÄ±zlÄ± ayarlar paneli kutucuklarÄ±</string>
-    <string name="rel_v1_8_4_item3">SayaÃ§larÄ± Yeniden AdlandÄ±r â€” Ã¶zel ad vermek iÃ§in herhangi bir sayaÃ§ baÅŸlÄ±ÄŸÄ±na dokunun</string>
-    <string name="rel_v1_8_4_item4">Bildirim ve Ses DÃ¼zeltmesi â€” Ã§alan sayaÃ§ Ã¼zerindeki ek bildirim sesi ve kapatÄ±ldÄ±ktan sonra kalan bildirimler temizlendi</string>
-    <string name="setting_timer_auto_open_title">SayaÃ§ bitince uygulamayÄ± otomatik aÃ§</string>
-    <string name="setting_timer_auto_open_subtitle">SayaÃ§ bittiÄŸinde uygulamaya otomatik geÃ§; kapalÄ±ysa tÄ±klanabilir bildirimle Ã§alar</string>
+    <string name="tile_tap_to_open">Açmak için dokunun</string>
+    <string name="tile_running">Çalışıyor</string>
+    <string name="tile_paused">Duraklatıldı</string>
+    <string name="rel_v1_8_4_title">v1.8.4 Sürüm Notları</string>
+    <string name="rel_v1_8_4_item1">Ana Ekran Widget\'ı — sonraki alarmı ve Sayaç ile Kronometre kısayollarını gösterir</string>
+    <string name="rel_v1_8_4_item2">Hızlı Ayarlar Bildirim Kutucukları — Sonraki Alarm, Sayaç ve Kronometre için hızlı ayarlar paneli kutucukları</string>
+    <string name="rel_v1_8_4_item3">Sayaçları Yeniden Adlandır — özel ad vermek için herhangi bir sayaç başlığına dokunun</string>
+    <string name="rel_v1_8_4_item4">Bildirim ve Ses Düzeltmesi — çalan sayaç üzerindeki ek bildirim sesi ve kapatıldıktan sonra kalan bildirimler temizlendi</string>
+    <string name="setting_timer_auto_open_title">Sayaç bitince uygulamayı otomatik aç</string>
+    <string name="setting_timer_auto_open_subtitle">Sayaç bittiğinde uygulamaya otomatik geç; kapalıysa tıklanabilir bildirimle çalar</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">v2.0 SÃ¼rÃ¼m NotlarÄ±</string>
-    <string name="rel_v2_0_item1">YÃ¼zen Ada Gezinme Ã‡ubuÄŸu â€” altta yalnÄ±zca simgelerden oluÅŸan sade hap Ã§ubuk</string>
-    <string name="rel_v2_0_item2">YumuÅŸak KaydÄ±rma BulanÄ±klÄ±ÄŸÄ± â€” aÅŸaÄŸÄ±da kaydÄ±rÄ±lacak iÃ§erik olduÄŸunda alt kenarda yumuÅŸak geÃ§iÅŸ</string>
-    <string name="rel_v2_0_item3">Daha Sade AralÄ±k Etiketi â€” \'DÃ–NGÃœSEL Â· HER 3 GÃœNDE\' yerine yalnÄ±zca \'HER 3 GÃœNDE\' gÃ¶sterilir</string>
+    <string name="rel_v2_0_title">v2.0 Sürüm Notları</string>
+    <string name="rel_v2_0_item1">Yüzen Ada Gezinme Çubuğu — altta yalnızca simgelerden oluşan sade hap çubuk</string>
+    <string name="rel_v2_0_item2">Yumuşak Kaydırma Bulanıklığı — aşağıda kaydırılacak içerik olduğunda alt kenarda yumuşak geçiş</string>
+    <string name="rel_v2_0_item3">Daha Sade Aralık Etiketi — \'DÖNGÜSEL · HER 3 GÜNDE\' yerine yalnızca \'HER 3 GÜNDE\' gösterilir</string>
 
     <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
     <string name="whats_new_title">v2.1 Yenilikleri</string>
-    <string name="whats_new_subtitle">Bu gÃ¼ncellemedeki deÄŸiÅŸiklikler</string>
+    <string name="whats_new_subtitle">Bu güncellemedeki değişiklikler</string>
     <string name="btn_continue">Devam Et</string>
     <string name="weeks_word">hafta</string>
     <string name="months_word">ay</string>
-    <string name="years_word">yÄ±l</string>
+    <string name="years_word">yıl</string>
     <string name="every_n_weeks_badge">HER %dH</string>
     <string name="every_n_months_badge">HER %dA</string>
     <string name="every_n_years_badge">HER %dY</string>
     <string name="setting_cat_general">GENEL</string>
-    <string name="setting_cat_appearance">GÃ–RÃœNÃœM</string>
-    <string name="setting_cat_behavior">SAYAÃ‡LAR VE UYARILAR</string>
+    <string name="setting_cat_appearance">GÖRÜNÜM</string>
+    <string name="setting_cat_behavior">SAYAÇLAR VE UYARILAR</string>
     <string name="setting_cat_about">HAKKINDA</string>
     <string name="rel_v2_1_title">v2.1</string>
-    <string name="rel_v2_1_item1">Yenilikler EkranÄ± â€” kurulum veya gÃ¼ncelleme sonrasÄ± izinlerden Ã¶nce hemen gÃ¶sterilir</string>
-    <string name="rel_v2_1_item2">Her N Hafta / Ay / YÄ±l â€” haftalÄ±k, aylÄ±k ve yÄ±llÄ±k alarmlar iÃ§in Ã¶zel aralÄ±k desteÄŸi</string>
-    <string name="rel_v2_1_item3">DÃ¼zenli Ayarlar â€” kategorilere gÃ¶re gruplandÄ±rÄ±ldÄ± ve HakkÄ±nda bÃ¶lÃ¼mÃ¼ en alta alÄ±ndÄ±</string>
-    <string name="rel_v2_1_item4">F-Droid Notu â€” imzalama ve yayÄ±nlama sÃ¼reci nedeniyle olasÄ± gecikme bilgisi eklendi</string>
-    <string name="setting_desc_general">Uygulama dili ve Ã§evrimdÄ±ÅŸÄ± yerelleÅŸtirme</string>
-    <string name="setting_desc_appearance">Tema, parlaklÄ±k, 12S/24S biÃ§imi ve ana ekran saati</string>
-    <string name="setting_desc_behavior">SayaÃ§ bittiÄŸinde otomatik aÃ§Ä±lma davranÄ±ÅŸÄ±</string>
-    <string name="setting_desc_permissions">Bildirimler, kesin alarmlar, tam ekran ve Ã¼stte gÃ¶sterme</string>
+    <string name="rel_v2_1_item1">Yenilikler Ekranı — kurulum veya güncelleme sonrası izinlerden önce hemen gösterilir</string>
+    <string name="rel_v2_1_item2">Her N Hafta / Ay / Yıl — haftalık, aylık ve yıllık alarmlar için özel aralık desteği</string>
+    <string name="rel_v2_1_item3">Düzenli Ayarlar — kategorilere göre gruplandırıldı ve Hakkında bölümü en alta alındı</string>
+    <string name="rel_v2_1_item4">F-Droid Notu — imzalama ve yayınlama süreci nedeniyle olası gecikme bilgisi eklendi</string>
+    <string name="setting_desc_general">Uygulama dili ve çevrimdışı yerelleştirme</string>
+    <string name="setting_desc_appearance">Tema, parlaklık, 12S/24S biçimi ve ana ekran saati</string>
+    <string name="setting_desc_behavior">Sayaç bittiğinde otomatik açılma davranışı</string>
+    <string name="setting_desc_permissions">Bildirimler, kesin alarmlar, tam ekran ve üstte gösterme</string>
     <string name="recurrence_section_title">Tekrarlama</string>
     <string name="recurrence_repeat">Tekrarla</string>
-    <string name="unit_days_cap">GÃ¼n</string>
+    <string name="unit_days_cap">Gün</string>
     <string name="unit_weeks_cap">Hafta</string>
     <string name="unit_months_cap">Ay</string>
-    <string name="unit_years_cap">YÄ±l</string>
+    <string name="unit_years_cap">Yıl</string>
 
     <!-- v2.3 F-Droid Update Checker -->
-    <string name="setting_cat_updates">GÃ¼ncellemeler</string>
-    <string name="setting_desc_updates">F-Droid Ã¼zerinde yeni sÃ¼rÃ¼mleri denetle ve otomatik indir</string>
-    <string name="check_for_updates_title">GÃ¼ncellemeleri Denetle</string>
+    <string name="setting_cat_updates">Güncellemeler</string>
+    <string name="setting_desc_updates">F-Droid üzerinde yeni sürümleri denetle ve otomatik indir</string>
+    <string name="check_for_updates_title">Güncellemeleri Denetle</string>
     <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
-    <string name="btn_check_updates">GÃ¼ncellemeleri Denetle</string>
-    <string name="update_checking">F-Droid denetleniyorâ€¦</string>
-    <string name="update_up_to_date">En gÃ¼ncel sÃ¼rÃ¼mÃ¼ kullanÄ±yorsunuz.</string>
-    <string name="update_available_title">GÃ¼ncelleme Mevcut</string>
+    <string name="btn_check_updates">Güncellemeleri Denetle</string>
+    <string name="update_checking">F-Droid denetleniyor…</string>
+    <string name="update_up_to_date">En güncel sürümü kullanıyorsunuz.</string>
+    <string name="update_available_title">Güncelleme Mevcut</string>
     <string name="update_available_msg">Version %s is available on F-Droid.</string>
-    <string name="update_ready_title">Kuruluma HazÄ±r</string>
+    <string name="update_ready_title">Kuruluma Hazır</string>
     <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
-    <string name="update_downloading">Downloading APK from F-Droidâ€¦</string>
-    <string name="btn_download">Ä°ndir</string>
-    <string name="btn_install_now">Åžimdi Kur</string>
+    <string name="update_downloading">Downloading APK from F-Droid…</string>
+    <string name="btn_download">İndir</string>
+    <string name="btn_install_now">Şimdi Kur</string>
     <string name="btn_later">Sonra</string>
-    <string name="setting_auto_check_updates_title">AÃ§Ä±lÄ±ÅŸta gÃ¼ncellemeleri denetle</string>
+    <string name="setting_auto_check_updates_title">Açılışta güncellemeleri denetle</string>
     <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
-    <string name="setting_auto_download_updates_title">GÃ¼ncellemeleri otomatik indir</string>
+    <string name="setting_auto_download_updates_title">Güncellemeleri otomatik indir</string>
     <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
-    <string name="rel_v2_3_title">v2.3 (GÃ¼ncel SÃ¼rÃ¼m)</string>
-    <string name="rel_v2_3_item1">F-Droid Update Checker â€” check for updates in Settings or automatically on launch</string>
-    <string name="rel_v2_3_item2">Optional Auto-Download â€” automatically fetch new F-Droid APKs and prompt to install</string>
-    <string name="rel_v2_3_item3">Card &amp; Navigation Polish â€” distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
+    <string name="rel_v2_3_title">v2.3 (Güncel Sürüm)</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
     <!-- v2.9.2 Wake-Up Assurance Mode -->
     <string name="wakeup_section_title">UYANMA GÜVENCESİ</string>
     <string name="wakeup_toggle_title">Uyanma güvencesini etkinleştir</string>
@@ -492,7 +492,7 @@
     <string name="world_clock_no_results">Eşleşen saat dilimi bulunamadı</string>
     <string name="world_clock_widget_no_selected">Ülke seçilmedi</string>
     <string name="world_clock_widget_tap_select">Eklemek için dokunun</string>
-    <string name="widget_world_home_name">Dünya Saati: Ev</string>
+    <string name="widget_world_home_name">Saat: Ev</string>
     <string name="widget_world_home_desc">Ev ülkenizin canlı saatini gösterir</string>
     <string name="widget_world_selected_name">Dünya Saati: Seçili Ülke</string>
     <string name="widget_world_selected_desc">Seçili ülkenin canlı saatini gösterir</string>
@@ -503,4 +503,11 @@
     <string name="world_clock_converter_preview">ÖNİZLEME</string>
     <string name="world_clock_converter_reset">Şimdiye Sıfırla</string>
     <string name="world_clock_converter_hint">Ülkeler arası saatleri karşılaştırmak için kaydırın</string>
+
+    <string name="widget_clock_minimal_name">Saat: Minimal</string>
+    <string name="widget_clock_minimal_desc">Tarih rozetli ortalanmış uyarlanabilir dijital saat</string>
+    <string name="widget_clock_stacked_name">Saat: Yığılmış</string>
+    <string name="widget_clock_stacked_desc">Vurgu çubuklu ve tarihli iki satırlı saat</string>
+    <string name="widget_world_multi_name">Dünya Saati: Üçlü</string>
+    <string name="widget_world_multi_desc">Ev ve en fazla iki seçili ülke tek kartta</string>
 </resources>

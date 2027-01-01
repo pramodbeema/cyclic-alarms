@@ -2,422 +2,422 @@
     <string name="app_name">Cyclic Alarms</string>
 
     <!-- Bottom Navigation -->
-    <string name="nav_alarms">Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª</string>
-    <string name="nav_timer">Ø§Ù„Ù…Ø¤Ù‚Øª</string>
-    <string name="nav_stopwatch">Ø³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§Ù</string>
-    <string name="nav_settings">Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</string>
+    <string name="nav_alarms">المنبهات</string>
+    <string name="nav_timer">المؤقت</string>
+    <string name="nav_stopwatch">ساعة الإيقاف</string>
+    <string name="nav_settings">الإعدادات</string>
 
     <!-- First Run Setup -->
-    <string name="welcome_title">Ù…Ø±Ø­Ø¨Ù‹Ø§ Ø¨Ùƒ ÙÙŠ Cyclic Alarms</string>
-    <string name="first_run_subtitle">Ø§Ø®ØªØ± Ù„ØºØªÙƒ ÙˆØ§Ù„Ù…Ø¸Ù‡Ø± Ù„Ù„Ø¨Ø¯Ø¡. ÙŠÙ…ÙƒÙ†Ùƒ ØªØºÙŠÙŠØ±Ù‡Ø§ ÙÙŠ Ø£ÙŠ ÙˆÙ‚Øª Ù…Ù† Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª.</string>
-    <string name="select_language">Ø§Ù„Ù„ØºØ©</string>
-    <string name="select_theme">Ø§Ù„Ù…Ø¸Ù‡Ø±</string>
-    <string name="save_and_continue">Ø­ÙØ¸ ÙˆÙ…ØªØ§Ø¨Ø¹Ø©</string>
+    <string name="welcome_title">مرحبًا بك في Cyclic Alarms</string>
+    <string name="first_run_subtitle">اختر لغتك والمظهر للبدء. يمكنك تغييرها في أي وقت من الإعدادات.</string>
+    <string name="select_language">اللغة</string>
+    <string name="select_theme">المظهر</string>
+    <string name="save_and_continue">حفظ ومتابعة</string>
 
     <!-- Settings Page -->
-    <string name="settings_title">Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</string>
-    <string name="setting_language_title">Ù„ØºØ© Ø§Ù„ØªØ·Ø¨ÙŠÙ‚</string>
-    <string name="setting_language_subtitle">ØªØºÙŠÙŠØ± Ù„ØºØ© Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø¨Ø§Ù„ÙƒØ§Ù…Ù„ Ø¯ÙˆÙ† Ø§ØªØµØ§Ù„ Ø¨Ø§Ù„Ø¥Ù†ØªØ±Ù†Øª</string>
-    <string name="setting_theme_title">Ø§Ù„Ù…Ø¸Ù‡Ø±</string>
-    <string name="setting_clock_format_title">ØªÙ†Ø³ÙŠÙ‚ Ø¹Ø±Ø¶ Ø§Ù„Ø³Ø§Ø¹Ø©</string>
-    <string name="setting_clock_format_subtitle">Ø§Ø®ØªØ± ÙƒÙŠÙÙŠØ© Ø¹Ø±Ø¶ Ø§Ù„ÙˆÙ‚Øª Ø¹Ù„Ù‰ Ø´Ø§Ø´Ø© Ø§Ù„Ø³Ø§Ø¹Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</string>
-    <string name="setting_show_home_clock_title">Ø¥Ø¸Ù‡Ø§Ø± Ø§Ù„Ø³Ø§Ø¹Ø© Ø§Ù„Ù…Ø¨Ø§Ø´Ø±Ø© ÙÙŠ Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</string>
-    <string name="setting_show_home_clock_subtitle">Ø¹Ø±Ø¶ Ø§Ù„ÙˆÙ‚Øª Ø§Ù„Ù…Ø¨Ø§Ø´Ø± ÙˆØ§Ù„ØªØ§Ø±ÙŠØ® Ø§Ù„Ø­Ø§Ù„ÙŠ Ø£Ø³ÙÙ„ Ø¹Ù†ÙˆØ§Ù† Ø§Ù„ØªØ·Ø¨ÙŠÙ‚</string>
-    <string name="setting_permissions_title">Ø§Ù„Ø£Ø°ÙˆÙ†Ø§Øª ÙˆØ§Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ù†Ø¸Ø§Ù…</string>
-    <string name="setting_permissions_subtitle">Ø¥Ø¯Ø§Ø±Ø© Ø£Ø°ÙˆÙ†Ø§Øª Ø§Ù„Ù†Ø¸Ø§Ù… Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø© Ù„Ø¯Ù‚Ø© Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ ÙˆØ´Ø§Ø´Ø© Ø§Ù„Ù‚ÙÙ„</string>
-    <string name="about_cyclic_alarms">Ø­ÙˆÙ„ Cyclic Alarms</string>
-    <string name="about_cyclic_alarms_subtitle">Ø§Ù„Ø¥ØµØ¯Ø§Ø± %1$s â€¢ Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± ÙˆØ§Ù„Ø¯Ø¹Ù… ÙˆÙ…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ù…Ø·ÙˆØ±</string>
-    <string name="tinted">Ù…Ø¸Ù„Ù„</string>
-    <string name="pure_white">Ø£Ø¨ÙŠØ¶ Ù†Ø§ØµØ¹</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="setting_language_title">لغة التطبيق</string>
+    <string name="setting_language_subtitle">تغيير لغة التطبيق بالكامل دون اتصال بالإنترنت</string>
+    <string name="setting_theme_title">المظهر</string>
+    <string name="setting_clock_format_title">تنسيق عرض الساعة</string>
+    <string name="setting_clock_format_subtitle">اختر كيفية عرض الوقت على شاشة الساعة الرئيسية</string>
+    <string name="setting_show_home_clock_title">إظهار الساعة المباشرة في الرئيسية</string>
+    <string name="setting_show_home_clock_subtitle">عرض الوقت المباشر والتاريخ الحالي أسفل عنوان التطبيق</string>
+    <string name="setting_permissions_title">الأذونات والوصول إلى النظام</string>
+    <string name="setting_permissions_subtitle">إدارة أذونات النظام المطلوبة لدقة التنبيه وشاشة القفل</string>
+    <string name="about_cyclic_alarms">حول Cyclic Alarms</string>
+    <string name="about_cyclic_alarms_subtitle">الإصدار %1$s • ملاحظات الإصدار والدعم ومعلومات المطور</string>
+    <string name="tinted">مظلل</string>
+    <string name="pure_white">أبيض ناصع</string>
 
     <!-- Theme options -->
-    <string name="theme_pure_dark">Ø¯Ø§ÙƒÙ† Ø®Ø§Ù„Øµ</string>
-    <string name="theme_dark">Ø¯Ø§ÙƒÙ†</string>
-    <string name="theme_system">Ø§Ù„Ù†Ø¸Ø§Ù…</string>
-    <string name="theme_light">ÙØ§ØªØ­</string>
-    <string name="background_brightness">Ø³Ø·ÙˆØ¹ Ø§Ù„Ø®Ù„ÙÙŠØ©</string>
+    <string name="theme_pure_dark">داكن خالص</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="background_brightness">سطوع الخلفية</string>
 
-    <string name="time_format_12h">12 Ø³Ø§Ø¹Ø© (Øµ/Ù…)</string>
-    <string name="time_format_24h">24 Ø³Ø§Ø¹Ø©</string>
+    <string name="time_format_12h">12 ساعة (ص/م)</string>
+    <string name="time_format_24h">24 ساعة</string>
 
     <!-- Permissions -->
-    <string name="perm_notifications">Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª</string>
-    <string name="perm_notifications_sub">Ù…Ø·Ù„ÙˆØ¨ Ù„ØªØ´ØºÙŠÙ„ Ø£ØµÙˆØ§Øª Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ Ø§Ù„Ø¹Ø§Ù„ÙŠØ© ÙˆØ§Ù„Ù„Ø§ÙØªØ§Øª</string>
-    <string name="perm_exact_alarm">Ø¬Ø¯ÙˆÙ„Ø© Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ Ø¨Ø¯Ù‚Ø©</string>
-    <string name="perm_exact_alarm_sub">ÙŠØ³Ù…Ø­ Ø¨Ø§Ù†Ø·Ù„Ø§Ù‚ Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ ÙÙŠ Ø§Ù„ÙˆÙ‚Øª Ø§Ù„Ù…Ø­Ø¯Ø¯ ØªÙ…Ø§Ù…Ù‹Ø§</string>
-    <string name="perm_fullscreen">ØªÙ†Ø¨ÙŠÙ‡Ø§Øª Ù…Ù„Ø¡ Ø§Ù„Ø´Ø§Ø´Ø©</string>
-    <string name="perm_fullscreen_sub">ÙŠØ¹Ø±Ø¶ Ø´Ø§Ø´Ø© Ø§Ù„Ø±Ù†ÙŠÙ† ÙÙˆÙ‚ Ø´Ø§Ø´Ø© Ø§Ù„Ù‚ÙÙ„ Ø¹Ù†Ø¯ Ù‚ÙÙ„ Ø§Ù„Ø¬Ù‡Ø§Ø²</string>
-    <string name="perm_overlay">Ø§Ù„Ø¸Ù‡ÙˆØ± ÙÙˆÙ‚ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚Ø§Øª Ø§Ù„Ø£Ø®Ø±Ù‰</string>
-    <string name="perm_overlay_sub">Ù…Ø·Ù„ÙˆØ¨ Ù„Ù†Ø§ÙØ°Ø© Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ Ø§Ù„Ù…Ù†Ø¨Ø«Ù‚Ø© Ø¹Ù„Ù‰ Ø´Ø§Ø´Ø© Ø§Ù„Ù‚ÙÙ„</string>
-    <string name="badge_granted">âœ“ Ù…Ù…Ù†ÙˆØ­</string>
-    <string name="badge_disabled">âš  Ù…Ø¹Ø·Ù„</string>
-    <string name="btn_fix">Ø¥ØµÙ„Ø§Ø­</string>
-    <string name="btn_fix_now">Ø¥ØµÙ„Ø§Ø­ Ø§Ù„Ø¢Ù†</string>
-    <string name="btn_manage">Ø¥Ø¯Ø§Ø±Ø©</string>
-    <string name="btn_grant">Ù…Ù†Ø­</string>
+    <string name="perm_notifications">الإشعارات</string>
+    <string name="perm_notifications_sub">مطلوب لتشغيل أصوات التنبيه العالية واللافتات</string>
+    <string name="perm_exact_alarm">جدولة التنبيه بدقة</string>
+    <string name="perm_exact_alarm_sub">يسمح بانطلاق التنبيه في الوقت المحدد تمامًا</string>
+    <string name="perm_fullscreen">تنبيهات ملء الشاشة</string>
+    <string name="perm_fullscreen_sub">يعرض شاشة الرنين فوق شاشة القفل عند قفل الجهاز</string>
+    <string name="perm_overlay">الظهور فوق التطبيقات الأخرى</string>
+    <string name="perm_overlay_sub">مطلوب لنافذة التنبيه المنبثقة على شاشة القفل</string>
+    <string name="badge_granted">✓ ممنوح</string>
+    <string name="badge_disabled">⚠ معطل</string>
+    <string name="btn_fix">إصلاح</string>
+    <string name="btn_fix_now">إصلاح الآن</string>
+    <string name="btn_manage">إدارة</string>
+    <string name="btn_grant">منح</string>
 
     <!-- Permission Gate Screen -->
-    <string name="perm_gate_title">Ø§Ù„Ø£Ø°ÙˆÙ†Ø§Øª Ù…Ø·Ù„ÙˆØ¨Ø©</string>
-    <string name="perm_gate_desc">ÙŠØ­ØªØ§Ø¬ Cyclic Alarms Ø¥Ù„Ù‰ Ù‡Ø°Ù‡ Ø§Ù„Ø£Ø°ÙˆÙ†Ø§Øª Ù„ÙŠØ¹Ù…Ù„ Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø¨Ø¯Ù‚Ø© ÙˆÙ…ÙˆØ«ÙˆÙ‚ÙŠØ©. ÙŠÙØ±Ø¬Ù‰ Ù…Ù†Ø­Ù‡Ø§ Ù„Ù„Ù…ØªØ§Ø¨Ø¹Ø©.</string>
+    <string name="perm_gate_title">الأذونات مطلوبة</string>
+    <string name="perm_gate_desc">يحتاج Cyclic Alarms إلى هذه الأذونات ليعمل المنبه بدقة وموثوقية. يُرجى منحها للمتابعة.</string>
 
     <!-- Common Actions & Alerts -->
-    <string name="next_alarm_prefix">Ø§Ù„ØªØ§Ù„ÙŠ:</string>
-    <string name="no_active_alarms">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù†Ø¨Ù‡Ø§Øª Ù†Ø´Ø·Ø©</string>
-    <string name="calculating">Ø¬Ø§Ø±Ù Ø§Ù„Ø­Ø³Ø§Ø¨â€¦</string>
-    <string name="no_alarms_yet">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù†Ø¨Ù‡Ø§Øª Ø¨Ø¹Ø¯</string>
-    <string name="no_alarms_hint">Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ + Ù„Ø¥Ù†Ø´Ø§Ø¡ Ø£ÙˆÙ„ Ù…Ù†Ø¨Ù‡ Ø¯ÙˆØ±ÙŠ Ø£Ùˆ Ø£Ø³Ø¨ÙˆØ¹ÙŠ.</string>
-    <string name="notif_off_warning">âš  Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ù…ØªÙˆÙ‚ÙØ© â€” Ù„Ù† ÙŠØ±Ù† Ø§Ù„Ù…Ù†Ø¨Ù‡</string>
-    <string name="silent_banner_text">âš¡ ØªØ±Ù† Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ø­ØªÙ‰ ÙÙŠ Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„ØµØ§Ù…Øª ÙˆÙˆØ¶Ø¹ Ø¹Ø¯Ù… Ø§Ù„Ø¥Ø²Ø¹Ø§Ø¬. Ù…Ù„Ø§Ø­Ø¸Ø©: Ø¥Ø°Ø§ ÙƒØ§Ù† Ø§Ù„Ù‡Ø§ØªÙ Ù…ØºÙ„Ù‚Ù‹Ø§ ÙÙ„Ù† ÙŠØ±Ù† Ø§Ù„Ù…Ù†Ø¨Ù‡.</string>
-    <string name="delete">Ø­Ø°Ù</string>
-    <string name="duplicate">ØªÙƒØ±Ø§Ø±</string>
-    <string name="edit">ØªØ¹Ø¯ÙŠÙ„</string>
-    <string name="cancel">Ø¥Ù„ØºØ§Ø¡</string>
-    <string name="save">Ø­ÙØ¸</string>
-    <string name="clear">Ù…Ø³Ø­</string>
-    <string name="ok">Ù…ÙˆØ§ÙÙ‚</string>
-    <string name="close">Ø¥ØºÙ„Ø§Ù‚</string>
-    <string name="select_all">Ø§Ù„ÙƒÙ„</string>
-    <string name="select_none">Ù„Ø§ Ø´ÙŠØ¡</string>
-    <string name="selected_count">ØªÙ… ØªØ­Ø¯ÙŠØ¯ %d</string>
-    <string name="back_to_settings">Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</string>
+    <string name="next_alarm_prefix">التالي:</string>
+    <string name="no_active_alarms">لا توجد منبهات نشطة</string>
+    <string name="calculating">جارٍ الحساب…</string>
+    <string name="no_alarms_yet">لا توجد منبهات بعد</string>
+    <string name="no_alarms_hint">اضغط على + لإنشاء أول منبه دوري أو أسبوعي.</string>
+    <string name="notif_off_warning">⚠ الإشعارات متوقفة — لن يرن المنبه</string>
+    <string name="silent_banner_text">⚡ ترن المنبهات حتى في الوضع الصامت ووضع عدم الإزعاج. ملاحظة: إذا كان الهاتف مغلقًا فلن يرن المنبه.</string>
+    <string name="delete">حذف</string>
+    <string name="duplicate">تكرار</string>
+    <string name="edit">تعديل</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="clear">مسح</string>
+    <string name="ok">موافق</string>
+    <string name="close">إغلاق</string>
+    <string name="select_all">الكل</string>
+    <string name="select_none">لا شيء</string>
+    <string name="selected_count">تم تحديد %d</string>
+    <string name="back_to_settings">العودة إلى الإعدادات</string>
 
     <!-- Timer tab -->
-    <string name="timers_header">Ø§Ù„Ù…Ø¤Ù‚ØªØ§Øª (%d)</string>
-    <string name="add_timer">Ø¥Ø¶Ø§ÙØ© Ù…Ø¤Ù‚Øª</string>
-    <string name="timer_default_name">Ù…Ø¤Ù‚Øª %d</string>
-    <string name="unit_hh">Ø³</string>
-    <string name="unit_mm">Ø¯</string>
-    <string name="unit_ss">Ø«</string>
-    <string name="times_up">Ø§Ù†ØªÙ‡Ù‰ Ø§Ù„ÙˆÙ‚Øª!</string>
-    <string name="reset">Ø¥Ø¹Ø§Ø¯Ø© Ø¶Ø¨Ø·</string>
-    <string name="start">Ø¨Ø¯Ø¡</string>
-    <string name="pause">Ø¥ÙŠÙ‚Ø§Ù Ù…Ø¤Ù‚Øª</string>
+    <string name="timers_header">المؤقتات (%d)</string>
+    <string name="add_timer">إضافة مؤقت</string>
+    <string name="timer_default_name">مؤقت %d</string>
+    <string name="unit_hh">س</string>
+    <string name="unit_mm">د</string>
+    <string name="unit_ss">ث</string>
+    <string name="times_up">انتهى الوقت!</string>
+    <string name="reset">إعادة ضبط</string>
+    <string name="start">بدء</string>
+    <string name="pause">إيقاف مؤقت</string>
 
     <!-- Stopwatch tab -->
-    <string name="stopwatch_title">Ø³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§Ù</string>
-    <string name="lap">Ø¯ÙˆØ±Ø©</string>
-    <string name="stop">Ø¥ÙŠÙ‚Ø§Ù</string>
-    <string name="lap_prefix">Ø¯ÙˆØ±Ø© %d:</string>
-    <string name="table_lap">Ø§Ù„Ø¯ÙˆØ±Ø©</string>
-    <string name="table_lap_time">ÙˆÙ‚Øª Ø§Ù„Ø¯ÙˆØ±Ø©</string>
-    <string name="table_overall">Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ</string>
+    <string name="stopwatch_title">ساعة الإيقاف</string>
+    <string name="lap">دورة</string>
+    <string name="stop">إيقاف</string>
+    <string name="lap_prefix">دورة %d:</string>
+    <string name="table_lap">الدورة</string>
+    <string name="table_lap_time">وقت الدورة</string>
+    <string name="table_overall">الإجمالي</string>
 
     <!-- Add/Edit Alarm Dialog -->
-    <string name="dialog_new_alarm">Ù…Ù†Ø¨Ù‡ Ø¬Ø¯ÙŠØ¯</string>
-    <string name="dialog_edit_alarm">ØªØ¹Ø¯ÙŠÙ„ Ø§Ù„Ù…Ù†Ø¨Ù‡</string>
-    <string name="alarm_time_section">ÙˆÙ‚Øª Ø§Ù„Ù…Ù†Ø¨Ù‡</string>
-    <string name="alarm_label_optional">Ø§Ù„ØªØ³Ù…ÙŠØ© (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)</string>
-    <string name="alarm_label_placeholder">Ù…Ø«Ù„: ÙˆØ±Ø¯ÙŠØ© Ø§Ù„Ø¹Ù…Ù„</string>
-    <string name="tab_once">Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø©</string>
-    <string name="alarm_once_desc">ÙŠØ±Ù† Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø© ÙÙŠ Ø§Ù„ÙˆÙ‚Øª Ø§Ù„Ù…Ø­Ø¯Ø¯ Ø«Ù… ÙŠØªÙˆÙ‚Ù ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹</string>
-    <string name="tab_daily">ÙŠÙˆÙ…ÙŠ</string>
-    <string name="tab_weekly">Ø£Ø³Ø¨ÙˆØ¹ÙŠ</string>
-    <string name="tab_monthly">Ø´Ù‡Ø±ÙŠ</string>
-    <string name="tab_yearly">Ø³Ù†ÙˆÙŠ</string>
-    <string name="tab_cyclic_days">Ø£ÙŠØ§Ù… Ø¯ÙˆØ±ÙŠØ©</string>
-    <string name="tab_weekly_days">Ø£ÙŠØ§Ù… Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹</string>
-    <string name="repeat_daily_everyday">ÙƒÙ„ ÙŠÙˆÙ…</string>
-    <string name="repeat_daily_interval">ÙØ§ØµÙ„ Ø²Ù…Ù†ÙŠ (ÙƒÙ„ N Ø£ÙŠØ§Ù…)</string>
-    <string name="repeat_monthly_date">ÙÙŠ Ø§Ù„ÙŠÙˆÙ… %s</string>
-    <string name="repeat_monthly_day_of_week">ÙÙŠ %1$s %2$s</string>
-    <string name="repeat_monthly_selected_dates">ØªÙˆØ§Ø±ÙŠØ® Ù…Ø­Ø¯Ø¯Ø©</string>
-    <string name="repeat_yearly_date">ÙÙŠ %1$s %2$s</string>
-    <string name="repeat_yearly_day_of_week">ÙÙŠ %1$s %2$s Ù…Ù† %3$s</string>
-    <string name="repeat_yearly_selected_months">ÙÙŠ ÙŠÙˆÙ… %s Ù…Ù† Ø§Ù„Ø£Ø´Ù‡Ø± Ø§Ù„Ù…Ø­Ø¯Ø¯Ø©</string>
-    <string name="base_date_label">Ø§Ù„ØªØ§Ø±ÙŠØ® Ø§Ù„Ø£Ø³Ø§Ø³ÙŠ</string>
-    <string name="select_dates_hint">Ø­Ø¯Ø¯ ØªÙˆØ§Ø±ÙŠØ® Ø§Ù„Ø´Ù‡Ø± Ù„Ù„ØªÙƒØ±Ø§Ø±:</string>
-    <string name="select_months_hint">Ø­Ø¯Ø¯ Ø§Ù„Ø£Ø´Ù‡Ø± Ù„Ù„ØªÙƒØ±Ø§Ø± ÙÙŠ ÙŠÙˆÙ… %s:</string>
-    <string name="sched_monthly_prefix">Ø´Ù‡Ø±ÙŠ</string>
-    <string name="sched_yearly_prefix">Ø³Ù†ÙˆÙŠ</string>
-    <string name="cyclic_config_section">Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ Ø§Ù„Ø¯ÙˆØ±ÙŠ</string>
-    <string name="repeat_on_days_section">Ø§Ù„ØªÙƒØ±Ø§Ø± ÙÙŠ Ø§Ù„Ø£ÙŠØ§Ù…</string>
-    <string name="every_word">ÙƒÙ„</string>
-    <string name="days_word">Ø£ÙŠØ§Ù…</string>
-    <string name="start_date">ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¨Ø¯Ø¡</string>
-    <string name="snooze_duration_section">Ù…Ø¯Ø© Ø§Ù„ØºÙÙˆØ©</string>
-    <string name="snooze_duration_hint">Ø­Ø¯Ø¯ Ù…Ø¯Ø© Ø§Ù„ØºÙÙˆØ© Ø¨Ø§Ù„Ø¯Ù‚Ø§Ø¦Ù‚ Ø£Ùˆ Ø£Ø¯Ø®Ù„Ù‡Ø§</string>
-    <string name="custom_colon">Ù…Ø®ØµØµ:</string>
-    <string name="minutes_word">Ø¯Ù‚Ø§Ø¦Ù‚</string>
-    <string name="alarm_sound_section">ØµÙˆØª Ø§Ù„Ù…Ù†Ø¨Ù‡</string>
-    <string name="custom_track">Ù…Ù„Ù Ù…Ø®ØµØµ</string>
-    <string name="custom_track_sub">Ù…Ù„Ù ØµÙˆØªÙŠ Ù…Ù† Ø¬Ù‡Ø§Ø²Ùƒ</string>
-    <string name="pick_from_device">Ø§Ø®ØªÙŠØ§Ø± Ù…Ù† Ø§Ù„Ø¬Ù‡Ø§Ø²</string>
-    <string name="change_track">ØªØºÙŠÙŠØ± Ø§Ù„Ù…Ù„Ù</string>
-    <string name="volume_vibration_section">Ù…Ø³ØªÙˆÙ‰ Ø§Ù„ØµÙˆØª ÙˆØ§Ù„Ø§Ù‡ØªØ²Ø§Ø²</string>
-    <string name="vibrate">Ø§Ù‡ØªØ²Ø§Ø²</string>
-    <string name="save_alarm">Ø­ÙØ¸ Ø§Ù„Ù…Ù†Ø¨Ù‡</string>
+    <string name="dialog_new_alarm">منبه جديد</string>
+    <string name="dialog_edit_alarm">تعديل المنبه</string>
+    <string name="alarm_time_section">وقت المنبه</string>
+    <string name="alarm_label_optional">التسمية (اختياري)</string>
+    <string name="alarm_label_placeholder">مثل: وردية العمل</string>
+    <string name="tab_once">مرة واحدة</string>
+    <string name="alarm_once_desc">يرن مرة واحدة في الوقت المحدد ثم يتوقف تلقائياً</string>
+    <string name="tab_daily">يومي</string>
+    <string name="tab_weekly">أسبوعي</string>
+    <string name="tab_monthly">شهري</string>
+    <string name="tab_yearly">سنوي</string>
+    <string name="tab_cyclic_days">أيام دورية</string>
+    <string name="tab_weekly_days">أيام الأسبوع</string>
+    <string name="repeat_daily_everyday">كل يوم</string>
+    <string name="repeat_daily_interval">فاصل زمني (كل N أيام)</string>
+    <string name="repeat_monthly_date">في اليوم %s</string>
+    <string name="repeat_monthly_day_of_week">في %1$s %2$s</string>
+    <string name="repeat_monthly_selected_dates">تواريخ محددة</string>
+    <string name="repeat_yearly_date">في %1$s %2$s</string>
+    <string name="repeat_yearly_day_of_week">في %1$s %2$s من %3$s</string>
+    <string name="repeat_yearly_selected_months">في يوم %s من الأشهر المحددة</string>
+    <string name="base_date_label">التاريخ الأساسي</string>
+    <string name="select_dates_hint">حدد تواريخ الشهر للتكرار:</string>
+    <string name="select_months_hint">حدد الأشهر للتكرار في يوم %s:</string>
+    <string name="sched_monthly_prefix">شهري</string>
+    <string name="sched_yearly_prefix">سنوي</string>
+    <string name="cyclic_config_section">الإعداد الدوري</string>
+    <string name="repeat_on_days_section">التكرار في الأيام</string>
+    <string name="every_word">كل</string>
+    <string name="days_word">أيام</string>
+    <string name="start_date">تاريخ البدء</string>
+    <string name="snooze_duration_section">مدة الغفوة</string>
+    <string name="snooze_duration_hint">حدد مدة الغفوة بالدقائق أو أدخلها</string>
+    <string name="custom_colon">مخصص:</string>
+    <string name="minutes_word">دقائق</string>
+    <string name="alarm_sound_section">صوت المنبه</string>
+    <string name="custom_track">ملف مخصص</string>
+    <string name="custom_track_sub">ملف صوتي من جهازك</string>
+    <string name="pick_from_device">اختيار من الجهاز</string>
+    <string name="change_track">تغيير الملف</string>
+    <string name="volume_vibration_section">مستوى الصوت والاهتزاز</string>
+    <string name="vibrate">اهتزاز</string>
+    <string name="save_alarm">حفظ المنبه</string>
 
     <!-- Weekday abbreviations -->
-    <string name="day_mo">Ø¥Ø«</string>
-    <string name="day_tu">Ø«Ù„</string>
-    <string name="day_we">Ø£Ø±</string>
-    <string name="day_th">Ø®Ù…</string>
-    <string name="day_fr">Ø¬Ù…</string>
-    <string name="day_sa">Ø³Ø¨</string>
-    <string name="day_su">Ø£Ø­</string>
+    <string name="day_mo">إث</string>
+    <string name="day_tu">ثل</string>
+    <string name="day_we">أر</string>
+    <string name="day_th">خم</string>
+    <string name="day_fr">جم</string>
+    <string name="day_sa">سب</string>
+    <string name="day_su">أح</string>
 
-    <string name="sched_one_off">Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø©</string>
-    <string name="sched_daily">ÙŠÙˆÙ…ÙŠÙ‹Ø§</string>
-    <string name="sched_mon_fri">Ø§Ù„Ø¥Ø«Ù†ÙŠÙ† â€“ Ø§Ù„Ø¬Ù…Ø¹Ø©</string>
-    <string name="sched_weekends">Ø¹Ø·Ù„Ø© Ù†Ù‡Ø§ÙŠØ© Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹</string>
-    <string name="sched_cyclic_prefix">ÙƒÙ„ %d Ø£ÙŠØ§Ù…</string>
+    <string name="sched_one_off">مرة واحدة</string>
+    <string name="sched_daily">يوميًا</string>
+    <string name="sched_mon_fri">الإثنين – الجمعة</string>
+    <string name="sched_weekends">عطلة نهاية الأسبوع</string>
+    <string name="sched_cyclic_prefix">كل %d أيام</string>
 
     <!-- Alarm History -->
-    <string name="alarm_history_title">Ø³Ø¬Ù„ Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª</string>
-    <string name="no_history_title">Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø³Ø¬Ù„</string>
-    <string name="no_history_desc">Ø³ØªØ¸Ù‡Ø± Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ø§Ù„ØªÙŠ ØªÙ… Ø¥ÙŠÙ‚Ø§ÙÙ‡Ø§ Ø£Ùˆ ØªØ£Ø¬ÙŠÙ„Ù‡Ø§ Ù‡Ù†Ø§.</string>
+    <string name="alarm_history_title">سجل المنبهات</string>
+    <string name="no_history_title">لا يوجد سجل</string>
+    <string name="no_history_desc">ستظهر المنبهات التي تم إيقافها أو تأجيلها هنا.</string>
 
     <!-- About Subpage -->
-    <string name="about_release_notes_header">Ø­ÙˆÙ„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ ÙˆÙ…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø±</string>
-    <string name="hero_tagline">ØªØ·Ø¨ÙŠÙ‚ Ù…Ù†Ø¨Ù‡ Ø°ÙƒÙŠ Ù„Ù„ÙˆØ±Ø¯ÙŠØ§Øª ÙˆØ§Ù„Ù…Ù†Ø§ÙˆØ¨Ø§Øª ÙˆØ§Ù„Ø¯ÙˆØ±Ø§Øª Ø§Ù„Ù…ØªÙƒØ±Ø±Ø©</string>
-    <string name="support_community_header">Ø§Ù„Ø¯Ø¹Ù… ÙˆØ§Ù„Ù…Ø¬ØªÙ…Ø¹</string>
-    <string name="support_email_title">Ø§Ù„Ø¢Ø±Ø§Ø¡ Ø£Ùˆ Ø§Ù„Ø§Ù‚ØªØ±Ø§Ø­Ø§Øª Ø£Ùˆ Ø§Ù„Ø¥Ø¨Ù„Ø§Øº Ø¹Ù† Ø§Ù„Ø£Ø®Ø·Ø§Ø¡</string>
-    <string name="release_history_title">Ø³Ø¬Ù„ Ø§Ù„Ø¥ØµØ¯Ø§Ø±Ø§Øª ÙˆØ§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª</string>
-    <string name="release_history_subtitle">Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø£ÙŠ Ø¥ØµØ¯Ø§Ø± Ù„ØªÙˆØ³ÙŠØ¹ Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø£Ùˆ Ø·ÙŠÙ‡Ø§</string>
-    <string name="badge_latest">Ø§Ù„Ø£Ø­Ø¯Ø«</string>
-    <string name="badge_current">Ø§Ù„Ø¥ØµØ¯Ø§Ø± Ø§Ù„Ø­Ø§Ù„ÙŠ</string>
-    <string name="creator_ack_header">Ø§Ù„Ù…Ø·ÙˆØ± ÙˆØ§Ù„ØªÙ‚Ø¯ÙŠØ±</string>
-    <string name="creator_ack_body1">ØµÙÙ…Ù… Ø®ØµÙŠØµÙ‹Ø§ Ù„Ù…ÙˆØ¸ÙÙŠ Ø§Ù„ÙˆØ±Ø¯ÙŠØ§Øª ÙˆØ§Ù„Ù…Ù†Ø§ÙˆØ¨Ø§Øª ÙˆÙ„ÙƒÙ„ Ù…Ù† ÙŠØ­ØªØ§Ø¬ Ø¥Ù„Ù‰ Ù…Ù†Ø¨Ù‡Ø§Øª Ù…ØªÙƒØ±Ø±Ø© Ø¨ÙØªØ±Ø§Øª Ø²Ù…Ù†ÙŠØ© Ø®Ø§Ø±Ø¬ Ø§Ù„Ø¬Ø¯ÙˆÙ„ Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹ÙŠ Ø§Ù„Ù…Ø¹ØªØ§Ø¯.</string>
-    <string name="creator_ack_body2" formatted="false">ØªØ·ÙˆÙŠØ± 100% Ø¨Ù…Ø³Ø§Ø¹Ø¯Ø© Ø§Ù„Ø°ÙƒØ§Ø¡ Ø§Ù„Ø§ØµØ·Ù†Ø§Ø¹ÙŠ. Ù„Ø§ ØªØªØ¨Ø¹. Ù„Ø§ Ø¥Ø¹Ù„Ø§Ù†Ø§Øª. Ù…Ø¬Ø§Ù†ÙŠ 100%.</string>
+    <string name="about_release_notes_header">حول التطبيق وملاحظات الإصدار</string>
+    <string name="hero_tagline">تطبيق منبه ذكي للورديات والمناوبات والدورات المتكررة</string>
+    <string name="support_community_header">الدعم والمجتمع</string>
+    <string name="support_email_title">الآراء أو الاقتراحات أو الإبلاغ عن الأخطاء</string>
+    <string name="release_history_title">سجل الإصدارات والملاحظات</string>
+    <string name="release_history_subtitle">اضغط على أي إصدار لتوسيع الملاحظات أو طيها</string>
+    <string name="badge_latest">الأحدث</string>
+    <string name="badge_current">الإصدار الحالي</string>
+    <string name="creator_ack_header">المطور والتقدير</string>
+    <string name="creator_ack_body1">صُمم خصيصًا لموظفي الورديات والمناوبات ولكل من يحتاج إلى منبهات متكررة بفترات زمنية خارج الجدول الأسبوعي المعتاد.</string>
+    <string name="creator_ack_body2" formatted="false">تطوير 100% بمساعدة الذكاء الاصطناعي. لا تتبع. لا إعلانات. مجاني 100%.</string>
 
     <!-- Ringing Screen & Snooze Details -->
-    <string name="alarm_ringing_title">Ø§Ù„Ù…Ù†Ø¨Ù‡ ÙŠØ±Ù†</string>
-    <string name="snoozed_alarm_ringing_title">Ø±Ù†ÙŠÙ† Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø§Ù„Ù…Ø¤Ø¬Ù„</string>
-    <string name="current_time_label">Ø§Ù„ÙˆÙ‚Øª Ø§Ù„Ø­Ø§Ù„ÙŠ</string>
-    <string name="ringing_default_label">Ù…Ù†Ø¨Ù‡ Ø¯ÙˆØ±ÙŠ</string>
-    <string name="ringing_snooze_duration">Ù…Ø¯Ø© Ø§Ù„ØºÙÙˆØ©</string>
-    <string name="ringing_btn_snooze">ØºÙÙˆØ©</string>
-    <string name="ringing_btn_dismiss">Ø¥ÙŠÙ‚Ø§Ù</string>
-    <string name="ringing_snoozed_info">ØªÙ… Ø§Ù„ØªØ£Ø¬ÙŠÙ„ ÙÙŠ %s</string>
-    <string name="ringing_snoozed_subinfo">Ù…Ø¤Ø¬Ù„ Ù„Ù…Ø¯Ø© %1$d Ø¯ â€¢ Ø§Ù„Ù…ÙˆØ¹Ø¯ Ø§Ù„Ù…Ø­Ø¯Ø¯: %2$s</string>
-    <string name="ringing_original_time">Ø§Ù„Ù…ÙˆØ¹Ø¯ Ø§Ù„Ù…Ø­Ø¯Ø¯: %s</string>
-    <string name="ringing_snoozed_notif_title">Ù…Ù†Ø¨Ù‡ (Ù…Ø¤Ø¬Ù„): %s</string>
-    <string name="ringing_snoozed_notif_text">ÙŠØ±Ù† Ø§Ù„Ø¢Ù† â€¢ ØªÙ… Ø§Ù„ØªØ£Ø¬ÙŠÙ„ ÙÙŠ %1$s Ù„Ù…Ø¯Ø© %2$d Ø¯</string>
+    <string name="alarm_ringing_title">المنبه يرن</string>
+    <string name="snoozed_alarm_ringing_title">رنين المنبه المؤجل</string>
+    <string name="current_time_label">الوقت الحالي</string>
+    <string name="ringing_default_label">منبه دوري</string>
+    <string name="ringing_snooze_duration">مدة الغفوة</string>
+    <string name="ringing_btn_snooze">غفوة</string>
+    <string name="ringing_btn_dismiss">إيقاف</string>
+    <string name="ringing_snoozed_info">تم التأجيل في %s</string>
+    <string name="ringing_snoozed_subinfo">مؤجل لمدة %1$d د • الموعد المحدد: %2$s</string>
+    <string name="ringing_original_time">الموعد المحدد: %s</string>
+    <string name="ringing_snoozed_notif_title">منبه (مؤجل): %s</string>
+    <string name="ringing_snoozed_notif_text">يرن الآن • تم التأجيل في %1$s لمدة %2$d د</string>
 
     <!-- Snooze Active Notification -->
-    <string name="snooze_notif_title">ØªÙ… ØªØ£Ø¬ÙŠÙ„ Ø§Ù„Ù…Ù†Ø¨Ù‡: %s</string>
-    <string name="snooze_notif_content">ØªÙ… Ø§Ù„ØªØ£Ø¬ÙŠÙ„ ÙÙŠ %1$s Ù„Ù…Ø¯Ø© %2$d Ø¯ â€¢ ÙŠØ±Ù† ÙÙŠ %3$s</string>
-    <string name="snooze_notif_subtext">ØªÙ… Ø§Ù„ØªØ£Ø¬ÙŠÙ„ (%d Ø¯)</string>
-    <string name="snooze_notif_big_text">ØªÙ… Ø§Ù„ØªØ£Ø¬ÙŠÙ„ ÙÙŠ %1$s Ù„Ù…Ø¯Ø© %2$d Ø¯Ù‚ÙŠÙ‚Ø©\nÙŠØ±Ù† ÙÙŠ %3$s</string>
+    <string name="snooze_notif_title">تم تأجيل المنبه: %s</string>
+    <string name="snooze_notif_content">تم التأجيل في %1$s لمدة %2$d د • يرن في %3$s</string>
+    <string name="snooze_notif_subtext">تم التأجيل (%d د)</string>
+    <string name="snooze_notif_big_text">تم التأجيل في %1$s لمدة %2$d دقيقة\nيرن في %3$s</string>
 
     <!-- Conflict Detection Strings -->
-    <string name="conflict_dialog_title">Ù…Ù†Ø¨Ù‡ ÙÙŠ Ù†ÙØ³ Ø§Ù„ÙˆÙ‚Øª</string>
-    <string name="conflict_dialog_msg">ØªÙ… ØªØ¹ÙŠÙŠÙ† Ù…Ù†Ø¨Ù‡ Ø¨Ø§Ù„ÙØ¹Ù„ ÙÙŠ %1$s ÙŠÙˆÙ… %2$s%3$s. Ù‡Ù„ ØªØ±ÙŠØ¯ Ø§Ù„Ø­ÙØ¸ Ø¹Ù„Ù‰ Ø£ÙŠ Ø­Ø§Ù„ØŸ</string>
-    <string name="conflict_warning_banner">ØªÙ†Ø¨ÙŠÙ‡: ÙŠÙˆØ¬Ø¯ Ù…Ù†Ø¨Ù‡ Ø¨Ø§Ù„ÙØ¹Ù„ ÙÙŠ %1$s ÙŠÙˆÙ… %2$s</string>
-    <string name="btn_save_anyway">Ø­ÙØ¸ Ø¹Ù„Ù‰ Ø£ÙŠ Ø­Ø§Ù„</string>
-    <string name="btn_change_time">ØªØºÙŠÙŠØ± Ø§Ù„ÙˆÙ‚Øª</string>
+    <string name="conflict_dialog_title">منبه في نفس الوقت</string>
+    <string name="conflict_dialog_msg">تم تعيين منبه بالفعل في %1$s يوم %2$s%3$s. هل تريد الحفظ على أي حال؟</string>
+    <string name="conflict_warning_banner">تنبيه: يوجد منبه بالفعل في %1$s يوم %2$s</string>
+    <string name="btn_save_anyway">حفظ على أي حال</string>
+    <string name="btn_change_time">تغيير الوقت</string>
 
     <!-- Release Notes Titles -->
-    <string name="rel_v1_8_3_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø¥ØµØ¯Ø§Ø± v1.8.3</string>
-    <string name="rel_v1_8_2_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.8.2</string>
-    <string name="rel_v1_8_1_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.8.1</string>
-    <string name="rel_v1_8_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.8</string>
-    <string name="rel_v1_7_3_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.7.3</string>
-    <string name="rel_v1_7_2_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.7.2</string>
-    <string name="rel_v1_7_1_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.7.1</string>
-    <string name="rel_v1_7_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.7</string>
-    <string name="rel_v1_6_5_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.6.5</string>
+    <string name="rel_v1_8_3_title">ملاحظات إصدار v1.8.3</string>
+    <string name="rel_v1_8_2_title">ملاحظات الإصدار v1.8.2</string>
+    <string name="rel_v1_8_1_title">ملاحظات الإصدار v1.8.1</string>
+    <string name="rel_v1_8_title">ملاحظات الإصدار v1.8</string>
+    <string name="rel_v1_7_3_title">ملاحظات الإصدار v1.7.3</string>
+    <string name="rel_v1_7_2_title">ملاحظات الإصدار v1.7.2</string>
+    <string name="rel_v1_7_1_title">ملاحظات الإصدار v1.7.1</string>
+    <string name="rel_v1_7_title">ملاحظات الإصدار v1.7</string>
+    <string name="rel_v1_6_5_title">ملاحظات الإصدار v1.6.5</string>
 
         <!-- Release Notes Items v1.8.3 -->
-    <string name="rel_v1_8_3_item1">ÙØ­Øµ ØªØ¹Ø§Ø±Ø¶ Ø§Ù„ÙˆÙ‚Øª Ø§Ù„Ù…ÙƒØ±Ø± â€” ÙŠÙƒØªØ´Ù ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø¹Ù†Ø¯ Ø¬Ø¯ÙˆÙ„Ø© Ù…Ù†Ø¨Ù‡ ÙÙŠ Ù†ÙØ³ Ø§Ù„ÙˆÙ‚Øª ÙÙŠ Ù†ÙØ³ Ø§Ù„ÙŠÙˆÙ… Ù…Ø¹ ØªØ­Ø°ÙŠØ± ÙÙˆØ±ÙŠ ÙˆØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø­ÙØ¸</string>
-    <string name="rel_v1_8_3_item2">Ø£Ù‚ØµÙ‰ Ø§Ø³ØªÙØ§Ø¯Ø© Ù…Ù† Ù…Ø³Ø§Ø­Ø© Ø§Ù„Ø´Ø§Ø´Ø© â€” Ø¥Ø²Ø§Ù„Ø© Ø¹Ù†ÙˆØ§Ù† Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ø¹Ù„ÙˆÙŠ ÙˆØªØ­ÙˆÙŠÙ„ Ø¥Ø´Ø¹Ø§Ø± Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø§Ù„Ù‚Ø§Ø¯Ù… Ø¥Ù„Ù‰ Ø´Ø±ÙŠØ­Ø© Ù…Ø¯Ù…Ø¬Ø© ÙØ§Ø¦Ù‚Ø© Ø§Ù„ØµØºØ±</string>
-    <string name="rel_v1_8_3_item3">Ø£ÙˆØ¶Ø§Ø¹ Ø¹Ø±Ø¶ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª ÙˆØ§Ù„Ù‚Ø§Ø¦Ù…Ø© â€” Ø§Ù„ØªØ¨Ø¯ÙŠÙ„ Ø¨Ø³Ù„Ø§Ø³Ø© Ø¨ÙŠÙ† Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ù…Ø¯Ù…Ø¬Ø© ÙˆØ¹Ø±Ø¶ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø¹Ø§Ù„ÙŠ Ø§Ù„ÙƒØ«Ø§ÙØ©</string>
-    <string name="rel_v1_8_3_item4">Ø£ÙŠÙ‚ÙˆÙ†Ø© Ø´ÙØ§ÙØ© Ø§Ø­ØªØ±Ø§ÙÙŠØ© â€” Ø¥Ø²Ø§Ù„Ø© Ø§Ù„Ø®Ù„ÙÙŠØ© Ø§Ù„Ù…Ø±Ø¨Ø¹Ø© Ø§Ù„Ø¯Ø§ÙƒÙ†Ø© ÙˆØªÙˆØ­ÙŠØ¯ Ø§Ù„Ø­Ø¬Ù… Ø¹Ø¨Ø± Ù…Ø¯ÙŠØ± Ø§Ù„Ù…Ù„ÙØ§Øª ÙˆØ§Ù„Ù…Ø«Ø¨Øª ÙˆØ§Ù„Ù…Ø´ØºÙ„</string>
+    <string name="rel_v1_8_3_item1">فحص تعارض الوقت المكرر — يكتشف تلقائياً عند جدولة منبه في نفس الوقت في نفس اليوم مع تحذير فوري وتأكيد الحفظ</string>
+    <string name="rel_v1_8_3_item2">أقصى استفادة من مساحة الشاشة — إزالة عنوان التطبيق العلوي وتحويل إشعار المنبه القادم إلى شريحة مدمجة فائقة الصغر</string>
+    <string name="rel_v1_8_3_item3">أوضاع عرض البطاقات والقائمة — التبديل بسلاسة بين البطاقات المدمجة وعرض القائمة عالي الكثافة</string>
+    <string name="rel_v1_8_3_item4">أيقونة شفافة احترافية — إزالة الخلفية المربعة الداكنة وتوحيد الحجم عبر مدير الملفات والمثبت والمشغل</string>
 
     <!-- Release Notes Items v1.8.2 -->
-    <string name="rel_v1_8_2_item1">ØªÙˆØ§ÙÙ‚ Ø§Ù„ØªØ­Ø¯ÙŠØ« Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠ Ù…Ø¹ F-Droid â€” ØªØ±Ù‚ÙŠØ© Ø±Ù…Ø² Ø§Ù„Ø¥ØµØ¯Ø§Ø± Ø¥Ù„Ù‰ ØªÙ†Ø³ÙŠÙ‚ 10 Ø£Ø±Ù‚Ø§Ù… Ù„Ø¶Ù…Ø§Ù† Ø§Ù„ØªØ­Ø¯ÙŠØ«Ø§Øª Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠØ© Ø§Ù„Ø³Ù„Ø³Ø©</string>
-    <string name="rel_v1_8_2_item2">Ø§Ø³ØªÙ‚Ø±Ø§Ø± ÙˆØµÙŠØ§Ù†Ø© â€” ØªØ­Ø³ÙŠÙ†Ø§Øª Ø¯Ø§Ø®Ù„ÙŠØ© Ù„Ù„Ø§Ø³ØªÙ‚Ø±Ø§Ø± ÙˆÙ…Ø²Ø§Ù…Ù†Ø© Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø±</string>
+    <string name="rel_v1_8_2_item1">توافق التحديث التلقائي مع F-Droid — ترقية رمز الإصدار إلى تنسيق 10 أرقام لضمان التحديثات التلقائية السلسة</string>
+    <string name="rel_v1_8_2_item2">استقرار وصيانة — تحسينات داخلية للاستقرار ومزامنة بيانات الإصدار</string>
 
     <!-- Release Notes Items v1.8.1 -->
-    <string name="rel_v1_8_1_item1">Ø¹Ù†ÙˆØ§Ù† Ø´Ø§Ø´Ø© Ø±Ø¦ÙŠØ³ÙŠØ© Ù†Ø¸ÙŠÙ â€” ØªÙ… Ø§Ø³ØªØ¨Ø¯Ø§Ù„ Ø§Ø³Ù… Ø§Ù„Ø¹Ù„Ø§Ù…Ø© Ø§Ù„ØªØ¬Ø§Ø±ÙŠØ© ÙˆØ§Ù„Ø³Ø§Ø¹Ø© Ø§Ù„Ø­ÙŠØ© ÙˆØ§Ù„ØªØ§Ø±ÙŠØ® Ø¨Ø¹Ù†ÙˆØ§Ù† Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ø£Ù†ÙŠÙ‚ \"Cyclic Alarms\"</string>
-    <string name="rel_v1_8_1_item2">ØªØ­Ø³ÙŠÙ† Ø§Ù„Ø£Ø¯Ø§Ø¡ â€” Ø¥Ø²Ø§Ù„Ø© Ù…Ø¤Ù‚Øª Ø§Ù„ØªØ­Ø¯ÙŠØ« Ø§Ù„Ù…Ø³ØªÙ…Ø± ÙÙŠ Ø§Ù„Ø®Ù„ÙÙŠØ© Ù„ØªÙˆÙÙŠØ± Ø·Ø§Ù‚Ø© Ø§Ù„Ø¨Ø·Ø§Ø±ÙŠØ© ÙˆØ§Ù„Ù…Ø¹Ø§Ù„Ø¬</string>
+    <string name="rel_v1_8_1_item1">عنوان شاشة رئيسية نظيف — تم استبدال اسم العلامة التجارية والساعة الحية والتاريخ بعنوان التطبيق الأنيق \"Cyclic Alarms\"</string>
+    <string name="rel_v1_8_1_item2">تحسين الأداء — إزالة مؤقت التحديث المستمر في الخلفية لتوفير طاقة البطارية والمعالج</string>
 
         <!-- Release Notes Items v1.8 -->
-    <string name="rel_v1_8_item1">Ø®ÙŠØ§Ø± ØªÙƒØ±Ø§Ø± Ø§Ù„Ù…Ù†Ø¨Ù‡ â€” Ø§Ù†Ø³Ø® Ø£ÙŠ Ù…Ù†Ø¨Ù‡ Ø­Ø§Ù„ÙŠ Ù„ØªÙˆÙÙŠØ± ÙˆÙ‚Øª Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ Ù…Ø¹ Ø¥Ù…ÙƒØ§Ù†ÙŠØ© ØªØ¹Ø¯ÙŠÙ„ Ø£ÙŠ ØªÙØ§ØµÙŠÙ„ Ù‚Ø¨Ù„ Ø§Ù„Ø­ÙØ¸</string>
-    <string name="rel_v1_8_item2">ØªÙ†Ø³ÙŠÙ‚ Ø³Ù„Ø³ Ù„Ø´Ø§Ø´Ø§Øª Ø§Ù„Ø¹Ø±Ø¶ â€” Ø¥Ø²Ø§Ù„Ø© Ø§Ù„Ø´Ø±ÙŠØ· Ø§Ù„ÙØ§Ø±Øº ÙÙˆÙ‚ Ø´Ø±ÙŠØ· Ø§Ù„ØªÙ†Ù‚Ù„ Ù„Ø¹Ø±Ø¶ Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ø¨Ø´ÙƒÙ„ ØºØ§Ù…Ø± ÙˆØ£Ù†ÙŠÙ‚</string>
+    <string name="rel_v1_8_item1">خيار تكرار المنبه — انسخ أي منبه حالي لتوفير وقت الإعداد مع إمكانية تعديل أي تفاصيل قبل الحفظ</string>
+    <string name="rel_v1_8_item2">تنسيق سلس لشاشات العرض — إزالة الشريط الفارغ فوق شريط التنقل لعرض قائمة المنبهات بشكل غامر وأنيق</string>
 
     <!-- Release Notes Items v1.7.3 -->
-    <string name="rel_v1_7_3_item1">Ø®ÙŠØ§Ø± Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ Ù„Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø© â€” Ø§Ø¶Ø¨Ø· Ø§Ù„Ù…Ù†Ø¨Ù‡ Ù„ÙŠØ±Ù† Ù„Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø© ÙÙ‚Ø· ÙˆÙŠØªÙˆÙ‚Ù ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø¨Ø¹Ø¯ Ø§Ù„Ø±Ù†ÙŠÙ† Ø£Ùˆ Ø§Ù„Ø¥Ù„ØºØ§Ø¡</string>
-    <string name="rel_v1_7_3_item2">Ø¥ØµÙ„Ø§Ø­ Ø§Ù„Ù…Ø¤Ù‚ØªØ§Øª â€” Ù…Ø¹Ø§Ù„Ø¬Ø© Ø®Ø·Ø£ Ø¹Ø±Ø¶ %d ÙˆØ¥Ø¹Ø§Ø¯Ø© ØªØ±Ù‚ÙŠÙ… Ø§Ù„Ù…Ø¤Ù‚ØªØ§Øª Ø§Ù„Ù…ØªØ¨Ù‚ÙŠØ© ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø¨Ø§Ù„ØªØ³Ù„Ø³Ù„ Ø¹Ù†Ø¯ Ø§Ù„Ø­Ø°Ù</string>
+    <string name="rel_v1_7_3_item1">خيار التنبيه لمرة واحدة — اضبط المنبه ليرن لمرة واحدة فقط ويتوقف تلقائياً بعد الرنين أو الإلغاء</string>
+    <string name="rel_v1_7_3_item2">إصلاح المؤقتات — معالجة خطأ عرض %d وإعادة ترقيم المؤقتات المتبقية تلقائياً بالتسلسل عند الحذف</string>
 
         <!-- Release Notes Items v1.7.2 -->
-    <string name="rel_v1_7_2_item1">Ø¥ØµÙ„Ø§Ø­ Ø´Ø§Ø´Ø© Ø§Ù„Ù‚ÙÙ„ Ù„Ù„Ù…Ø¤Ù‚Øª â€” Ø¥ÙŠÙ‚Ø§Ù Ø§Ù„Ù…Ø¤Ù‚Øª Ø£Ùˆ Ø¥Ø¹Ø§Ø¯Ø© Ø¶Ø¨Ø·Ù‡ ÙŠØ¹ÙŠØ¯ Ø§Ù„Ù‡Ø§ØªÙ ÙÙˆØ±Ø§Ù‹ Ø¥Ù„Ù‰ Ø­Ø§Ù„Ø© Ø´Ø§Ø´Ø© Ø§Ù„Ù‚ÙÙ„ Ø§Ù„Ø³Ø§Ø¨Ù‚Ø©</string>
-    <string name="rel_v1_7_2_item2">Ø¹Ø¯Ù… ØªÙƒØ±Ø§Ø± Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª â€” ÙƒØªÙ… Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ Ø§Ù„Ù…ÙƒØ±Ø±Ø© Ø£Ø«Ù†Ø§Ø¡ Ø¸Ù‡ÙˆØ± Ø´Ø§Ø´Ø© Ø±Ù†ÙŠÙ† Ø§Ù„Ù…Ø¤Ù‚Øª Ø¨Ù…Ù„Ø¡ Ø§Ù„Ø´Ø§Ø´Ø©</string>
+    <string name="rel_v1_7_2_item1">إصلاح شاشة القفل للمؤقت — إيقاف المؤقت أو إعادة ضبطه يعيد الهاتف فوراً إلى حالة شاشة القفل السابقة</string>
+    <string name="rel_v1_7_2_item2">عدم تكرار الإشعارات — كتم إشعارات التنبيه المكررة أثناء ظهور شاشة رنين المؤقت بملء الشاشة</string>
 
     <!-- Release Notes Items v1.7.1 -->
-    <string name="rel_v1_7_1_item1">Ø§ØªØ³Ø§Ù‚ ØªÙ†Ø³ÙŠÙ‚ Ø§Ù„ÙˆÙ‚Øª 12 Ø³Ø§Ø¹Ø© / 24 Ø³Ø§Ø¹Ø© â€” ØªØªØ¨Ø¹ Ø£ÙˆÙ‚Ø§Øª Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª ÙÙŠ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© ÙˆØ§Ù„Ù†ÙˆØ§ÙØ° ÙˆØ§Ù„Ù…Ø¹Ø§ÙŠÙ†Ø© ÙˆØ§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ø§Ù„ØªÙ†Ø³ÙŠÙ‚ Ø§Ù„Ù…Ø­Ø¯Ø¯ Ø¨Ø¯Ù‚Ø©</string>
-    <string name="rel_v1_7_1_item2">Ù…Ø­Ø±Ùƒ ØªÙƒØ±Ø§Ø± Ù…Ø±Ù† â€” Ø¯Ø¹Ù… Ø§Ù„Ø¯ÙˆØ±Ø§Øª Ø§Ù„ÙŠÙˆÙ…ÙŠØ© ÙˆØ§Ù„Ø£Ø³Ø¨ÙˆØ¹ÙŠØ© ÙˆØ§Ù„Ø´Ù‡Ø±ÙŠØ© (Ù…Ø«Ù„ ÙŠÙˆÙ… 20ØŒ Ø§Ù„Ø«Ù„Ø§Ø«Ø§Ø¡ Ø§Ù„Ø«Ø§Ù„Ø«ØŒ ØªÙˆØ§Ø±ÙŠØ® Ù…Ø­Ø¯Ø¯Ø©) ÙˆØ§Ù„Ø³Ù†ÙˆÙŠØ© (Ù…Ø«Ù„ 20 Ø£ÙƒØªÙˆØ¨Ø±ØŒ Ø§Ù„Ø«Ù„Ø§Ø«Ø§Ø¡ Ø§Ù„Ø«Ø§Ù„Ø« Ù…Ù† Ø£ÙƒØªÙˆØ¨Ø±ØŒ Ø£Ø´Ù‡Ø± Ù…Ø­Ø¯Ø¯Ø©)</string>
-    <string name="rel_v1_6_4_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.6.4</string>
-    <string name="rel_v1_6_3_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.6.3</string>
-    <string name="rel_v1_6_2_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.6.2</string>
-    <string name="rel_v1_6_1_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.6.1</string>
-    <string name="rel_v1_6_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.6</string>
-    <string name="rel_v1_5_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.5</string>
-    <string name="rel_v1_4_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.4</string>
-    <string name="rel_v1_3_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.3</string>
-    <string name="rel_v1_2_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.2</string>
-    <string name="rel_v1_1_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± v1.1</string>
-    <string name="rel_v1_0_title">Ø§Ù„Ø¥ØµØ¯Ø§Ø± Ø§Ù„Ø£ÙˆÙ„ v1.0</string>
+    <string name="rel_v1_7_1_item1">اتساق تنسيق الوقت 12 ساعة / 24 ساعة — تتبع أوقات المنبهات في القائمة والنوافذ والمعاينة والإشعارات التنسيق المحدد بدقة</string>
+    <string name="rel_v1_7_1_item2">محرك تكرار مرن — دعم الدورات اليومية والأسبوعية والشهرية (مثل يوم 20، الثلاثاء الثالث، تواريخ محددة) والسنوية (مثل 20 أكتوبر، الثلاثاء الثالث من أكتوبر، أشهر محددة)</string>
+    <string name="rel_v1_6_4_title">ملاحظات الإصدار v1.6.4</string>
+    <string name="rel_v1_6_3_title">ملاحظات الإصدار v1.6.3</string>
+    <string name="rel_v1_6_2_title">ملاحظات الإصدار v1.6.2</string>
+    <string name="rel_v1_6_1_title">ملاحظات الإصدار v1.6.1</string>
+    <string name="rel_v1_6_title">ملاحظات الإصدار v1.6</string>
+    <string name="rel_v1_5_title">ملاحظات الإصدار v1.5</string>
+    <string name="rel_v1_4_title">ملاحظات الإصدار v1.4</string>
+    <string name="rel_v1_3_title">ملاحظات الإصدار v1.3</string>
+    <string name="rel_v1_2_title">ملاحظات الإصدار v1.2</string>
+    <string name="rel_v1_1_title">ملاحظات الإصدار v1.1</string>
+    <string name="rel_v1_0_title">الإصدار الأول v1.0</string>
 
     <!-- Release Notes Items v1.7 -->
-    <string name="rel_v1_7_item1">Ø¥Ø´Ø¹Ø§Ø± Ø§Ù„ØºÙÙˆØ© Ø§Ù„Ù…Ø¨Ø§Ø´Ø± â€” Ø¹Ø¯ ØªÙ†Ø§Ø²Ù„ÙŠ Ø­ÙŠ Ù„Ù„ÙˆÙ‚Øª Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ ÙˆÙˆÙ‚Øª Ø§Ù„ØªØ£Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ù‚ÙŠÙ‚ ÙˆØ§Ù„Ù…Ø¯Ø© Ù…Ø¹ Ø®ÙŠØ§Ø± Ø§Ù„Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø³Ø±ÙŠØ¹</string>
-    <string name="rel_v1_7_item2">Ø´Ø§Ø´Ø© Ø±Ù†ÙŠÙ† Ù…Ø­Ø³Ù†Ø© â€” Ø´Ø§Ø´Ø© ÙƒØ§Ù…Ù„Ø© ØªØ¹Ø±Ø¶ Ø§Ù„ÙˆÙ‚Øª Ø§Ù„Ø­Ø§Ù„ÙŠ ÙˆØªÙˆÙ‚ÙŠØª ØªØ£Ø¬ÙŠÙ„ Ø§Ù„Ù…Ù†Ø¨Ù‡</string>
+    <string name="rel_v1_7_item1">إشعار الغفوة المباشر — عد تنازلي حي للوقت المتبقي ووقت التأجيل الدقيق والمدة مع خيار الإلغاء السريع</string>
+    <string name="rel_v1_7_item2">شاشة رنين محسنة — شاشة كاملة تعرض الوقت الحالي وتوقيت تأجيل المنبه</string>
 
     <!-- Release Notes Items v1.6.5 -->
-    <string name="rel_v1_6_5_item1">Ø¥ØµÙ„Ø§Ø­ Ø§Ù„Ù…Ù†Ø¨Ù‡ Ù„Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø© â€” ÙŠØªÙ… Ø§Ù„Ø¢Ù† ØªØ¹Ø·ÙŠÙ„ Ø§Ù„Ù…Ù†Ø¨Ù‡ Ù„Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ Ø¨Ø¹Ø¯ Ø§Ù„Ø±Ù†ÙŠÙ† ÙˆØ§Ù„Ø¥ÙŠÙ‚Ø§ÙØŒ Ù…Ù…Ø§ ÙŠÙ…Ù†Ø¹ Ø§Ù„ØªÙƒØ±Ø§Ø± Ø§Ù„ÙŠÙˆÙ…ÙŠ ØºÙŠØ± Ø§Ù„Ù…Ø±ØºÙˆØ¨ ÙÙŠÙ‡</string>
+    <string name="rel_v1_6_5_item1">إصلاح المنبه لمرة واحدة — يتم الآن تعطيل المنبه لمرة واحدة تلقائيًا بعد الرنين والإيقاف، مما يمنع التكرار اليومي غير المرغوب فيه</string>
 
     <!-- Release Notes Items v1.6.4 -->
-    <string name="rel_v1_6_4_item1">ØªØ¹Ø±ÙŠØ¨ ÙˆØªØ±Ø¬Ù…Ø© Ø´Ø§Ù…Ù„Ø© Ø¨Ø¯ÙˆÙ† Ø¥Ù†ØªØ±Ù†Øª â€” ØªØ±Ø¬Ù…Ø© ÙƒØ§Ù…Ù„Ø© Ù„Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø´Ø§Ø´Ø§ØªØŒ Ø¹Ù„Ø§Ù…Ø§Øª Ø§Ù„ØªØ¨ÙˆÙŠØ¨ØŒ Ø§Ù„Ù†ÙˆØ§ÙØ°ØŒ Ø§Ù„Ù…Ø¤Ù‚ØªØ§ØªØŒ Ø³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§ÙØŒ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ÙˆÙ…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø¥ØµØ¯Ø§Ø± Ø¨Ù€ 11 Ù„ØºØ©</string>
-    <string name="rel_v1_6_4_item2">Ø£ÙˆÙ„ÙˆÙŠØ© Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù„ØºØ© Ø¹Ù†Ø¯ Ø£ÙˆÙ„ ØªØ´ØºÙŠÙ„ â€” Ø¹Ø±Ø¶ Ù†Ø§ÙØ°Ø© Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù„ØºØ© Ù…Ø¨Ø§Ø´Ø±Ø© Ù‚Ø¨Ù„ Ø·Ù„Ø¨ Ø£Ø°ÙˆÙ†Ø§Øª Ø§Ù„Ù†Ø¸Ø§Ù…</string>
-    <string name="rel_v1_6_4_item3">Ø£Ø±Ù‚Ø§Ù… Ù‚ÙŠØ§Ø³ÙŠØ© Ù…ÙˆØ­Ø¯Ø© â€” Ø§Ù„Ø£Ø±Ù‚Ø§Ù… ØªØ¸Ù„ Ø¨Ø¯Ù‚Ø© Ø¨ØµÙŠØºØ© 1ØŒ 2ØŒ 3 Ø¹Ø¨Ø± Ø¬Ù…ÙŠØ¹ Ø§Ù„ÙˆØ§Ø¬Ù‡Ø§Øª Ù„Ø³Ù‡ÙˆÙ„Ø© Ø§Ù„Ù‚Ø±Ø§Ø¡Ø©</string>
+    <string name="rel_v1_6_4_item1">تعريب وترجمة شاملة بدون إنترنت — ترجمة كاملة لجميع الشاشات، علامات التبويب، النوافذ، المؤقتات، ساعة الإيقاف، الإعدادات وملاحظات الإصدار بـ 11 لغة</string>
+    <string name="rel_v1_6_4_item2">أولوية اختيار اللغة عند أول تشغيل — عرض نافذة اختيار اللغة مباشرة قبل طلب أذونات النظام</string>
+    <string name="rel_v1_6_4_item3">أرقام قياسية موحدة — الأرقام تظل بدقة بصيغة 1، 2، 3 عبر جميع الواجهات لسهولة القراءة</string>
 
     <!-- Release Notes Items v1.6.3 -->
-    <string name="rel_v1_6_3_item1">Ø£Ø³Ø§Ø³ Ø§Ù„Ø¯Ø¹Ù… Ù…ØªØ¹Ø¯Ø¯ Ø§Ù„Ù„ØºØ§Øª â€” Ø£Ø¯Ø§Ø© Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù„ØºØ© Ø¯Ø§Ø®Ù„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ùˆ 11 Ø­Ø²Ù…Ø© ØªØ±Ø¬Ù…Ø© Ø¨Ø¯ÙˆÙ† Ø¥Ù†ØªØ±Ù†Øª</string>
-    <string name="rel_v1_6_3_item2">Ù†Ø§ÙØ°Ø© Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ Ø§Ù„Ø£ÙˆÙ„ÙŠ â€” Ø§Ø®ØªØ± Ù„ØºØªÙƒ ÙˆÙ…Ø¸Ù‡Ø±Ùƒ Ø§Ù„Ù…ÙØ¶Ù„ ÙÙˆØ± Ø§Ù„ØªØ«Ø¨ÙŠØª</string>
-    <string name="rel_v1_6_3_item3">Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù„ØºØ© ÙÙŠ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ â€” ØªØºÙŠÙŠØ± Ù„ØºØ© Ø§Ù„Ø¹Ø±Ø¶ Ø¨Ø³Ù‡ÙˆÙ„Ø© ÙÙŠ Ø£ÙŠ ÙˆÙ‚Øª Ù…Ù† Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</string>
+    <string name="rel_v1_6_3_item1">أساس الدعم متعدد اللغات — أداة اختيار اللغة داخل التطبيق و 11 حزمة ترجمة بدون إنترنت</string>
+    <string name="rel_v1_6_3_item2">نافذة الإعداد الأولي — اختر لغتك ومظهرك المفضل فور التثبيت</string>
+    <string name="rel_v1_6_3_item3">إعدادات اللغة في التطبيق — تغيير لغة العرض بسهولة في أي وقت من الإعدادات</string>
 
     <!-- Release Notes Items v1.6.2 -->
-    <string name="rel_v1_6_2_item1">ØªÙˆØ§ÙÙ‚ Ù…Ø¹ Android 9 â€” Ø­Ù„ Ù…Ø´ÙƒÙ„Ø© Ø§Ù„Ø¥ØºÙ„Ø§Ù‚ Ø§Ù„Ù…ÙØ§Ø¬Ø¦ Ø¹Ù„Ù‰ Ø£Ù†Ø¸Ù…Ø© Android 9 ÙˆØ§Ù„Ø¥ØµØ¯Ø§Ø±Ø§Øª Ø§Ù„Ø£Ù‚Ø¯Ù…</string>
-    <string name="rel_v1_6_2_item2">Ø­Ù…Ø§ÙŠØ© Ø®Ø¯Ù…Ø© Ø§Ù„Ø®Ù„ÙÙŠØ© â€” Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ø§Ù„ÙˆØ§Ø¬Ù‡Ø© Ø§Ù„Ø£Ù…Ø§Ù…ÙŠØ© Ø§Ù„Ø¢Ù…Ù†Ø© Ù„ØªØªØ¨Ø¹ Ø§Ù„ÙˆÙ‚Øª Ø¨Ø¯Ù‚Ø© ÙˆØ¨Ø¯ÙˆÙ† Ø§Ù†Ù‚Ø·Ø§Ø¹</string>
-    <string name="rel_v1_6_2_item3">Ø¥ÙŠÙ‚Ø§Ù ÙÙˆØ±ÙŠ Ù„ØªÙ†Ø¨ÙŠÙ‡ Ø§Ù„Ù…Ø¤Ù‚Øª â€” Ø§Ù„Ø¶ØºØ· Ø¹Ù„Ù‰ Ù…Ø³Ø­ Ø£Ùˆ Ø¥Ø¹Ø§Ø¯Ø© Ø¶Ø¨Ø· ÙŠÙˆÙ‚Ù ØµÙˆØª Ø§Ù„Ø±Ù†ÙŠÙ† Ù…Ø¨Ø§Ø´Ø±Ø©</string>
-    <string name="rel_v1_6_2_item4">ØªÙ†Ù‚Ù„ Ø°ÙƒÙŠ Ø¹Ø¨Ø± Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª â€” ÙŠØ¹Ø±Ø¶ Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ø¥Ø´Ø¹Ø§Ø± Ø§Ù„Ù…Ø¤Ù‚Øª/Ø³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§Ù ÙˆÙŠÙØªØ­ Ø§Ù„ØªØ¨ÙˆÙŠØ¨ Ø§Ù„Ù…Ø·Ù„ÙˆØ¨ Ø¨Ø¯Ù‚Ø©</string>
-    <string name="rel_v1_6_2_item5">Ø¯ÙˆØ±Ø© Ø­ÙŠØ§Ø© Ù…Ù†Ø¨Ù‡ Ù†Ø¸ÙŠÙØ© â€” Ø¥ÙŠÙ‚Ø§Ù ÙÙˆØ±ÙŠ ÙˆØ¹ÙˆØ¯Ø© Ø³Ø±ÙŠØ¹Ø© Ø¥Ù„Ù‰ Ø´Ø§Ø´Ø© Ø§Ù„Ù‚ÙÙ„ Ø¯ÙˆÙ† ØªØ³Ø±ÙŠØ¨ ÙÙŠ Ø§Ù„Ø®Ù„ÙÙŠØ©</string>
+    <string name="rel_v1_6_2_item1">توافق مع Android 9 — حل مشكلة الإغلاق المفاجئ على أنظمة Android 9 والإصدارات الأقدم</string>
+    <string name="rel_v1_6_2_item2">حماية خدمة الخلفية — إشعارات الواجهة الأمامية الآمنة لتتبع الوقت بدقة وبدون انقطاع</string>
+    <string name="rel_v1_6_2_item3">إيقاف فوري لتنبيه المؤقت — الضغط على مسح أو إعادة ضبط يوقف صوت الرنين مباشرة</string>
+    <string name="rel_v1_6_2_item4">تنقل ذكي عبر الإشعارات — يعرض عنوان الإشعار المؤقت/ساعة الإيقاف ويفتح التبويب المطلوب بدقة</string>
+    <string name="rel_v1_6_2_item5">دورة حياة منبه نظيفة — إيقاف فوري وعودة سريعة إلى شاشة القفل دون تسريب في الخلفية</string>
 
     <!-- Release Notes Items v1.6.1 -->
-    <string name="rel_v1_6_1_item1">Ø§Ù„Ø§Ù…ØªØ«Ø§Ù„ Ù„Ù…Ø¹Ø§ÙŠÙŠØ± F-Droid â€” Ø¨ÙŠØ§Ù†Ø§Øª ÙˆØµÙÙŠØ© Ù…ÙØªÙˆØ­Ø© Ø§Ù„Ù…ØµØ¯Ø± ÙˆÙ†Ø¸ÙŠÙØ©ØŒ ØªØ±Ø®ÙŠØµ Apache-2.0 ÙˆØ¨Ø¯ÙˆÙ† ÙØ§Ø­Øµ ØªØ­Ø¯ÙŠØ«Ø§Øª Ø´Ø¨ÙƒÙŠ</string>
-    <string name="rel_v1_6_1_item2">ØªØ¨Ø³ÙŠØ· Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø£Ø°ÙˆÙ†Ø§Øª â€” ÙˆØ§Ø¬Ù‡Ø© ÙˆØ§Ø¶Ø­Ø© ÙˆØ¨Ø³ÙŠØ·Ø© Ù„Ø¥Ø¯Ø§Ø±Ø© Ø£Ø°ÙˆÙ†Ø§Øª Ø§Ù„Ù†Ø¸Ø§Ù…</string>
+    <string name="rel_v1_6_1_item1">الامتثال لمعايير F-Droid — بيانات وصفية مفتوحة المصدر ونظيفة، ترخيص Apache-2.0 وبدون فاحص تحديثات شبكي</string>
+    <string name="rel_v1_6_1_item2">تبسيط إدارة الأذونات — واجهة واضحة وبسيطة لإدارة أذونات النظام</string>
 
     <!-- Release Notes Items v1.6 -->
-    <string name="rel_v1_6_item1">Ø¥Ø´Ø¹Ø§Ø± Ø®Ù„ÙÙŠØ© Ø«Ø§Ø¨Øª â€” Ù„Ø§ ÙŠÙ…ÙƒÙ† Ø³Ø­Ø¨ Ø§Ù„Ø¥Ø´Ø¹Ø§Ø± Ø£Ø«Ù†Ø§Ø¡ ØªØ´ØºÙŠÙ„ Ø§Ù„Ù…Ø¤Ù‚ØªØŒ Ù…Ø¹ Ø²Ø± \'Ø¥ÙŠÙ‚Ø§Ù Ø§Ù„ÙƒÙ„\'</string>
-    <string name="rel_v1_6_item2">ÙˆØ¶ÙˆØ­ ÙˆÙ‚Øª Ø§Ù„Ù…Ù†Ø¨Ù‡ ÙÙŠ Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„ÙØ§ØªØ­ â€” Ø£Ù„ÙˆØ§Ù† Ø¹Ø§Ù„ÙŠØ© Ø§Ù„ØªØ¨Ø§ÙŠÙ† ÙˆÙˆØ§Ø¶Ø­Ø© Ø¬Ø¯Ø§Ù‹ Ù„Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„ÙˆÙ‚Øª</string>
-    <string name="rel_v1_6_item3">ØªØ¯Ø±Ø¬ Ù„ÙˆÙ†ÙŠ Ù…ØªÙˆØ§Ø²Ù† ÙÙŠ Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„ÙØ§ØªØ­ â€” Ø®Ù„ÙÙŠØ© Ø±Ù…Ø§Ø¯ÙŠØ© Ù…Ø²Ø±Ù‚Ø© ØªØ¬Ø¹Ù„ Ø§Ù„ØªØ­ÙƒÙ… ÙÙŠ Ø§Ù„Ø³Ø·ÙˆØ¹ Ø£ÙƒØ«Ø± ÙØ¹Ø§Ù„ÙŠØ©</string>
+    <string name="rel_v1_6_item1">إشعار خلفية ثابت — لا يمكن سحب الإشعار أثناء تشغيل المؤقت، مع زر \'إيقاف الكل\'</string>
+    <string name="rel_v1_6_item2">وضوح وقت المنبه في الوضع الفاتح — ألوان عالية التباين وواضحة جداً لقراءة الوقت</string>
+    <string name="rel_v1_6_item3">تدرج لوني متوازن في الوضع الفاتح — خلفية رمادية مزرقة تجعل التحكم في السطوع أكثر فعالية</string>
 
     <!-- Release Notes Items v1.5 -->
-    <string name="rel_v1_5_item1">Ø­ÙØ¸ Ø§Ù„Ù…Ø³Ø§Ø± Ø§Ù„ØµÙˆØªÙŠ Ø§Ù„Ù…Ø®ØµØµ â€” ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ù…Ù„Ù Ø§Ù„ØµÙˆØªÙŠ Ø§Ù„Ø£Ø®ÙŠØ± ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ Ø¹Ù„Ù‰ Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©</string>
-    <string name="rel_v1_5_item2">Ù…Ø¤Ù‚ØªØ§Øª Ù…ØªØ¹Ø¯Ø¯Ø© â€” ØªØ´ØºÙŠÙ„ Ø­ØªÙ‰ 5 Ù…Ø¤Ù‚ØªØ§Øª ØªÙ†Ø§Ø²Ù„ÙŠØ© Ù…Ø³ØªÙ‚Ù„Ø© ÙÙŠ Ù†ÙØ³ Ø§Ù„ÙˆÙ‚Øª</string>
-    <string name="rel_v1_5_item3">Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ø¯Ø§ÙƒÙ† Ø§Ù„Ø®Ø§Ù„Øµ â€” Ø£Ø³ÙˆØ¯ AMOLED Ù„ØªÙˆÙÙŠØ± Ø§Ø³ØªÙ‡Ù„Ø§Ùƒ Ø§Ù„Ø¨Ø·Ø§Ø±ÙŠØ© Ø¹Ù„Ù‰ Ø´Ø§Ø´Ø§Øª OLED</string>
-    <string name="rel_v1_5_item4">Ø´Ø±ÙŠØ· ØªØ¹Ø¯ÙŠÙ„ Ø³Ø·ÙˆØ¹ Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„ÙØ§ØªØ­ â€” Ø¶Ø¨Ø· ØªØ¯Ø±Ø¬ Ø§Ù„Ø®Ù„ÙÙŠØ© Ù…Ù† Ø§Ù„Ø±Ù…Ø§Ø¯ÙŠ Ø§Ù„Ø®ÙÙŠÙ Ø¥Ù„Ù‰ Ø§Ù„Ø£Ø¨ÙŠØ¶ Ø§Ù„Ù†Ù‚ÙŠ</string>
-    <string name="rel_v1_5_item5">Ù…Ø¤Ù‚Øª ÙˆØ³Ø§Ø¹Ø© Ø¥ÙŠÙ‚Ø§Ù ÙÙŠ Ø§Ù„Ø®Ù„ÙÙŠØ© â€” Ù…ØªØ§Ø¨Ø¹Ø© Ø§Ù„Ø¹Ù…Ù„ Ø¨Ø§Ù„Ø®Ù„ÙÙŠØ© Ø¹Ø¨Ø± Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ø£Ù…Ø§Ù…ÙŠØ© Ø¯ÙˆÙ† Ø§Ù†Ù‚Ø·Ø§Ø¹</string>
-    <string name="rel_v1_5_item6">Ø§Ù„Ø±Ù†ÙŠÙ† ÙÙŠ Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„ØµØ§Ù…Øª ÙˆØ¹Ø¯Ù… Ø§Ù„Ø¥Ø²Ø¹Ø§Ø¬ â€” ÙŠØªØ¬Ø§ÙˆØ² Ø§Ù„Ù…Ù†Ø¨Ù‡ Ù…Ø³ØªÙˆÙ‰ Ø±Ù†ÙŠÙ† Ø§Ù„Ù‡Ø§ØªÙ Ù„Ø¶Ù…Ø§Ù† Ø§Ù„Ø§Ø³ØªÙŠÙ‚Ø§Ø¸</string>
+    <string name="rel_v1_5_item1">حفظ المسار الصوتي المخصص — تطبيق الملف الصوتي الأخير تلقائيًا على المنبهات الجديدة</string>
+    <string name="rel_v1_5_item2">مؤقتات متعددة — تشغيل حتى 5 مؤقتات تنازلية مستقلة في نفس الوقت</string>
+    <string name="rel_v1_5_item3">الوضع الداكن الخالص — أسود AMOLED لتوفير استهلاك البطارية على شاشات OLED</string>
+    <string name="rel_v1_5_item4">شريط تعديل سطوع الوضع الفاتح — ضبط تدرج الخلفية من الرمادي الخفيف إلى الأبيض النقي</string>
+    <string name="rel_v1_5_item5">مؤقت وساعة إيقاف في الخلفية — متابعة العمل بالخلفية عبر الخدمات الأمامية دون انقطاع</string>
+    <string name="rel_v1_5_item6">الرنين في الوضع الصامت وعدم الإزعاج — يتجاوز المنبه مستوى رنين الهاتف لضمان الاستيقاظ</string>
 
     <!-- Release Notes Items v1.4 -->
-    <string name="rel_v1_4_item1">ØªØ­Ø¯ÙŠØ« Ø§Ø³Ù… Ø§Ù„Ø­Ø²Ù…Ø© Ø§Ù„Ø±Ø³Ù…ÙŠ â€” ØªÙ… ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø­Ø²Ù…Ø© Ø¥Ù„Ù‰ com.beemasfincon.cyclicalarms</string>
-    <string name="rel_v1_4_item2">ØªØ­Ø³ÙŠÙ†Ø§Øª Ø§Ù„Ù…ÙˆØ«ÙˆÙ‚ÙŠØ© â€” Ø¬Ø¯ÙˆÙ„Ø© Ù…Ù†Ø¨Ù‡Ø§Øª Ù…ØªØ·ÙˆØ±Ø© ÙˆØ¥Ø¯Ø§Ø±Ø© Ø³Ù„Ø³Ø© Ù„Ø¯ÙˆØ±Ø© Ø­ÙŠØ§Ø© Ø§Ù„Ø®Ø¯Ù…Ø©</string>
+    <string name="rel_v1_4_item1">تحديث اسم الحزمة الرسمي — تم تحديث الحزمة إلى com.beemasfincon.cyclicalarms</string>
+    <string name="rel_v1_4_item2">تحسينات الموثوقية — جدولة منبهات متطورة وإدارة سلسة لدورة حياة الخدمة</string>
 
     <!-- Release Notes Items v1.3 -->
-    <string name="rel_v1_3_item1">Ø§Ù„Ù…Ø¤Ù‚Øª â€” Ø¹Ø¯ ØªÙ†Ø§Ø²Ù„ÙŠ Ù…Ø¹ Ø­Ù„Ù‚Ø© ØªÙ‚Ø¯Ù…ØŒ Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ù…Ø³Ø¨Ù‚Ø© Ø³Ø±ÙŠØ¹Ø© (1 Ø¥Ù„Ù‰ 30 Ø¯Ù‚ÙŠÙ‚Ø©)ØŒ ÙˆØªÙ†Ø¨ÙŠÙ‡ ØµÙˆØªÙŠ Ù…Ø¹ Ø§Ù‡ØªØ²Ø§Ø²</string>
-    <string name="rel_v1_3_item2">Ø³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§Ù â€” ØªØªØ¨Ø¹ Ø§Ù„ÙˆÙ‚Øª Ø¨Ø¯Ù‚Ø© Ù…Ø¹ Ø¬ÙˆÙ„Ø§ØªØŒ ÙˆØªØ­Ø¯ÙŠØ¯ Ø£Ø³Ø±Ø¹ ÙˆØ£Ø¨Ø·Ø£ Ø¬ÙˆÙ„Ø© Ù…Ø¹ Ø£ØµÙˆØ§Øª Ù„Ù…Ø³ ØªÙØ§Ø¹Ù„ÙŠØ©</string>
-    <string name="rel_v1_3_item3">Ø®ØµÙˆØµÙŠØ© ØµØ§Ø±Ù…Ø© Ø¹Ù„Ù‰ Ø´Ø§Ø´Ø© Ø§Ù„Ù‚ÙÙ„ â€” Ø§Ù„Ø¸Ù‡ÙˆØ± ÙÙˆÙ‚ Ø§Ù„Ù‚ÙÙ„ ÙÙ‚Ø· Ø£Ø«Ù†Ø§Ø¡ Ø±Ù†ÙŠÙ† Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø§Ù„Ù†Ø´Ø·</string>
-    <string name="rel_v1_3_item4">ØªÙ†Ù‚Ù„ Ø¹Ø¨Ø± 4 ØªØ¨ÙˆÙŠØ¨Ø§Øª â€” Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§ØªØŒ Ø§Ù„Ù…Ø¤Ù‚ØªØŒ Ø³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§ÙØŒ ÙˆØ§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ù…Ø¹ ØµÙØ­Ø© Ø­ÙˆÙ„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚</string>
-    <string name="rel_v1_3_item5">Ø§Ù„ØªØ¨ÙˆÙŠØ¨ Ø§Ù„Ø¯ÙˆØ±ÙŠ Ø§ÙØªØ±Ø§Ø¶ÙŠÙ‹Ø§ â€” ØªÙØªØ­ Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ Ø¹Ù„Ù‰ ØªØ¨ÙˆÙŠØ¨ Ø§Ù„Ø£ÙŠØ§Ù… Ø§Ù„Ø¯ÙˆØ±ÙŠØ©</string>
-    <string name="rel_v1_3_item6">Ù…Ù„Ø§Ø¡Ù…Ø© Ø§Ù„Ø£ÙŠÙ‚ÙˆÙ†Ø© â€” Ø£ÙŠÙ‚ÙˆÙ†Ø© Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ ØªØ¸Ù‡Ø± ÙƒØ§Ù…Ù„Ø© Ø¨Ø¯ÙˆÙ† Ø§Ù‚ØªØ·Ø§Ø¹ ÙÙŠ Ø§Ù„Ù…Ø´ØºÙ„</string>
+    <string name="rel_v1_3_item1">المؤقت — عد تنازلي مع حلقة تقدم، إعدادات مسبقة سريعة (1 إلى 30 دقيقة)، وتنبيه صوتي مع اهتزاز</string>
+    <string name="rel_v1_3_item2">ساعة الإيقاف — تتبع الوقت بدقة مع جولات، وتحديد أسرع وأبطأ جولة مع أصوات لمس تفاعلية</string>
+    <string name="rel_v1_3_item3">خصوصية صارمة على شاشة القفل — الظهور فوق القفل فقط أثناء رنين المنبه النشط</string>
+    <string name="rel_v1_3_item4">تنقل عبر 4 تبويبات — المنبهات، المؤقت، ساعة الإيقاف، والإعدادات مع صفحة حول التطبيق</string>
+    <string name="rel_v1_3_item5">التبويب الدوري افتراضيًا — تفتح المنبهات الجديدة تلقائيًا على تبويب الأيام الدورية</string>
+    <string name="rel_v1_3_item6">ملاءمة الأيقونة — أيقونة التطبيق تظهر كاملة بدون اقتطاع في المشغل</string>
 
     <!-- Release Notes Items v1.2 -->
-    <string name="rel_v1_2_item1">Ø£ÙŠÙ‚ÙˆÙ†Ø© Ù…Ø±Ø³ÙˆÙ…Ø© Ø¨Ù‚Ù„Ù… Ø±ØµØ§Øµ â€” ØªØµÙ…ÙŠÙ… Ù…Ù†Ø¨Ù‡ Ø­Ù„Ø²ÙˆÙ†ÙŠ Ù…ØªÙ†Ø§Ø³Ù‚ ÙˆØ£Ù†ÙŠÙ‚</string>
-    <string name="rel_v1_2_item2">ØºÙÙˆØ© Ù…Ø®ØµØµØ© Ù„ÙƒÙ„ Ù…Ù†Ø¨Ù‡ â€” ØªØ­Ø¯ÙŠØ¯ Ù…Ø¯Ø© ØºÙÙˆØ© Ù…Ø®ØªÙ„ÙØ© Ù„ÙƒÙ„ Ù…Ù†Ø¨Ù‡ Ø¹Ù„Ù‰ Ø­Ø¯Ø©</string>
-    <string name="rel_v1_2_item3">Ø±Ù†ÙŠÙ† Ø£ØµÙŠÙ„ ÙÙˆÙ‚ Ø´Ø§Ø´Ø© Ø§Ù„Ù‚ÙÙ„ â€” ÙŠØ±Ù† Ø¨Ø³Ù„Ø§Ø³Ø© ÙÙˆÙ‚ Ø§Ù„Ù‚ÙÙ„ Ø¯ÙˆÙ† Ø·Ù„Ø¨ Ø±Ù…Ø² PIN</string>
-    <string name="rel_v1_2_item4">ØªÙ†Ù‚Ù„ Ù…Ø®ØµØµ â€” ØªØµÙ…ÙŠÙ… Ø£Ù†ÙŠÙ‚ ÙˆÙ…Ø±ÙŠØ­ Ù…Ù‚Ø³Ù… Ø¥Ù„Ù‰ 4 ØªØ¨ÙˆÙŠØ¨Ø§Øª</string>
-    <string name="rel_v1_2_item5">ØªØ¨Ø¯ÙŠÙ„ ØªÙ†Ø³ÙŠÙ‚ 12 / 24 Ø³Ø§Ø¹Ø© â€” Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„ØªÙ†Ø³ÙŠÙ‚ Ø§Ù„Ù…Ù†Ø§Ø³Ø¨ Ù…Ø¹ Ø¥Ø´Ø§Ø±Ø© AM / PM Ø¨Ø£Ø­Ø±Ù ÙƒØ¨ÙŠØ±Ø©</string>
-    <string name="rel_v1_2_item6">Ø¹Ø±Ø¶ Ø§Ù„Ø³Ù†Ø© ÙÙŠ Ø§Ù„ØªØ§Ø±ÙŠØ® â€” ØªØ¹Ø±Ø¶ Ø³Ø§Ø¹Ø© Ø§Ù„Ø´Ø§Ø´Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© Ø§Ù„Ø³Ù†Ø© ÙƒØ§Ù…Ù„Ø© (Ù…Ø«Ø§Ù„: Ø§Ù„Ø³Ø¨ØªØŒ 5 Ø³Ø¨ØªÙ…Ø¨Ø± 2026)</string>
-    <string name="rel_v1_2_item7">ØªÙ†Ø¨ÙŠÙ‡ Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù…Ø¸Ù‡Ø± Ø¹Ù†Ø¯ Ø§Ù„Ø¨Ø¯Ø¡ â€” ÙˆØ¶ÙˆØ­ Ù…Ù…ØªØ§Ø² Ù„Ø£ÙŠÙ‚ÙˆÙ†Ø§Øª Ø´Ø±ÙŠØ· Ø§Ù„Ø­Ø§Ù„Ø©</string>
-    <string name="rel_v1_2_item8">Ù…Ø¯ÙŠØ± Ø§Ù„Ø£Ø°ÙˆÙ†Ø§Øª Ø¯Ø§Ø®Ù„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ â€” Ø¥Ø¯Ø§Ø±Ø© Ø£Ø°ÙˆÙ†Ø§Øª Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª ÙˆØ§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ø§Ù„Ø¯Ù‚ÙŠÙ‚Ø© ÙˆØ§Ù„Ø¸Ù‡ÙˆØ± ÙÙˆÙ‚ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚Ø§Øª</string>
-    <string name="rel_v1_2_item9">Ø¨Ø·Ø§Ù‚Ø© Ø§Ù„Ø¯Ø¹Ù… ÙˆØ§Ù„Ù…Ø¬ØªÙ…Ø¹ â€” Ù‚Ù†Ø§Ø© ØªÙˆØ§ØµÙ„ Ù…Ø¨Ø§Ø´Ø±Ø© Ù„Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª ÙˆØ¨Ù„Ø§ØºØ§Øª Ø§Ù„Ø£Ø®Ø·Ø§Ø¡</string>
+    <string name="rel_v1_2_item1">أيقونة مرسومة بقلم رصاص — تصميم منبه حلزوني متناسق وأنيق</string>
+    <string name="rel_v1_2_item2">غفوة مخصصة لكل منبه — تحديد مدة غفوة مختلفة لكل منبه على حدة</string>
+    <string name="rel_v1_2_item3">رنين أصيل فوق شاشة القفل — يرن بسلاسة فوق القفل دون طلب رمز PIN</string>
+    <string name="rel_v1_2_item4">تنقل مخصص — تصميم أنيق ومريح مقسم إلى 4 تبويبات</string>
+    <string name="rel_v1_2_item5">تبديل تنسيق 12 / 24 ساعة — اختيار التنسيق المناسب مع إشارة AM / PM بأحرف كبيرة</string>
+    <string name="rel_v1_2_item6">عرض السنة في التاريخ — تعرض ساعة الشاشة الرئيسية السنة كاملة (مثال: السبت، 5 سبتمبر 2026)</string>
+    <string name="rel_v1_2_item7">تنبيه اختيار المظهر عند البدء — وضوح ممتاز لأيقونات شريط الحالة</string>
+    <string name="rel_v1_2_item8">مدير الأذونات داخل التطبيق — إدارة أذونات الإشعارات والمنبهات الدقيقة والظهور فوق التطبيقات</string>
+    <string name="rel_v1_2_item9">بطاقة الدعم والمجتمع — قناة تواصل مباشرة للملاحظات وبلاغات الأخطاء</string>
 
     <!-- Release Notes Items v1.1 -->
-    <string name="rel_v1_1_item1">Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù…Ø¸Ù‡Ø± Ø¯Ø§ÙƒÙ† / ÙØ§ØªØ­ / Ù†Ø¸Ø§Ù… Ù…Ù† Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</string>
-    <string name="rel_v1_1_item2">Ù…Ø­Ø±Ø± Ø§Ù„Ù…Ù†Ø¨Ù‡ ÙŠØ¨Ø¯Ø£ Ø§Ù„Ø¢Ù† Ø¨Ø§Ù„ÙˆÙ‚Øª Ø§Ù„Ø­Ø§Ù„ÙŠ ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§</string>
-    <string name="rel_v1_1_item3">Ù…Ø­Ø¯Ø¯ Ø§Ù„Ø¯Ù‚Ø§Ø¦Ù‚ Ù…Ø±Ø¦ÙŠ Ø¯Ø§Ø¦Ù…Ù‹Ø§ Ø¯ÙˆÙ† Ø§Ø®ØªÙØ§Ø¡</string>
-    <string name="rel_v1_1_item4">ØµÙˆØª Ù…Ù†Ø¨Ù‡ Ø¹Ø§Ù„ÙŠ Ø§Ù„Ù†Ø¨Ø±Ø© Ø¬Ø¯ÙŠØ¯ â€” Ù†ØºÙ…Ø© ØªÙ†Ø¨ÙŠÙ‡ Ù‚ÙˆÙŠØ© Ø«Ù†Ø§Ø¦ÙŠØ© Ø§Ù„Ù†ØºÙ…Ø©</string>
-    <string name="rel_v1_1_item5">Ø¶Ø¨Ø· Ù…Ø³ØªÙˆÙ‰ Ø§Ù„ØµÙˆØª Ø¥Ù„Ù‰ Ø§Ù„Ø­Ø¯ Ø§Ù„Ø£Ù‚ØµÙ‰ Ø§ÙØªØ±Ø§Ø¶ÙŠÙ‹Ø§ Ù„Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©</string>
-    <string name="rel_v1_1_item6">Ø´Ø¹Ø§Ø± Beema\'s FINCON Ø¹Ù„Ù‰ Ø§Ù„Ø´Ø§Ø´Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</string>
+    <string name="rel_v1_1_item1">اختيار المظهر داكن / فاتح / نظام من الإعدادات</string>
+    <string name="rel_v1_1_item2">محرر المنبه يبدأ الآن بالوقت الحالي تلقائيًا</string>
+    <string name="rel_v1_1_item3">محدد الدقائق مرئي دائمًا دون اختفاء</string>
+    <string name="rel_v1_1_item4">صوت منبه عالي النبرة جديد — نغمة تنبيه قوية ثنائية النغمة</string>
+    <string name="rel_v1_1_item5">ضبط مستوى الصوت إلى الحد الأقصى افتراضيًا للمنبهات الجديدة</string>
+    <string name="rel_v1_1_item6">شعار Beema\'s FINCON على الشاشة الرئيسية</string>
 
     <!-- Release Notes Items v1.0 -->
-    <string name="rel_v1_0_item1">Ù…Ù†Ø¨Ù‡Ø§Øª Ø¯ÙˆØ±ÙŠØ© â€” ØªÙƒØ±Ø§Ø± ÙƒÙ„ N Ù…Ù† Ø§Ù„Ø£ÙŠØ§Ù… Ø¨Ø¯Ø¡Ù‹Ø§ Ù…Ù† ØªØ§Ø±ÙŠØ® Ù…Ø­Ø¯Ø¯</string>
-    <string name="rel_v1_0_item2">Ù…Ù†Ø¨Ù‡Ø§Øª Ø£Ø³Ø¨ÙˆØ¹ÙŠØ© â€” Ø§Ø®ØªÙŠØ§Ø± Ø£ÙŠ ØªÙˆÙ„ÙŠÙØ© Ù…Ù† Ø£ÙŠØ§Ù… Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹</string>
-    <string name="rel_v1_0_item3">7 Ø£ØµÙˆØ§Øª Ù†ØºÙ…Ø§Øª Ù…Ø¯Ù…Ø¬Ø© Ù…Ø¹ Ø¯Ø¹Ù… Ø§Ù„Ù…Ù‚Ø§Ø·Ø¹ Ø§Ù„ØµÙˆØªÙŠØ© Ø§Ù„Ù…Ø®ØµØµØ©</string>
-    <string name="rel_v1_0_item4">ØºÙÙˆØ© ÙˆØ§Ù‡ØªØ²Ø§Ø² Ù‚Ø§Ø¨Ù„Ø§Ù† Ù„Ù„ØªØ®ØµÙŠØµ Ø§Ù„ÙƒØ§Ù…Ù„</string>
-    <string name="rel_v1_0_item5">Ø³Ø¬Ù„ Ù„ØªØ§Ø±ÙŠØ® Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ù…Ø¹ Ø¥Ù…ÙƒØ§Ù†ÙŠØ© Ø§Ù„Ù…Ø³Ø­</string>
+    <string name="rel_v1_0_item1">منبهات دورية — تكرار كل N من الأيام بدءًا من تاريخ محدد</string>
+    <string name="rel_v1_0_item2">منبهات أسبوعية — اختيار أي توليفة من أيام الأسبوع</string>
+    <string name="rel_v1_0_item3">7 أصوات نغمات مدمجة مع دعم المقاطع الصوتية المخصصة</string>
+    <string name="rel_v1_0_item4">غفوة واهتزاز قابلان للتخصيص الكامل</string>
+    <string name="rel_v1_0_item5">سجل لتاريخ المنبهات مع إمكانية المسح</string>
 
     <!-- v1.8.4 Widget, Quick Tiles & Timer Rename -->
-    <string name="rename_timer_title">Ø¥Ø¹Ø§Ø¯Ø© ØªØ³Ù…ÙŠØ© Ø§Ù„Ù…Ø¤Ù‚Øª</string>
-    <string name="widget_name">ÙˆØ¯Ø¬Øª Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø§Ù„Ø¯ÙˆØ±ÙŠ</string>
-    <string name="widget_description">ÙŠØ¹Ø±Ø¶ Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø§Ù„Ù‚Ø§Ø¯Ù… ÙˆØ§Ø®ØªØµØ§Ø±Ø§Øª Ø³Ø±ÙŠØ¹Ø© Ù„Ù„Ù…Ø¤Ù‚Øª ÙˆØ³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§Ù</string>
-    <string name="widget_next_alarm_label">Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø§Ù„Ù‚Ø§Ø¯Ù…</string>
-    <string name="widget_tap_to_manage">Ø§Ø¶ØºØ· Ù„Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª</string>
-    <string name="widget_refresh">ØªØ­Ø¯ÙŠØ«</string>
-    <string name="tile_next_alarm">Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø§Ù„Ù‚Ø§Ø¯Ù…</string>
-    <string name="tile_no_alarm">Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ù…Ù†Ø¨Ù‡</string>
-    <string name="tile_tap_to_open">Ø§Ø¶ØºØ· Ù„Ù„ÙØªØ­</string>
-    <string name="tile_running">ÙŠØ¹Ù…Ù„</string>
-    <string name="tile_paused">Ù…ØªÙˆÙ‚Ù Ù…Ø¤Ù‚ØªØ§Ù‹</string>
-    <string name="rel_v1_8_4_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø¥ØµØ¯Ø§Ø± v1.8.4</string>
-    <string name="rel_v1_8_4_item1">ÙˆØ¯Ø¬Øª Ø§Ù„Ø´Ø§Ø´Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© â€” ÙŠØ¹Ø±Ø¶ Ø§Ù„Ù…Ù†Ø¨Ù‡ Ø§Ù„Ù‚Ø§Ø¯Ù… Ù…Ø¹ Ø§Ø®ØªØµØ§Ø±Ø§Øª Ø³Ø±ÙŠØ¹Ø© Ù„Ù„Ù…Ù†Ø¨Ù‡ ÙˆØ§Ù„Ù…Ø¤Ù‚Øª ÙˆØ³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§Ù</string>
-    <string name="rel_v1_8_4_item2">Ø¥Ø·Ø§Ø±Ø§Øª Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø³Ø±ÙŠØ¹Ø© â€” Ø£Ø²Ø±Ø§Ø± Ø³Ø±ÙŠØ¹Ø© ÙÙŠ Ù„ÙˆØ­Ø© Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ù„Ù„Ù…Ù†Ø¨Ù‡ ÙˆØ§Ù„Ù…Ø¤Ù‚Øª ÙˆØ³Ø§Ø¹Ø© Ø§Ù„Ø¥ÙŠÙ‚Ø§Ù</string>
-    <string name="rel_v1_8_4_item3">Ø¥Ø¹Ø§Ø¯Ø© ØªØ³Ù…ÙŠØ© Ø§Ù„Ù…Ø¤Ù‚Øª â€” Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø§Ø³Ù… Ø£ÙŠ Ù…Ø¤Ù‚Øª Ù„ØªØ®ØµÙŠØµÙ‡ Ø¯ÙˆÙ† Ø§Ù„ØªØ£Ø«ÙŠØ± Ø¹Ù„Ù‰ Ø§Ù„ØªØ±Ù‚ÙŠÙ…</string>
-    <string name="rel_v1_8_4_item4">Ø¥ØµÙ„Ø§Ø­ ØµÙˆØª Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª ÙˆØ§Ù„ØªÙ†Ø¸ÙŠÙ â€” Ø¥Ø²Ø§Ù„Ø© Ù†ØºÙ…Ø© Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª ÙÙˆÙ‚ Ø±Ù†ÙŠÙ† Ø§Ù„Ù…Ø¤Ù‚Øª ÙˆÙ…Ù†Ø¹ Ø¨Ù‚Ø§Ø¡ Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ø§Ù„Ù…ØªÙˆÙ‚ÙØ©</string>
-    <string name="setting_timer_auto_open_title">ÙØªØ­ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø¹Ù†Ø¯ Ø§Ù†ØªÙ‡Ø§Ø¡ Ø§Ù„Ù…Ø¤Ù‚Øª</string>
-    <string name="setting_timer_auto_open_subtitle">Ø§Ù„ØªØ¨Ø¯ÙŠÙ„ Ø¥Ù„Ù‰ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø¹Ù†Ø¯ Ø§Ù†ØªÙ‡Ø§Ø¡ Ø§Ù„Ù…Ø¤Ù‚ØªØ› ÙˆØ¥Ù„Ø§ Ø³ÙŠØ±Ù† Ù…Ø¹ Ø¥Ø´Ø¹Ø§Ø± Ù‚Ø§Ø¨Ù„ Ù„Ù„Ù†Ù‚Ø±</string>
+    <string name="rename_timer_title">إعادة تسمية المؤقت</string>
+    <string name="widget_name">ودجت المنبه الدوري</string>
+    <string name="widget_description">يعرض المنبه القادم واختصارات سريعة للمؤقت وساعة الإيقاف</string>
+    <string name="widget_next_alarm_label">المنبه القادم</string>
+    <string name="widget_tap_to_manage">اضغط لإدارة المنبهات</string>
+    <string name="widget_refresh">تحديث</string>
+    <string name="tile_next_alarm">المنبه القادم</string>
+    <string name="tile_no_alarm">لا يوجد منبه</string>
+    <string name="tile_tap_to_open">اضغط للفتح</string>
+    <string name="tile_running">يعمل</string>
+    <string name="tile_paused">متوقف مؤقتاً</string>
+    <string name="rel_v1_8_4_title">ملاحظات إصدار v1.8.4</string>
+    <string name="rel_v1_8_4_item1">ودجت الشاشة الرئيسية — يعرض المنبه القادم مع اختصارات سريعة للمنبه والمؤقت وساعة الإيقاف</string>
+    <string name="rel_v1_8_4_item2">إطارات الإعدادات السريعة — أزرار سريعة في لوحة الإشعارات للمنبه والمؤقت وساعة الإيقاف</string>
+    <string name="rel_v1_8_4_item3">إعادة تسمية المؤقت — اضغط على اسم أي مؤقت لتخصيصه دون التأثير على الترقيم</string>
+    <string name="rel_v1_8_4_item4">إصلاح صوت الإشعارات والتنظيف — إزالة نغمة الإشعارات فوق رنين المؤقت ومنع بقاء الإشعارات المتوقفة</string>
+    <string name="setting_timer_auto_open_title">فتح التطبيق تلقائياً عند انتهاء المؤقت</string>
+    <string name="setting_timer_auto_open_subtitle">التبديل إلى التطبيق تلقائياً عند انتهاء المؤقت؛ وإلا سيرن مع إشعار قابل للنقر</string>
 
     <!-- v2.0 UI & UX Polish -->
-    <string name="rel_v2_0_title">Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø¥ØµØ¯Ø§Ø± v2.0</string>
-    <string name="rel_v2_0_item1">Ø´Ø±ÙŠØ· ØªÙ†Ù‚Ù„ Ø¹Ø§Ø¦Ù… â€” Ø´Ø±ÙŠØ· Ø£ÙŠÙ‚ÙˆÙ†Ø§Øª ÙÙ‚Ø· Ø¨ØªØµÙ…ÙŠÙ… Ø¬Ø²ÙŠØ±Ø© Ø£Ù†ÙŠÙ‚Ø© ÙÙŠ Ø§Ù„Ø£Ø³ÙÙ„</string>
-    <string name="rel_v2_0_item2">ØªÙ„Ø§Ø´ÙŠ Ù†Ø§Ø¹Ù… Ù„Ù„ØªÙ…Ø±ÙŠØ± â€” ÙŠØ¸Ù‡Ø± ØªØ£Ø«ÙŠØ± ØªÙ„Ø§Ø´ÙŠ Ø³ÙÙ„ÙŠ Ù†Ø§Ø¹Ù… Ø¹Ù†Ø¯ ÙˆØ¬ÙˆØ¯ Ù…Ø­ØªÙˆÙ‰ Ø¥Ø¶Ø§ÙÙŠ Ù„Ù„ØªÙ…Ø±ÙŠØ± Ù„Ù„Ø£Ø³ÙÙ„</string>
-    <string name="rel_v2_0_item3">Ø´Ø§Ø±Ø© ØªÙƒØ±Ø§Ø± Ø£Ø¨Ø³Ø· â€” ØªØ¨Ø³ÙŠØ· Ø¹Ø±Ø¶ Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ Ø§Ù„Ø¯ÙˆØ±ÙŠ Ø¥Ù„Ù‰ \'ÙƒÙ„ %d Ø£ÙŠØ§Ù…\' ÙÙ‚Ø·</string>
+    <string name="rel_v2_0_title">ملاحظات إصدار v2.0</string>
+    <string name="rel_v2_0_item1">شريط تنقل عائم — شريط أيقونات فقط بتصميم جزيرة أنيقة في الأسفل</string>
+    <string name="rel_v2_0_item2">تلاشي ناعم للتمرير — يظهر تأثير تلاشي سفلي ناعم عند وجود محتوى إضافي للتمرير للأسفل</string>
+    <string name="rel_v2_0_item3">شارة تكرار أبسط — تبسيط عرض التنبيه الدوري إلى \'كل %d أيام\' فقط</string>
 
     <!-- v2.1 What's New, N-Interval Recurrence & Grouped Settings -->
-    <string name="whats_new_title">Ù…Ø§ Ø§Ù„Ø¬Ø¯ÙŠØ¯ ÙÙŠ v2.1</string>
-    <string name="whats_new_subtitle">Ø¥Ù„ÙŠÙƒ Ø£Ø¨Ø±Ø² Ø§Ù„ØªØ­Ø¯ÙŠØ«Ø§Øª ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ø¥ØµØ¯Ø§Ø±</string>
-    <string name="btn_continue">Ù…ØªØ§Ø¨Ø¹Ø©</string>
-    <string name="weeks_word">Ø£Ø³Ø§Ø¨ÙŠØ¹</string>
-    <string name="months_word">Ø£Ø´Ù‡Ø±</string>
-    <string name="years_word">Ø³Ù†ÙˆØ§Øª</string>
-    <string name="every_n_weeks_badge">ÙƒÙ„ %d Ø£</string>
-    <string name="every_n_months_badge">ÙƒÙ„ %d Ø´</string>
-    <string name="every_n_years_badge">ÙƒÙ„ %d Ø³</string>
-    <string name="setting_cat_general">Ø¹Ø§Ù…</string>
-    <string name="setting_cat_appearance">Ø§Ù„Ù…Ø¸Ù‡Ø±</string>
-    <string name="setting_cat_behavior">Ø§Ù„Ù…Ø¤Ù‚ØªØ§Øª ÙˆØ§Ù„ØªÙ†Ø¨ÙŠÙ‡Ø§Øª</string>
-    <string name="setting_cat_about">Ø­ÙˆÙ„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚</string>
+    <string name="whats_new_title">ما الجديد في v2.1</string>
+    <string name="whats_new_subtitle">إليك أبرز التحديثات في هذا الإصدار</string>
+    <string name="btn_continue">متابعة</string>
+    <string name="weeks_word">أسابيع</string>
+    <string name="months_word">أشهر</string>
+    <string name="years_word">سنوات</string>
+    <string name="every_n_weeks_badge">كل %d أ</string>
+    <string name="every_n_months_badge">كل %d ش</string>
+    <string name="every_n_years_badge">كل %d س</string>
+    <string name="setting_cat_general">عام</string>
+    <string name="setting_cat_appearance">المظهر</string>
+    <string name="setting_cat_behavior">المؤقتات والتنبيهات</string>
+    <string name="setting_cat_about">حول التطبيق</string>
     <string name="rel_v2_1_title">v2.1</string>
-    <string name="rel_v2_1_item1">Ø´Ø§Ø´Ø© Ù…Ø§ Ø§Ù„Ø¬Ø¯ÙŠØ¯ â€” ØªØ¸Ù‡Ø± ÙÙˆØ±Ø§Ù‹ Ø¨Ø¹Ø¯ Ø§Ù„ØªØ«Ø¨ÙŠØª Ø£Ùˆ Ø§Ù„ØªØ­Ø¯ÙŠØ« Ù‚Ø¨Ù„ Ø·Ù„Ø¨ Ø§Ù„Ø£Ø°ÙˆÙ†Ø§Øª</string>
-    <string name="rel_v2_1_item2">ØªÙƒØ±Ø§Ø± ÙƒÙ„ N Ø£Ø³Ø§Ø¨ÙŠØ¹ / Ø£Ø´Ù‡Ø± / Ø³Ù†ÙˆØ§Øª â€” Ø¯Ø¹Ù… ÙƒØ§Ù…Ù„ Ù„Ù„ÙØªØ±Ø§Øª Ø§Ù„Ù…Ø®ØµØµØ© Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹ÙŠØ© ÙˆØ§Ù„Ø´Ù‡Ø±ÙŠØ© ÙˆØ§Ù„Ø³Ù†ÙˆÙŠØ©</string>
-    <string name="rel_v2_1_item3">ØªÙ†Ø¸ÙŠÙ… Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª â€” ØªØµÙ†ÙŠÙ ÙˆØ§Ø¶Ø­ Ù„Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ù…Ø¹ ÙˆØ¶Ø¹ Ù‚Ø³Ù… Ø­ÙˆÙ„ ÙÙŠ Ø§Ù„Ø£Ø³ÙÙ„</string>
-    <string name="rel_v2_1_item4">Ù…Ù„Ø§Ø­Ø¸Ø© F-Droid â€” ØªÙˆØ¶ÙŠØ­ ØªØ£Ø®ÙŠØ± Ù†Ø´Ø± Ø§Ù„ØªØ­Ø¯ÙŠØ«Ø§Øª Ø¨Ø³Ø¨Ø¨ Ø§Ù„ØªÙˆÙ‚ÙŠØ¹ ÙˆØ§Ù„Ù†Ø´Ø±</string>
-    <string name="setting_desc_general">Ù„ØºØ© Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ ÙˆØ§Ù„ØªØ±Ø¬Ù…Ø© Ø¯ÙˆÙ† Ø¥Ù†ØªØ±Ù†Øª</string>
-    <string name="setting_desc_appearance">Ø§Ù„Ø³Ù…Ø©ØŒ Ø§Ù„Ø³Ø·ÙˆØ¹ØŒ ØªÙ†Ø³ÙŠÙ‚ 12/24 Ø³Ø§Ø¹Ø© ÙˆØ³Ø§Ø¹Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</string>
-    <string name="setting_desc_behavior">Ø³Ù„ÙˆÙƒ Ø§Ù„ÙØªØ­ Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠ Ø¹Ù†Ø¯ Ø§Ù†ØªÙ‡Ø§Ø¡ Ø§Ù„Ù…Ø¤Ù‚Øª</string>
-    <string name="setting_desc_permissions">Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§ØªØŒ Ø§Ù„Ù…Ù†Ø¨Ù‡Ø§Øª Ø§Ù„Ø¯Ù‚ÙŠÙ‚Ø©ØŒ Ù…Ù„Ø¡ Ø§Ù„Ø´Ø§Ø´Ø© ÙˆØ§Ù„Ø¸Ù‡ÙˆØ± ÙÙˆÙ‚ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚Ø§Øª</string>
-    <string name="recurrence_section_title">Ø§Ù„ØªÙƒØ±Ø§Ø±</string>
-    <string name="recurrence_repeat">ØªÙƒØ±Ø§Ø±</string>
-    <string name="unit_days_cap">Ø£ÙŠØ§Ù…</string>
-    <string name="unit_weeks_cap">Ø£Ø³Ø§Ø¨ÙŠØ¹</string>
-    <string name="unit_months_cap">Ø£Ø´Ù‡Ø±</string>
-    <string name="unit_years_cap">Ø³Ù†ÙˆØ§Øª</string>
+    <string name="rel_v2_1_item1">شاشة ما الجديد — تظهر فوراً بعد التثبيت أو التحديث قبل طلب الأذونات</string>
+    <string name="rel_v2_1_item2">تكرار كل N أسابيع / أشهر / سنوات — دعم كامل للفترات المخصصة الأسبوعية والشهرية والسنوية</string>
+    <string name="rel_v2_1_item3">تنظيم الإعدادات — تصنيف واضح للإعدادات مع وضع قسم حول في الأسفل</string>
+    <string name="rel_v2_1_item4">ملاحظة F-Droid — توضيح تأخير نشر التحديثات بسبب التوقيع والنشر</string>
+    <string name="setting_desc_general">لغة التطبيق والترجمة دون إنترنت</string>
+    <string name="setting_desc_appearance">السمة، السطوع، تنسيق 12/24 ساعة وساعة الرئيسية</string>
+    <string name="setting_desc_behavior">سلوك الفتح التلقائي عند انتهاء المؤقت</string>
+    <string name="setting_desc_permissions">الإشعارات، المنبهات الدقيقة، ملء الشاشة والظهور فوق التطبيقات</string>
+    <string name="recurrence_section_title">التكرار</string>
+    <string name="recurrence_repeat">تكرار</string>
+    <string name="unit_days_cap">أيام</string>
+    <string name="unit_weeks_cap">أسابيع</string>
+    <string name="unit_months_cap">أشهر</string>
+    <string name="unit_years_cap">سنوات</string>
 
     <!-- v2.3 F-Droid Update Checker -->
-    <string name="setting_cat_updates">Ø§Ù„ØªØ­Ø¯ÙŠØ«Ø§Øª</string>
-    <string name="setting_desc_updates">Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† ØªØ­Ø¯ÙŠØ«Ø§Øª F-Droid ÙˆØ§Ù„ØªÙ†Ø²ÙŠÙ„ Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠ</string>
-    <string name="check_for_updates_title">Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„ØªØ­Ø¯ÙŠØ«Ø§Øª</string>
+    <string name="setting_cat_updates">التحديثات</string>
+    <string name="setting_desc_updates">التحقق من تحديثات F-Droid والتنزيل التلقائي</string>
+    <string name="check_for_updates_title">التحقق من التحديثات</string>
     <string name="check_for_updates_sub">Fetch the latest official Cyclic Alarms release from F-Droid</string>
-    <string name="btn_check_updates">Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„ØªØ­Ø¯ÙŠØ«Ø§Øª</string>
-    <string name="update_checking">Ø¬Ø§Ø±Ù Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† F-Droidâ€¦</string>
-    <string name="update_up_to_date">Ø£Ù†Øª ØªØ³ØªØ®Ø¯Ù… Ø£Ø­Ø¯Ø« Ø¥ØµØ¯Ø§Ø±.</string>
-    <string name="update_available_title">ÙŠØªÙˆÙØ± ØªØ­Ø¯ÙŠØ« Ø¬Ø¯ÙŠØ¯</string>
+    <string name="btn_check_updates">التحقق من التحديثات</string>
+    <string name="update_checking">جارٍ التحقق من F-Droid…</string>
+    <string name="update_up_to_date">أنت تستخدم أحدث إصدار.</string>
+    <string name="update_available_title">يتوفر تحديث جديد</string>
     <string name="update_available_msg">Version %s is available on F-Droid.</string>
-    <string name="update_ready_title">Ø§Ù„ØªØ­Ø¯ÙŠØ« Ø¬Ø§Ù‡Ø² Ù„Ù„ØªØ«Ø¨ÙŠØª</string>
+    <string name="update_ready_title">التحديث جاهز للتثبيت</string>
     <string name="update_ready_msg">Cyclic Alarms v%s has been downloaded. Install now?</string>
-    <string name="update_downloading">Downloading APK from F-Droidâ€¦</string>
-    <string name="btn_download">ØªÙ†Ø²ÙŠÙ„</string>
-    <string name="btn_install_now">ØªØ«Ø¨ÙŠØª Ø§Ù„Ø¢Ù†</string>
-    <string name="btn_later">Ù„Ø§Ø­Ù‚Ø§Ù‹</string>
-    <string name="setting_auto_check_updates_title">Ø§Ù„ØªØ­Ù‚Ù‚ Ø¹Ù†Ø¯ Ø§Ù„ØªØ´ØºÙŠÙ„</string>
+    <string name="update_downloading">Downloading APK from F-Droid…</string>
+    <string name="btn_download">تنزيل</string>
+    <string name="btn_install_now">تثبيت الآن</string>
+    <string name="btn_later">لاحقاً</string>
+    <string name="setting_auto_check_updates_title">التحقق عند التشغيل</string>
     <string name="setting_auto_check_updates_sub">Check F-Droid for new versions whenever the app opens</string>
-    <string name="setting_auto_download_updates_title">ØªÙ†Ø²ÙŠÙ„ Ø§Ù„ØªØ­Ø¯ÙŠØ«Ø§Øª ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹</string>
+    <string name="setting_auto_download_updates_title">تنزيل التحديثات تلقائياً</string>
     <string name="setting_auto_download_updates_sub">Download new APK automatically and prompt to install</string>
-    <string name="rel_v2_3_title">v2.3 (Ø§Ù„Ø¥ØµØ¯Ø§Ø± Ø§Ù„Ø­Ø§Ù„ÙŠ)</string>
-    <string name="rel_v2_3_item1">F-Droid Update Checker â€” check for updates in Settings or automatically on launch</string>
-    <string name="rel_v2_3_item2">Optional Auto-Download â€” automatically fetch new F-Droid APKs and prompt to install</string>
-    <string name="rel_v2_3_item3">Card &amp; Navigation Polish â€” distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
+    <string name="rel_v2_3_title">v2.3 (الإصدار الحالي)</string>
+    <string name="rel_v2_3_item1">F-Droid Update Checker — check for updates in Settings or automatically on launch</string>
+    <string name="rel_v2_3_item2">Optional Auto-Download — automatically fetch new F-Droid APKs and prompt to install</string>
+    <string name="rel_v2_3_item3">Card &amp; Navigation Polish — distinct card colors, contrasting sound chips, tap-to-edit &amp; auto-hide bar</string>
     <!-- v2.9.2 Wake-Up Assurance Mode -->
     <string name="wakeup_section_title">تأكيد الاستيقاظ</string>
     <string name="wakeup_toggle_title">تفعيل تأكيد الاستيقاظ</string>
@@ -492,7 +492,7 @@
     <string name="world_clock_no_results">لم يتم العثور على مناطق زمنية مطابقة</string>
     <string name="world_clock_widget_no_selected">لم يتم تحديد بلد</string>
     <string name="world_clock_widget_tap_select">اضغط للإضافة</string>
-    <string name="widget_world_home_name">الساعة العالمية: الرئيسي</string>
+    <string name="widget_world_home_name">الساعة: الرئيسية</string>
     <string name="widget_world_home_desc">يعرض الوقت المباشر لبلدك الرئيسي</string>
     <string name="widget_world_selected_name">الساعة العالمية: البلد المحدد</string>
     <string name="widget_world_selected_desc">يعرض الوقت المباشر للبلد المحدد</string>
@@ -503,5 +503,12 @@
     <string name="world_clock_converter_preview">معاينة</string>
     <string name="world_clock_converter_reset">إعادة للآن</string>
     <string name="world_clock_converter_hint">مرر لمقارنة الأوقات بين البلدان</string>
+
+    <string name="widget_clock_minimal_name">الساعة: بسيطة</string>
+    <string name="widget_clock_minimal_desc">ساعة رقمية متكيفة في المنتصف مع شارة التاريخ</string>
+    <string name="widget_clock_stacked_name">الساعة: مكدسة</string>
+    <string name="widget_clock_stacked_desc">ساعة من سطرين مع شريط مميز والتاريخ</string>
+    <string name="widget_world_multi_name">الساعة العالمية: ثلاثية</string>
+    <string name="widget_world_multi_desc">البلد الرئيسي وبلدان محددان في بطاقة متكيفة</string>
 </resources>
 

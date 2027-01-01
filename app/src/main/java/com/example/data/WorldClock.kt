@@ -270,4 +270,22 @@ object WorldClockCatalog {
             else -> "Yesterday"
         }
     }
+
+    fun relativeDayDelta(zoneId: String, baseMs: Long, targetMs: Long): Int {
+        val tz = TimeZone.getTimeZone(zoneId)
+        val baseCal = Calendar.getInstance(tz).apply { timeInMillis = baseMs }
+        val targetCal = Calendar.getInstance(tz).apply { timeInMillis = targetMs }
+        val baseKey = baseCal.get(Calendar.YEAR) * 1000 + baseCal.get(Calendar.DAY_OF_YEAR)
+        val targetKey = targetCal.get(Calendar.YEAR) * 1000 + targetCal.get(Calendar.DAY_OF_YEAR)
+        return when {
+            targetKey > baseKey -> 1
+            targetKey < baseKey -> -1
+            else -> 0
+        }
+    }
+
+    fun getHourOfDay(zoneId: String, nowMs: Long = System.currentTimeMillis()): Int {
+        val cal = Calendar.getInstance(TimeZone.getTimeZone(zoneId)).apply { timeInMillis = nowMs }
+        return cal.get(Calendar.HOUR_OF_DAY)
+    }
 }

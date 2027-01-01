@@ -1,3 +1,99 @@
+## 📝 Changelog
+
+### v2.9.3
+- 🔤 **Character Encoding Fix**: Repaired double-encoded UTF-8 mojibake across all 11 languages (`strings.xml`), fixing corrupted bullets, dashes, checkmarks, non-Latin characters, and stray euro symbols — including the **About** subtitle. Stripped stray BOMs and validated clean UTF-8 XML.
+- 🎚️ **Dedicated World Clock Slider Page**: Added a modern, full-screen Time Slider page opened from a button inside the **World Clock** tab (no extra floating island icon). Keep the `-12h` to `+12h` slider and Home readout pinned at the top — or tap the **Date & Time** picker (or the Home time/date) to jump to any custom date and time — while previewing time, date, day changes (`+1d`/`-1d`, Yesterday/Tomorrow), and Day/Night indicators across all selected countries simultaneously.
+- 🧩 **Modern, Adaptive Clock Widgets**:
+  - Added dynamic `onAppWidgetOptionsChanged` text & padding scaling so fonts and spacing resize smoothly across **Compact**, **Medium**, and **Large** dimensions.
+  - Renamed **"World Clock: Home"** to **"Clock: Home"** across all 11 languages.
+  - Upgraded **World Clock: Dual** to automatically switch between side-by-side and stacked vertical layouts based on widget size.
+  - Added 3 new modern clock widgets: **Clock: Minimal**, **Clock: Stacked**, and **World Clock: Trio** (Home + up to 2 selected cities).
+  - Updated the Next Alarm widget with responsive typography scaling.
+- 📝 **README Changelog**: Moved the Changelog to the very beginning of `README.md` before all other sections.
+
+### v2.9.2
+- 🛡️ **Wake-Up Assurance Mode**: Optional per-alarm feature (disabled by default) requiring a wake-up task after the final snooze before the alarm is considered complete.
+- 💤 **Configurable Snoozes & Session Cap**: Set maximum snoozes (`0–10`) and snooze intervals per alarm; snoozes stay strictly inside the original alarm session rather than creating duplicate alarms.
+- 📷 **QR Code Scan Challenge (Recommended • Strongest)**: Fully offline CameraX + ZXing QR scanner allowing users to register a QR code placed in another room so they must physically get up to scan it.
+- 🧮 **Math & Steps Challenges**: Configurable arithmetic problems (`Easy`/`Medium`/`Hard`, `1–5` questions) with a built-in numeric keypad, or walking steps using the hardware step detector with a low-battery accelerometer fallback.
+- 🔀 **Independent Concurrent Alarm Sessions**: Overlapping alarms ring and persist independently in Room (`wake_up_sessions`, `MIGRATION_7_8`) and resume reliably across device restarts without interfering with each other.
+- 🌐 **Full 11-Language Parity**: Synced all 418 string keys across English, Arabic, German, Spanish, French, Hindi, Japanese, Portuguese, Russian, Turkish, and Chinese.
+
+### v2.9.1
+- 🎚️ **World Clock Time Converter Slider**: Added a Samsung Clock–style `-12h` to `+12h` slider (15-minute increments) to preview shifted times, dates, relative days, and time differences across Home and all selected countries simultaneously.
+- 🔄 **Preview Mode & Quick Reset**: Displays a clear `PREVIEW` offset badge while scrubbing and provides a one-tap **Reset to Now** button to return to live ticking time.
+
+### v2.9
+- 🌍 **World Clock Tab in Island**: Added a dedicated **World Clock** tab to the floating island to view your home country and selected countries' live times offline, complete with a searchable city/country catalog, time differences, and day indicators.
+- ⚙️ **Streamlined Settings Placement**: Moved **Settings** out of the floating island to the top bar across every tab so navigation remains clean and spacious.
+- 🧩 **Three World Clock Home Screen Widgets**: Choose from **Home Country only**, **Selected Country only**, or **Both Home & Selected** live home screen widgets powered by battery-free `TextClock`.
+- ➕ **Fixed Add Alarm Button**: Pinned the **Add Alarm** button at the top of the Alarms tab so it stays accessible while scrolling.
+- ♾️ **Unlimited Timers & Stopwatches**: Removed the 5-timer cap and added support for creating unlimited named stopwatches with independent lap tables.
+- 🧈 **Smooth Scrolling Fix**: Eliminated bottom-of-list jerking and upward repositioning by rendering the floating island as an overlay with stable scroll content padding.
+
+### v2.8
+- 📁 **Alarm Group Isolation**: Alarms added to a group now appear only inside that group, keeping the main alarm list clean and clutter-free.
+- 🗑️ **Deleted Alarm History**: History entries belonging to deleted alarms are clearly marked with a `DELETED` badge and *"Alarm no longer exists"* subtitle.
+- 🔔 **Upcoming Alarm Controls**:
+  - Configurable pre-alarm reminder notifications (default: 30 min before) directly in the Add/Edit Alarm dialog.
+  - Notification action button to skip that occurrence only without changing the recurrence schedule.
+  - Samsung Clock–style prompt when manually turning off a recurring alarm to skip just the next occurrence and automatically re-enable afterward.
+- ℹ️ **Dynamic About Version**: Fixed the About subtitle across all 11 languages to dynamically display the actual installed app version.
+- 🔄 **In-App Updater Reliability**: Added HTTP redirect handling, highest-version fallback, and direct HTTP streaming download fallback when `DownloadManager` is unavailable.
+- 📎 **Feedback Attachments**: Attach images and videos when submitting bug reports, feedback, or feature requests, and share them directly via email or other apps.
+
+### v2.7
+- ⏭️ **Skip Upcoming Occurrences**: Skip the next 1, 2, 3, or any number of consecutive upcoming occurrences for Daily, Cyclic (every X days), Weekly (every X weeks), Monthly, and Yearly alarms without modifying the original recurrence interval or start date. Preview exact dates before confirming, restore skipped dates, or clear all skips.
+- 🔄 **Improved Update Experience**: Displays currently installed version, latest available version, download source (`F-Droid`), live download progress bar (`%` and `MB / MB`), and validates downloaded APKs before installation.
+- ⚡ **Seamless Permission Resume**: Automatically resumes APK installation upon returning from Android's *Install unknown apps* settings—no app restart required.
+- 📝 **Dynamic Version & Release Notes**: **What's New** and **Settings → About** now read the installed version dynamically from `PackageManager` and stay synchronized with the latest changelog.
+- 🛡️ **DST & Recurrence Hardening**: Added DST safety margin for cyclic day calculations and last-weekday-of-month (`ordinal = -1`) support for monthly/yearly alarms.
+
+### v2.6
+- 📁 **Alarm Groups & Details Page**: Create, rename, delete, and toggle entire alarm groups with dedicated group details pages.
+- ☑️ **Bulk Alarm Management**: Long-press alarms inside a group to multi-select for bulk sound, vibration, ringtone, enable/disable, move, remove from group, or delete actions.
+- 🔔 **Reminder Notifications**: Configurable pre-alarm reminder alerts (default 30 min before) for alarms and groups.
+- 📤 **JSON Export & Import**: Export selected alarms and import them later with a duplicate-alarm warning gate.
+- ↩️ **Global Back Navigation**: Consistent system back button and edge-swipe support across all nested screens.
+
+### v2.4
+- 🐛 **GitHub Bug & Feedback Reporter**: Replaced the Outlook email link in Settings with a built-in **Report a Bug / Feedback** dialog that pre-fills GitHub issues with mandatory diagnostic device info and a one-click **Copy Report** button.
+- ⭐ **Star on GitHub**: Added a **Star on GitHub** option in Settings to easily support the repository.
+- ↔️ **Directional Tab Transitions**: Added smooth horizontal slide animations when switching between Alarms, Timers, Stopwatch, and Settings.
+- 🏝️ **Scroll-Aware Navigation Island**: Bottom navigation island now stays hidden while scrolling down and reappears when scrolling up.
+
+### v2.3
+- 🔄 **F-Droid Update Checker**: Added **Settings → Updates** with manual **Check for Updates**, optional check-on-launch, and optional auto-download + install prompt from F-Droid.
+- 🎨 **Card & Navigation Polish**: Distinct card backgrounds per recurrence type with matching contrasting sound chips, tap-to-edit alarm cards, stronger bottom scroll blur, and auto-hiding floating island navigation bar.
+
+### v2.1
+- ✨ **What's New Screen**: Displays release highlights immediately after first install or update, before requesting system permissions.
+- 🔁 **Every N Weeks / Months / Years Recurrence**: Full interval recurrence support for Weekly, Monthly, and Yearly alarms (in addition to Every N Days).
+- ⚙️ **Logically Grouped Settings**: Settings organized by General, Appearance, Timers & Alerts, Permissions, and About at the bottom.
+- 📦 **F-Droid Note**: Added clarity on F-Droid signing and publishing delays.
+
+### v2.0
+- 🏝️ **Floating Island Navigation**: Replaced the full-width bottom bar with a centered, icon-only floating pill island.
+- 🌫️ **Intuitive Scroll Soft-Blur**: Added a smooth bottom fade overlay whenever more content is available below to scroll across Alarms, Timer, Stopwatch, Settings, About, History, and Dialogs.
+- ✨ **Cleaner Interval Badge**: Simplified cyclic alarm labels from `CYCLIC · EVERY 3D` to `EVERY 3D` across all 11 languages.
+
+### v1.8.4
+- 🧩 **Home Screen Widget**: Displays your next scheduled alarm with quick shortcuts to Alarms, Timer, and Stopwatch.
+- 🎛️ **Quick Settings Notification Tiles**: Added Android Quick Settings tiles for **Next Alarm**, **Timer**, and **Stopwatch**.
+- ✏️ **Rename Timers & Compact View**: Tap any timer title to give it a custom name, and toggle a space-saving compact view for timers.
+- 🔔 **Auto-Open Control & Heads-Up Notification**: Added a Settings toggle for auto-opening the app when a timer finishes; when off, rings with a clickable heads-up push notification banner and Stop button.
+- 🔕 **Clean Notification & Audio Fix**: Eliminated system notification chimes on ringing timers and removed lingering non-running notifications after pause/dismiss.
+
+### v1.8.3
+- ⏰ **Duplicate Time Conflict Check**: Real-time collision detection for identical times on the same date with confirmation prompts.
+- 📐 **Screen Space Optimization**: Removed top app name header and streamlined Next Alarm indicator into an ultra-compact chip.
+- 📑 **View Mode Switcher**: Added user-selectable Cards and List (~58dp) views with persistent state.
+- 🎨 **Unified Transparent Icon**: Completely transparent background and standardized safe-zone geometry across all launcher formats.
+
+*(For full historical release notes, see the in-app About section or git tags).*
+
+---
+
 # Cyclic Alarms
 
 [![Get it on F-Droid](https://img.shields.io/badge/Get%20it%20on-F--Droid-3DDC84?style=for-the-badge&logo=f-droid&logoColor=white)](https://f-droid.org/en/packages/com.beemasfincon.cyclicalarms/)
@@ -24,6 +120,7 @@
 
 ## 📌 Table of Contents
 
+- [Changelog](#-changelog)
 - [Core Capabilities](#-core-capabilities)
 - [Architecture & Tech Stack](#-architecture--tech-stack)
 - [Project Structure](#-project-structure)
@@ -34,7 +131,6 @@
   - [4. Synthesized Audio Engine](#4-synthesized-audio-engine)
 - [Privacy & Permissions](#-privacy--permissions)
 - [Building & Development](#-building--development)
-- [Changelog](#-changelog)
 - [License & Contributions](#-license--contributions)
 
 ---
@@ -249,89 +345,6 @@ Cyclic Alarms is built directly from source by the F-Droid build server using re
 > **Note:** F-Droid updates may be delayed by a few days after a GitHub release due to F-Droid's automated build, verification, and signing process.
 
 ---
-
-## 📝 Changelog
-
-### v2.9.2
-- 🛡️ **Wake-Up Assurance Mode**: Optional per-alarm feature (disabled by default) requiring a wake-up task after the final snooze before the alarm is considered complete.
-- 💤 **Configurable Snoozes & Session Cap**: Set maximum snoozes (`0–10`) and snooze intervals per alarm; snoozes stay strictly inside the original alarm session rather than creating duplicate alarms.
-- 📷 **QR Code Scan Challenge (Recommended • Strongest)**: Fully offline CameraX + ZXing QR scanner allowing users to register a QR code placed in another room so they must physically get up to scan it.
-- 🧮 **Math & Steps Challenges**: Configurable arithmetic problems (`Easy`/`Medium`/`Hard`, `1–5` questions) with a built-in numeric keypad, or walking steps using the hardware step detector with a low-battery accelerometer fallback.
-- 🔀 **Independent Concurrent Alarm Sessions**: Overlapping alarms ring and persist independently in Room (`wake_up_sessions`, `MIGRATION_7_8`) and resume reliably across device restarts without interfering with each other.
-- 🌐 **Full 11-Language Parity**: Synced all 418 string keys across English, Arabic, German, Spanish, French, Hindi, Japanese, Portuguese, Russian, Turkish, and Chinese.
-
-### v2.9.1
-- 🎚️ **World Clock Time Converter Slider**: Added a Samsung Clock–style `-12h` to `+12h` slider (15-minute increments) to preview shifted times, dates, relative days, and time differences across Home and all selected countries simultaneously.
-- 🔄 **Preview Mode & Quick Reset**: Displays a clear `PREVIEW` offset badge while scrubbing and provides a one-tap **Reset to Now** button to return to live ticking time.
-
-### v2.9
-- 🌍 **World Clock Tab in Island**: Added a dedicated **World Clock** tab to the floating island to view your home country and selected countries' live times offline, complete with a searchable city/country catalog, time differences, and day indicators.
-- ⚙️ **Streamlined Settings Placement**: Moved **Settings** out of the floating island to the top bar across every tab so navigation remains clean and spacious.
-- 🧩 **Three World Clock Home Screen Widgets**: Choose from **Home Country only**, **Selected Country only**, or **Both Home & Selected** live home screen widgets powered by battery-free `TextClock`.
-- ➕ **Fixed Add Alarm Button**: Pinned the **Add Alarm** button at the top of the Alarms tab so it stays accessible while scrolling.
-- ♾️ **Unlimited Timers & Stopwatches**: Removed the 5-timer cap and added support for creating unlimited named stopwatches with independent lap tables.
-- 🧈 **Smooth Scrolling Fix**: Eliminated bottom-of-list jerking and upward repositioning by rendering the floating island as an overlay with stable scroll content padding.
-
-### v2.8
-- 📁 **Alarm Group Isolation**: Alarms added to a group now appear only inside that group, keeping the main alarm list clean and clutter-free.
-- 🗑️ **Deleted Alarm History**: History entries belonging to deleted alarms are clearly marked with a `DELETED` badge and *"Alarm no longer exists"* subtitle.
-- 🔔 **Upcoming Alarm Controls**:
-  - Configurable pre-alarm reminder notifications (default: 30 min before) directly in the Add/Edit Alarm dialog.
-  - Notification action button to skip that occurrence only without changing the recurrence schedule.
-  - Samsung Clock–style prompt when manually turning off a recurring alarm to skip just the next occurrence and automatically re-enable afterward.
-- ℹ️ **Dynamic About Version**: Fixed the About subtitle across all 11 languages to dynamically display the actual installed app version.
-- 🔄 **In-App Updater Reliability**: Added HTTP redirect handling, highest-version fallback, and direct HTTP streaming download fallback when `DownloadManager` is unavailable.
-- 📎 **Feedback Attachments**: Attach images and videos when submitting bug reports, feedback, or feature requests, and share them directly via email or other apps.
-
-### v2.7
-- ⏭️ **Skip Upcoming Occurrences**: Skip the next 1, 2, 3, or any number of consecutive upcoming occurrences for Daily, Cyclic (every X days), Weekly (every X weeks), Monthly, and Yearly alarms without modifying the original recurrence interval or start date. Preview exact dates before confirming, restore skipped dates, or clear all skips.
-- 🔄 **Improved Update Experience**: Displays currently installed version, latest available version, download source (`F-Droid`), live download progress bar (`%` and `MB / MB`), and validates downloaded APKs before installation.
-- ⚡ **Seamless Permission Resume**: Automatically resumes APK installation upon returning from Android's *Install unknown apps* settings—no app restart required.
-- 📝 **Dynamic Version & Release Notes**: **What's New** and **Settings → About** now read the installed version dynamically from `PackageManager` and stay synchronized with the latest changelog.
-- 🛡️ **DST & Recurrence Hardening**: Added DST safety margin for cyclic day calculations and last-weekday-of-month (`ordinal = -1`) support for monthly/yearly alarms.
-
-### v2.6
-- 📁 **Alarm Groups & Details Page**: Create, rename, delete, and toggle entire alarm groups with dedicated group details pages.
-- ☑️ **Bulk Alarm Management**: Long-press alarms inside a group to multi-select for bulk sound, vibration, ringtone, enable/disable, move, remove from group, or delete actions.
-- 🔔 **Reminder Notifications**: Configurable pre-alarm reminder alerts (default 30 min before) for alarms and groups.
-- 📤 **JSON Export & Import**: Export selected alarms and import them later with a duplicate-alarm warning gate.
-- ↩️ **Global Back Navigation**: Consistent system back button and edge-swipe support across all nested screens.
-
-### v2.4
-- 🐛 **GitHub Bug & Feedback Reporter**: Replaced the Outlook email link in Settings with a built-in **Report a Bug / Feedback** dialog that pre-fills GitHub issues with mandatory diagnostic device info and a one-click **Copy Report** button.
-- ⭐ **Star on GitHub**: Added a **Star on GitHub** option in Settings to easily support the repository.
-- ↔️ **Directional Tab Transitions**: Added smooth horizontal slide animations when switching between Alarms, Timers, Stopwatch, and Settings.
-- 🏝️ **Scroll-Aware Navigation Island**: Bottom navigation island now stays hidden while scrolling down and reappears when scrolling up.
-
-### v2.3
-- 🔄 **F-Droid Update Checker**: Added **Settings → Updates** with manual **Check for Updates**, optional check-on-launch, and optional auto-download + install prompt from F-Droid.
-- 🎨 **Card & Navigation Polish**: Distinct card backgrounds per recurrence type with matching contrasting sound chips, tap-to-edit alarm cards, stronger bottom scroll blur, and auto-hiding floating island navigation bar.
-
-### v2.1
-- ✨ **What's New Screen**: Displays release highlights immediately after first install or update, before requesting system permissions.
-- 🔁 **Every N Weeks / Months / Years Recurrence**: Full interval recurrence support for Weekly, Monthly, and Yearly alarms (in addition to Every N Days).
-- ⚙️ **Logically Grouped Settings**: Settings organized by General, Appearance, Timers & Alerts, Permissions, and About at the bottom.
-- 📦 **F-Droid Note**: Added clarity on F-Droid signing and publishing delays.
-
-### v2.0
-- 🏝️ **Floating Island Navigation**: Replaced the full-width bottom bar with a centered, icon-only floating pill island.
-- 🌫️ **Intuitive Scroll Soft-Blur**: Added a smooth bottom fade overlay whenever more content is available below to scroll across Alarms, Timer, Stopwatch, Settings, About, History, and Dialogs.
-- ✨ **Cleaner Interval Badge**: Simplified cyclic alarm labels from `CYCLIC · EVERY 3D` to `EVERY 3D` across all 11 languages.
-
-### v1.8.4
-- 🧩 **Home Screen Widget**: Displays your next scheduled alarm with quick shortcuts to Alarms, Timer, and Stopwatch.
-- 🎛️ **Quick Settings Notification Tiles**: Added Android Quick Settings tiles for **Next Alarm**, **Timer**, and **Stopwatch**.
-- ✏️ **Rename Timers & Compact View**: Tap any timer title to give it a custom name, and toggle a space-saving compact view for timers.
-- 🔔 **Auto-Open Control & Heads-Up Notification**: Added a Settings toggle for auto-opening the app when a timer finishes; when off, rings with a clickable heads-up push notification banner and Stop button.
-- 🔕 **Clean Notification & Audio Fix**: Eliminated system notification chimes on ringing timers and removed lingering non-running notifications after pause/dismiss.
-
-### v1.8.3
-- ⏰ **Duplicate Time Conflict Check**: Real-time collision detection for identical times on the same date with confirmation prompts.
-- 📐 **Screen Space Optimization**: Removed top app name header and streamlined Next Alarm indicator into an ultra-compact chip.
-- 📑 **View Mode Switcher**: Added user-selectable Cards and List (~58dp) views with persistent state.
-- 🎨 **Unified Transparent Icon**: Completely transparent background and standardized safe-zone geometry across all launcher formats.
-
-*(For full historical release notes, see the in-app About section or git tags).*
 
 ---
 

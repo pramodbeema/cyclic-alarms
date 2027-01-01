@@ -144,6 +144,51 @@
                 android:resource="@xml/world_clock_dual_widget_info" />
         </receiver>
 
+        <!-- Home Screen Widget: Clock Minimal (Adaptive Compact/Medium/Large) -->
+        <receiver
+            android:name=".widget.ClockMinimalWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_clock_minimal_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/clock_minimal_widget_info" />
+        </receiver>
+
+        <!-- Home Screen Widget: Clock Stacked Editorial -->
+        <receiver
+            android:name=".widget.ClockStackedWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_clock_stacked_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/clock_stacked_widget_info" />
+        </receiver>
+
+        <!-- Home Screen Widget: World Clock Trio (Home + 2 Selected) -->
+        <receiver
+            android:name=".widget.WorldClockMultiWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_world_multi_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/world_clock_multi_widget_info" />
+        </receiver>
+
         <!-- Quick Settings Notification Tiles -->
         <service
             android:name=".tile.NextAlarmTileService"
